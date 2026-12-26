@@ -38,6 +38,22 @@ def clean_name(v):
     return v or "Oyuncu"
 
 
+def clean_room(v):
+    """Oda adı: ne yazılırsa kabul (nokta, boşluk, sayı, her harf)."""
+    return " ".join("".join(c for c in str(v) if c.isprintable()).split())[:20]
+
+
+def same(a, b):
+    """Büyük küçük harf ve boşluk farkı önemli değil."""
+    f = lambda t: "".join(clean_room(t).replace("İ", "i").replace("I", "i").replace("ı", "i").lower().split())
+    return f(a) == f(b)
+
+
+def is_ip(v):
+    p = v.strip().split(".")
+    return len(p) == 4 and all(q.isascii() and q.isdigit() and int(q) < 256 for q in p)
+
+
 def clean(d):
     """Başkasından gelen bilgiyi denetler; sadece beklenen alanlar geçer."""
     if not isinstance(d, dict):
@@ -92,7 +108,16 @@ class Server:
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         if os.name != "nt":
             self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        self.sock.bind(("0.0.0.0", PORT))
+        for k in range(12):                                  # az önce kapanan oda yeri bırakana kadar bekle
+            try:
+                self.sock.bind(("0.0.0.0", PORT))
+                break
+            except OSError:
+                if k == 11:
+                    self.sock.close()
+                    raise
+                time.sleep(.15)
+        self.sock.settimeout(.5)
         self.sock.listen(8)
         for f in (self.accept, self.share, self.answer):
             threading.Thread(target=f, daemon=True).start()
@@ -101,6 +126,8 @@ class Server:
         while self.on:
             try:
                 s, a = self.sock.accept()
+            except socket.timeout:
+                continue
             except OSError:
                 return
             s.settimeout(8)
@@ -180,6 +207,10 @@ class Server:
 
     def stop(self):
         self.on = False
+        try:
+            self.sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
         self.sock.close()
         for q in list(self.cl.values()):
             q["c"].close()
@@ -286,10 +317,10 @@ class Net:
         e, self.ev = self.ev, []
         return e
 
-    def create(self, name, pw):
+    def create(self, name, pw, room=""):
         self.leave()
         try:
-            self.server = Server(clean_name(name) + " odası", pw)
+            self.server = Server(clean_room(room) or clean_name(name) + " odası", pw)
         except OSError:
             self.ev.append(("hata", "Oda kurulamadı. Bu cihazda zaten açık bir oda olabilir."))
             return
