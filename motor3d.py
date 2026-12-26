@@ -742,6 +742,8 @@ def sign(t, x0, x1, h0, h1, z, uv):
 
 FLOORS = dict(kahve=2, hastane=4, pastane=2, market=1, banka=2, polis=2, galeri=1, otel=6, benzin=1, istasyon=2, ev=2)
 FLOORS["is"] = 3
+FLOORS["havaalani"] = 2
+TR = [False]
 
 
 def bld_height(kd):
@@ -880,8 +882,18 @@ def shop(m, t, atlas, kd, r, name, color, rnd, inner):
         for q in (-1, 1):
             m.box(c + q * 17 - 2, 26, z1 + 1, c + q * 17 + 2, 34, z1 + 5, (70, 120, 250), LAMP)
         m.cyl(x1 - 12, z1 + 30, 1, 2, 96, (220, 222, 228), METAL, 6)
-        m.box(x1 - 12, 70, z1 + 29.6, x1 + 26, 94, z1 + 30.4, (28, 38, 92), bottom=True)
-        m.ball(x1 + 7, 82, z1 + 30, 6, 7, 1, (255, 205, 80), LAMP, 8, 5)
+        m.box(x1 - 12, 70, z1 + 29.6, x1 + 26, 94, z1 + 30.4, (208, 28, 38) if TR[0] else (28, 38, 92), bottom=True)
+        if TR[0]:                                                  # ay yıldızlı bayrak
+            m.ball(x1 + 3, 82, z1 + 30, 6.4, 6.4, .8, (255, 255, 255), MAT, 20, 5)
+            m.ball(x1 + 5, 82, z1 + 30, 5.2, 5.2, 1.1, (208, 28, 38), MAT, 20, 5)
+            for q in range(5):
+                a = q * TAU / 5 + math.pi
+                p = [(x1 + 12.5 + math.cos(a + o) * k, 82 + math.sin(a + o) * k) for o, k in ((-.63, 1.3), (0, 3.2), (.63, 1.3))]
+                for zz, nz in ((z1 + 30.9, 1), (z1 + 29.1, -1)):
+                    m.tri((x1 + 12.5, 82, zz), (*p[0], zz), (*p[1], zz), (0, 0, nz), (255, 255, 255))
+                    m.tri((x1 + 12.5, 82, zz), (*p[1], zz), (*p[2], zz), (0, 0, nz), (255, 255, 255))
+        else:
+            m.ball(x1 + 7, 82, z1 + 30, 6, 7, 1, (255, 205, 80), LAMP, 8, 5)
     elif kd == "galeri":
         m.box(x0 + 10, 2, z1 + 30, x0 + 74, 5, z1 + 64, (60, 64, 74), top=(200, 60, 60))
     elif kd == "otel":
@@ -892,6 +904,18 @@ def shop(m, t, atlas, kd, r, name, color, rnd, inner):
         m.box(c - 7, 2, z1 + 10, c + 7, 2.5, z1 + 46, (170, 40, 50))
         for q in range(5):
             m.box(c - 40 + q * 18, H, z1 - 6, c - 32 + q * 18, H + 16, z1 - 3, (255, 120, 200), LAMP)
+    elif kd == "havaalani":                                        # kule ve çatıda uçak
+        tx, tz = x1 - 24, z0 + 26
+        m.loft([(H - 8, tx, tz, 12, 12), (H + 50, tx, tz, 9, 9), (H + 54, tx, tz, 17, 17)], 10, (236, 238, 242))
+        m.loft([(H + 54, tx, tz, 17, 17), (H + 70, tx, tz, 21, 21)], 10, (90, 124, 146), GLASS_LIT)
+        m.loft([(H + 70, tx, tz, 23, 23), (H + 76, tx, tz, 4, 4), (H + 94, tx, tz, .6, .6)], 10, color)
+        for q in range(9):
+            rr = (3, 6, 7, 7, 7, 7, 6, 4, 2)[q]
+            m.ball(c - 52 + q * 11, H + 24, z1 - 24, 9, rr, rr, (250, 250, 252), seg=9, rows=6)
+        for zz in (-1, 1):
+            m.quad((c + 4, H + 23, z1 - 24), (c - 16, H + 23, z1 - 24), (c - 32, H + 26, z1 - 24 + zz * 40), (c - 22, H + 26, z1 - 24 + zz * 40), (0, 1, 0), color)
+        m.quad((c - 42, H + 26, z1 - 24), (c - 56, H + 26, z1 - 24), (c - 64, H + 46, z1 - 24), (c - 54, H + 46, z1 - 24), (0, 0, 1), color)
+        m.cyl(c - 6, z1 - 24, 2, H - 8, H + 18, (120, 124, 132), METAL, 7)
     elif kd == "is":
         for q in range(4):
             m.box(c - 60 + q * 36, H, z1 - 5, c - 46 + q * 36, H + 8 + q * 5, z1 - 2, (120, 200, 200), LAMP)
@@ -945,6 +969,7 @@ def shop(m, t, atlas, kd, r, name, color, rnd, inner):
 def city_meshes(lay, atlas):
     """Döner: (blok parçaları listesi, sabit renkli ağ, tabela ağı)."""
     m, t = Mesh(), Mesh()
+    TR[0] = lay["tr"]
     parts = []
     rnd = random.Random(lay["name"] + "3d")
     snow = lay["snow"]
@@ -1038,7 +1063,15 @@ def city_meshes(lay, atlas):
         for x in (-7, ww + 7):
             m.box(x - .4, h, -7, x + .4, h + .9, wh + 7, (235, 235, 238), METAL)
     S = 9000
-    m.quad((-S, -14, -S), (ww + S, -14, -S), (ww + S, -14, wh + S), (-S, -14, wh + S), (0, 1, 0), (44, 112, 150), WATER)
+    if lay["coast"]:
+        m.quad((-S, -14, -S), (ww + S, -14, -S), (ww + S, -14, wh + S), (-S, -14, wh + S), (0, 1, 0), (44, 112, 150), WATER)
+    else:                                                          # denizi olmayan şehir: kırlar ve ağaçlar
+        m.quad((-S, -2, -S), (ww + S, -2, -S), (ww + S, -2, wh + S), (-S, -2, wh + S), (0, 1, 0), lay["grass"])
+        for q in range(120):
+            a, k = rnd.uniform(0, TAU), rnd.uniform(1.04, 1.75)
+            x, z = ww / 2 + math.cos(a) * ww * .72 * k, wh / 2 + math.sin(a) * wh * .74 * k
+            if not (-60 < x < ww + 60 and -60 < z < wh + 60):
+                tree(m, x, z, rnd, snow, rnd.random() < .3, rnd.uniform(1., 1.7))
     for q in range(26):
         a = q * TAU / 26
         R = rnd.uniform(4200, 5200)
@@ -1623,7 +1656,7 @@ class Renderer:
         self.in3d = True
 
     # --- kare
-    def begin(self, cam, look, fov, env, fog, t):
+    def begin(self, cam, look, fov, env, fog, t, roll=0.):
         self.time = t
         self.cam = cam
         self.cur = self.bound = None
@@ -1638,6 +1671,9 @@ class Renderer:
         l = math.hypot(sx, sz) or 1
         s = (sx / l, 0., sz / l)
         u = (s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0])
+        if roll:                                                   # kamera yatışı
+            c, k = math.cos(roll), math.sin(roll)
+            s, u = tuple(a * c - b * k for a, b in zip(s, u)), tuple(b * c + a * k for a, b in zip(s, u))
         self.fwd = f
         V = [s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0,
              -sum(a * b for a, b in zip(s, cam)), -sum(a * b for a, b in zip(u, cam)), sum(a * b for a, b in zip(f, cam)), 1]
@@ -1718,6 +1754,19 @@ class Renderer:
         self.bind(m)
         self.place(x, h, z, ang)
         glDrawArrays(GL_TRIANGLES, first, m.n if n is None else n)
+
+    def mesh6(self, m, x, h, z, yaw, pitch=0., roll=0., paint=(1, 1, 1)):
+        """Burun kaldırma ve yatış da olan çizim (uçaklar)."""
+        self.use(self.world)
+        glUniform3f(self.world["u_paint"], *paint)
+        self.bind(m)
+        cy, ky, cp, sp, cr, sr = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch), math.cos(roll), math.sin(roll)
+        out = []
+        for a, b, c in ((cp, sp, 0.), (-sp * cr, cp * cr, sr), (sp * sr, -cp * sr, cr)):
+            out += [cy * a - ky * c, b, ky * a + cy * c, 0.]
+        out += [x, h, z, 1.]
+        glUniformMatrix4fv(self.world["u_model"], 1, 0, _f(out))
+        glDrawArrays(GL_TRIANGLES, 0, m.n)
 
     def textured(self, m, tid, ground=False):
         self.use(self.tex)
