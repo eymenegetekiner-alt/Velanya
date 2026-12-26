@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""VELANYA - Android sürümü (dokunmatik düğmeli). GitHub Actions bunu APK yapar."""
+"""VELANYACRAFT - Android sürümü (dokunmatik düğmeli). GitHub Actions bunu APK yapar."""
 import os, math, random, json, time
 from array import array
 
@@ -27,7 +27,7 @@ def open_window():
 
 
 open_window()
-pygame.display.set_caption("Velanya")
+pygame.display.set_caption("VelanyaCraft")
 import motor3d as E3                                  # OpenGL penceresi açıldıktan sonra
 from motor3d import palette
 import ucus3d as U3
@@ -111,7 +111,7 @@ def mouse_pos(p=None):
 
 def loading(msg="Yükleniyor..."):
     screen.fill((18, 24, 50))
-    text(screen, "VELANYA", (W // 2, H // 2 - 40), 60, GOLD, True, center=True)
+    text(screen, "VELANYACRAFT", (W // 2, H // 2 - 40), 60, GOLD, True, center=True)
     text(screen, msg, (W // 2, H // 2 + 30), 20, center=True)
     R.cur = R.bound = None
     R.overlay(screen, True)
@@ -3932,8 +3932,8 @@ class Title:
         G.city = city
 
     def draw(self, s):
-        text(s, "VELANYA", (W // 2 + 4, 134), 92, INK, True, center=True)
-        text(s, "VELANYA", (W // 2, 130), 92, GOLD, True, center=True)
+        text(s, "VELANYACRAFT", (W // 2 + 4, 134), 92, INK, True, center=True)
+        text(s, "VELANYACRAFT", (W // 2, 130), 92, GOLD, True, center=True)
         panel(s, (W // 2 - 190, 188, 380, 34), alpha=150)
         text(s, "Un vela, un doma.  (Bir dil, bir ev.)", (W // 2, 205), 20, center=True)
         for n, f, r in self.buttons():
@@ -4155,7 +4155,7 @@ def crash_screen():
         R.in3d = False
         R.cur = R.bound = None
         screen.fill((30, 20, 40, 255))
-        text(screen, "Velanya hata verdi. Bu ekranın görüntüsünü at:", (30, 20), 22, GOLD, True)
+        text(screen, "VelanyaCraft hata verdi. Bu ekranın görüntüsünü at:", (30, 20), 22, GOLD, True)
         for i, l in enumerate([q for p in msg.split("\n") for q in wrap(p, 15, W - 60)][-26:]):
             text(screen, l, (30, 60 + i * 21), 15)
         R.overlay(screen, True)

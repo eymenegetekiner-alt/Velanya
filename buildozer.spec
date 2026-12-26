@@ -1,5 +1,5 @@
 [app]
-title = Velanya
+title = VelanyaCraft
 package.name = velanya
 package.domain = org.velanya
 source.dir = .

@@ -55,7 +55,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Velanya v1.0.${{ github.run_number }}
+          name: VelanyaCraft v1.0.${{ github.run_number }}
           body: ${{ github.event.head_commit.message }}
           files: Velanya.apk
           make_latest: "true"

@@ -1,4 +1,4 @@
-# Velanya
+# VelanyaCraft
 
 3D şehir yaşam oyunu, Android sürümü (dokunmatik düğmeli).
 
