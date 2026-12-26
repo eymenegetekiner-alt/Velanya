@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """VelanyaCraft çok oyunculu: aynı Wi-Fi'daki bilgisayar, tablet ve telefonlar. Bir cihaz odayı kurar, diğerleri IP ile girer."""
-import hashlib, hmac, json, math, os, socket, threading, time
+import hashlib, hmac, json, math, os, select, socket, threading, time
 
 PORT = 50513
 BIZIM = "192.168.1.13"
@@ -110,7 +110,7 @@ class Server:
         c, me = Lines(s), None
         try:
             nonce = os.urandom(16).hex()
-            c.send(dict(oda=self.room, sifre=bool(self.pw), n=nonce))
+            c.send(dict(oda=self.room, sifre=bool(self.pw), n=nonce, kisi=len(self.cl)))
             d = c.read()
             n, t = self.bad.get(ip, (0, 0))
             if n >= 5 and time.time() - t < 30:              # şifre denemesini yavaşlat
@@ -185,15 +185,71 @@ class Server:
             q["c"].close()
 
 
+def knock(ips, wait=1.6):
+    """Ev ağındaki cihazların oyun kapısını (sadece PORT) aynı anda çalar; oda varsa kendini tanıtır."""
+    out, wait_c, wait_r = {}, {}, {}
+    for ip in ips:
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.setblocking(False)
+        try:
+            s.connect_ex((ip, PORT))
+            wait_c[s] = ip
+        except OSError:
+            s.close()
+    end = time.time() + wait
+    while (wait_c or wait_r) and time.time() < end:
+        try:
+            r, w, x = select.select(list(wait_r), list(wait_c), list(wait_c), .1)
+        except (OSError, ValueError):
+            break
+        for s in set(w) | set(x):
+            ip = wait_c.pop(s, None)
+            if ip and s.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR) == 0 and s not in x:
+                wait_r[s] = [ip, b""]
+            else:
+                s.close()
+        for s in r:
+            q = wait_r[s]
+            try:
+                d = s.recv(1024)
+            except OSError:
+                d = b""
+            q[1] += d
+            if not d or b"\n" in q[1] or len(q[1]) > 4000:
+                try:
+                    h = json.loads(q[1].split(b"\n")[0].decode("utf-8"))
+                    if "oda" in h:
+                        out[q[0]] = dict(oda=str(h["oda"])[:30], sifre=bool(h.get("sifre")), n=int(num(h.get("kisi"), 99)))
+                except (ValueError, TypeError):
+                    pass
+                del wait_r[s]
+                s.close()
+    for s in list(wait_c) + list(wait_r):
+        s.close()
+    return out
+
+
 def search():
-    """Ağdaki açık odalar: [(ip, bilgi)]."""
+    """Ağdaki açık odalar: [(ip, bilgi)]. Önce duyuru, sonra tek tek kapı çalma."""
+    out = {}
+    ip = my_ip()
+    if ip != "127.0.0.1":
+        net = ip.rsplit(".", 1)[0]
+        for k in range(1, 255, 64):
+            out.update(knock(["%s.%d" % (net, q) for q in range(k, min(255, k + 64))], 1.))
+    out.update({k: v for k, v in announce().items() if k not in out})
+    return sorted(out.items())
+
+
+def announce():
+    """Yayınla sorar: 'oda var mı?'"""
     out = {}
     u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         u.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         u.settimeout(.25)
         ip = my_ip()
-        for k in range(5):
+        for k in range(3):
             for a in ("255.255.255.255", ip.rsplit(".", 1)[0] + ".255", BIZIM, "127.0.0.1"):
                 try:
                     u.sendto(b"VELANYACRAFT?", (a, PORT))
@@ -209,7 +265,7 @@ def search():
                     pass
     finally:
         u.close()
-    return sorted(out.items())
+    return out
 
 
 class Net:
@@ -248,7 +304,7 @@ class Net:
     def _run(self, ip, name, pw, gen):
         c, was = None, False
         try:
-            s = socket.create_connection((ip, PORT), 5)
+            s = socket.create_connection((ip, PORT), 4)
             s.settimeout(8)
             c = Lines(s)
             h = c.read()
