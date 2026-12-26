@@ -269,6 +269,7 @@ def set_ui(u):
     ui = u
 
 
+NEEDS = [False]                      # False: açlık ve enerji yok (Ayarlar'dan açılır)
 MONEY = [False]                      # False: her şey ücretsiz (ESC menüsünden açılır)
 
 
@@ -327,6 +328,7 @@ def save_game(silent=False):
     if isinstance(scene, City):
         scene.store_car()
         G.px, G.py = scene.x, scene.y
+    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0])
     G.trip = scene.t if isinstance(scene, Train) else None
     d = {k: v for k, v in G.__dict__.items() if k not in ("stars", "cool", "dirty", "task")}
     try:
@@ -345,6 +347,8 @@ def load_game():
             d = json.load(f)
         G = State()
         G.__dict__.update(d)
+        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS)):
+            q[0] = d.get("ayar", {}).get(k, q[0])
         return True
     except (OSError, ValueError):
         return False
@@ -359,6 +363,8 @@ def tick(dt):
         G.day += 1
         new_listings()
         toast("Yeni gün: %d. gün. 2. El'de yeni ilanlar var." % G.day, GOLD)
+    if not NEEDS[0]:
+        G.food = G.energy = 100.
     G.food = max(0, G.food - dt * .14)
     G.energy = max(0, G.energy - dt * .07)
     if isinstance(scene, (Train, Cab, Jet)):                 # uzun yolculukta açlıktan bayılma
@@ -729,8 +735,8 @@ gari büyük|pini küçük|ova nerede|komo nasıl|ke / ki ne / kim|pe geçmiş z
 
 
 def app_status():
-    phone_menu("Durum", [], "Can: %d\nTokluk: %d\nEnerji: %d\n\nMeslek: %s\nAraba: %s (%s)\nBenzin: %d\nPara: %d luma\nOyun rekoru: %d" % (
-        G.hp, G.food, G.energy, G.job or "yok", G.car["ad"], G.car["city"], G.car["fuel"], G.money, G.best))
+    phone_menu("Durum", [], "Can: %d\n%s\nMeslek: %s\nAraba: %s (%s)\nBenzin: %d\nPara: %d luma\nOyun rekoru: %d" % (
+        G.hp, "Tokluk: %d\nEnerji: %d\n" % (G.food, G.energy) if NEEDS[0] else "", G.job or "yok", G.car["ad"], G.car["city"], G.car["fuel"], G.money, G.best))
 
 
 def open_map():
@@ -2331,16 +2337,18 @@ def prompt(s, msg):
 
 
 def draw_stats(s, speed=0):
-    panel(s, (12, 12, 236, 126))
+    rows = [("Can", G.hp, RED)] + ([("Tokluk", G.food, (235, 160, 70)), ("Enerji", G.energy, BLUE)] if NEEDS[0] else [])
+    end = 52 + len(rows) * 20
+    panel(s, (12, 12, 236, end + 14))
     text(s, money_text(), (26, 16), 22, GOLD, True)
     text(s, "%02d:%02d" % (G.time // 60, G.time % 60), (234, 20), 18, right=True)
-    for i, (n, v, c) in enumerate((("Can", G.hp, RED), ("Tokluk", G.food, (235, 160, 70)), ("Enerji", G.energy, BLUE))):
+    for i, (n, v, c) in enumerate(rows):
         y = 50 + i * 20
         text(s, n, (26, y), 14)
         pygame.draw.rect(s, (60, 65, 90), (86, y + 6, 148, 9), border_radius=4)
         pygame.draw.rect(s, c, (86, y + 6, 148 * clamp(v, 0, 100) / 100, 9), border_radius=4)
-    text(s, "%s, %s" % (G.city, G.job or "işsiz"), (26, 112), 14, GREY)
-    text(s, "%d km/sa" % speed, (234, 112), 14, right=True)
+    text(s, "%s, %s" % (G.city, G.job or "işsiz"), (26, end), 14, GREY)
+    text(s, "%d km/sa" % speed, (234, end), 14, right=True)
 
 
 _od = []
@@ -3940,24 +3948,34 @@ def quit_game():
     running = False
 
 
+def settings_menu():
+    """Grafik, para, açlık/enerji ve kamera ayarları."""
+    def flip(q):
+        q[0] = not q[0]
+        _slow[0] = 0.
+        play("ok")
+        settings_menu()
+
+    def view():
+        CAM.first = not CAM.first
+        settings_menu()
+
+    set_ui(Menu("Ayarlar", [("Açlık ve enerji", lambda: flip(NEEDS), "Açık" if NEEDS[0] else "Kapalı"),
+                            ("Para", lambda: flip(MONEY), "Açık" if MONEY[0] else "Kapalı (ücretsiz)"),
+                            ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
+                            ("Kamera", view, "Göz hizası" if CAM.first else "Arkadan"), ("Geri", pause_menu)],
+                "Değiştirmek için üstüne bas. Oyunu kaydedince ayarlar da kaydedilir.", back=lambda: (pause_menu(), ui)[1]))
+
+
 def pause_menu():
     def title():
         global scene
         scene = Title()
 
-    def quality():
-        QUALITY[0] = not QUALITY[0]
-        _slow[0] = .0
-        pause_menu()
-
-    def money():
-        MONEY[0] = not MONEY[0]
-        pause_menu()
-
     def sv():
         save_game()
 
-    set_ui(Menu("Duraklatıldı", [("Devam et", None), ("Kaydet", sv), ("Grafik: " + ("Yüksek" if QUALITY[0] else "Düşük (hızlı)"), quality), ("Para: " + ("Açık" if MONEY[0] else "Kapalı (her şey ücretsiz)"), money), ("Ana menü (kaydetmeden)", title), ("Kaydet ve çık", lambda: (save_game(True), quit_game()))],
+    set_ui(Menu("Duraklatıldı", [("Devam et", None), ("Kaydet", sv), ("Ayarlar", settings_menu, ">"), ("Ana menü (kaydetmeden)", title), ("Kaydet ve çık", lambda: (save_game(True), quit_game()))],
                 HELP.replace("       ", "\n")))
 
 
@@ -4102,7 +4120,7 @@ def frame(dt):
             text(screen, "X", q.center, 28, WHITE, True, center=True)
         elif not isinstance(scene, Title):
             TOUCH.draw(screen)
-        y = 146 if not isinstance(scene, (Title, Train, Cab, Jet)) else 70
+        y = (146 if NEEDS[0] else 106) if not isinstance(scene, (Title, Train, Cab, Jet)) else 70
         for t in toasts:
             w = render(t[0], 16, tuple(t[2])).get_width() + 26
             panel(screen, (12, y, w, 30), alpha=int(230 * clamp(t[1] * 2, 0, 1)), radius=8)
