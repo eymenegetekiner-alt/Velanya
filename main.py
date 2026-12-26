@@ -31,6 +31,7 @@ pygame.display.set_caption("VelanyaCraft")
 import motor3d as E3                                  # OpenGL penceresi açıldıktan sonra
 from motor3d import palette
 import ucus3d as U3
+import ag, threading
 from sehirler import TURKIYE, SEHIR, KARLI, KIYI, ISIMLER, SOZLER, km, saat, seferler
 
 
@@ -2262,6 +2263,8 @@ class City:
                 q.draw3d()
         if me:
             R.person(0, MYPAL, self.x, gy, self.y, self.ang, self.walk, self.amp)
+        if minutes is None:
+            mp_draw3d(ground_h)
         if snow:
             R.snowfall()
         if minutes is None:
@@ -2776,6 +2779,7 @@ class Station:
                  hold=1. if self.fly and self.stamp else 0.)
         for x, z, k, pal in self.seated:
             R.person(k, pal, x, 0, z, math.pi / 2, sit=1.)
+        mp_draw3d()
         for p in self.people:
             R.person(p["kind"], p["pal"], p["x"], 0, p["y"], p["ang"], p["walk"], p["amp"], s=p["size"])
         if not CAM.first:
@@ -2995,6 +2999,7 @@ class Train:
                 R.person(p["kind"], p["pal"], q[0] - 1.4 * math.cos(self.facing(q)), 0, q[1], self.facing(q), sit=1.)
         if abs(630 - cam[0]) < 400:
             R.person(1, BARISTA, 625, 0, -19, math.pi / 2)
+        mp_draw3d()
         if not (self.sit or CAM.first):
             R.shadows([(self.x, .1, self.z, 7, 7, 0)])
             R.person(0, MYPAL, self.x, 0, self.z, self.ang, self.walk, self.amp)
@@ -3568,6 +3573,7 @@ class Airport:
             if at or k >= 1:
                 R.mesh6(R.car(c[4]), 720, h, z, math.pi / 2, -.32 if 0 < h < 25 else 0, 0, [v / 255 for v in c[3]])
         R.shadows(sh)
+        mp_draw3d()
         for p in self.people:
             R.person(p["kind"], p["pal"], p["x"], 0, p["y"], p["ang"], p["walk"], p["amp"], s=p["size"])
         R.person(1, CONDPAL, 1310, 0, 40, -math.pi / 2)
@@ -3847,6 +3853,7 @@ class Flight(Train):
             if abs(q[0] - cam[0]) < 260:
                 R.person(p["kind"], p["pal"], q[0] - 1.4, 0, q[1], 0., sit=1.)
         R.person(1, CONDPAL, self.LEN - 18, 0, 12, math.pi)
+        mp_draw3d()
         if not (self.sit or CAM.first):
             R.shadows([(self.x, .1, self.z, 7, 7, 0)])
             R.person(0, MYPAL, self.x, 0, self.z, self.ang, self.walk, self.amp)
@@ -3855,6 +3862,348 @@ class Flight(Train):
 def go_airport(kind="", car=False):
     global scene
     scene = Airport(kind, car)
+
+
+# ------------------------------------------------------------------ çok oyunculu
+NET = ag.Net()
+MPSET = os.path.join(os.path.dirname(SAVE), "velanya_oda.json")
+MP = dict(ad="", ip="", sifre={})
+_ghost = {}                          # başka oyuncuların ekrandaki yumuşatılmış yeri
+
+
+def mp_load():
+    try:
+        with open(MPSET, encoding="utf-8") as f:
+            d = json.load(f)
+        MP.update(ad=str(d.get("ad", ""))[:14], ip=str(d.get("ip", ""))[:15], sifre=dict(d.get("sifre", {})))
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+def mp_save():
+    try:
+        with open(MPSET, "w", encoding="utf-8") as f:
+            json.dump(MP, f, ensure_ascii=False)
+    except OSError:
+        pass
+
+
+mp_load()
+
+
+class TextInput:
+    """Yazı kutusu: klavyeyle ya da ekrandaki tuşlarla."""
+    ABC = ["1234567890", "qwertyuıopğü", "asdfghjklşi", "zxcvbnmöç_-"]
+    NUM = ["123", "456", "789", ".0"]
+
+    def __init__(self, title, value, done, back=None, limit=14, ip=False, hint=""):
+        self.title, self.v, self.done, self.back, self.limit, self.ip, self.hint = title, value, done, back, limit, ip, hint
+        self.up = not value and not ip
+
+    def keys(self):
+        rows = self.NUM if self.ip else self.ABC
+        w = min(86, (W - 40) // max(len(r) for r in rows))
+        out = []
+        for j, r in enumerate(rows):
+            x0 = W // 2 - len(r) * w // 2
+            out += [(c, pygame.Rect(x0 + i * w + 2, 210 + j * 72, w - 5, 67)) for i, c in enumerate(r)]
+        y = 210 + len(rows) * 72
+        out.append(("SİL", pygame.Rect(W // 2 - 370, y, 170, 62)))
+        if not self.ip:
+            out.append(("BÜYÜK" if not self.up else "küçük", pygame.Rect(W // 2 - 190, y, 170, 62)))
+        out.append(("TAMAM", pygame.Rect(W // 2 + 170, y, 200, 62)))
+        return out
+
+    def cap(self, c):
+        return {"i": "İ", "ı": "I"}.get(c, c.upper()) if self.up and not self.ip else c
+
+    def put(self, c):
+        ok = c in "0123456789." if self.ip else c.isalnum() or c in " _-"
+        if c and ok and len(self.v) < self.limit:
+            self.v += c
+            self.up = False
+
+    def press(self, k):
+        if k == "SİL":
+            self.v = self.v[:-1]
+        elif k in ("BÜYÜK", "küçük"):
+            self.up = not self.up
+        elif k == "TAMAM":
+            set_ui(None)
+            self.done(self.v.strip())
+        else:
+            self.put(self.cap(k))
+
+    def update(self, dt):
+        pass
+
+    def event(self, e):
+        if e.type == pygame.KEYDOWN:
+            if e.key == pygame.K_ESCAPE:
+                set_ui(None)
+                if self.back:
+                    self.back()
+            elif e.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                self.press("TAMAM")
+            elif e.key == pygame.K_BACKSPACE:
+                self.press("SİL")
+            elif len(e.unicode) == 1:
+                self.put(e.unicode)
+        elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
+            for k, r in self.keys():
+                if r.collidepoint(e.pos):
+                    play("ok")
+                    return self.press(k)
+
+    def draw(self, s):
+        panel(s, (8, 8, W - 16, H - 16), alpha=246, border=GOLD)
+        text(s, self.title, (W // 2, 42), 26, GOLD, True, center=True)
+        text(s, self.hint, (W // 2, 76), 15, GREY, center=True)
+        b = pygame.Rect(W // 2 - 260, 104, 520, 66)
+        pygame.draw.rect(s, (44, 51, 78), b, border_radius=12)
+        pygame.draw.rect(s, GOLD, b, 2, border_radius=12)
+        text(s, self.v + ("|" if pygame.time.get_ticks() // 500 % 2 else " "), b.center, 32, WHITE, True, center=True)
+        for k, r in self.keys():
+            pygame.draw.rect(s, (60, 140, 90) if k == "TAMAM" else (130, 65, 70) if k == "SİL" else (74, 88, 135), r, border_radius=10)
+            text(s, k if len(k) > 1 else self.cap(k), r.center, 20 if len(k) > 1 else 28, WHITE, True, center=True)
+
+
+def mp_need_name(then):
+    """Kullanıcı adı yoksa önce onu sorar."""
+    if MP["ad"]:
+        return then()
+
+    def done(v):
+        if not v:
+            toast("Bir kullanıcı adı yaz.", RED)
+            return mp_need_name(then)
+        MP["ad"] = ag.clean_name(v)
+        mp_save()
+        then()
+    set_ui(TextInput("Kullanıcı adın ne olsun?", "", done, mp_menu, hint="Arkadaşların seni bu adla görecek. Gerçek soyadını yazma."))
+
+
+def mp_join(ip, pw=None):
+    MP["ip"] = ip
+    toast("%s odasına bağlanılıyor..." % ip, GOLD)
+    NET.join(ip, MP["ad"], MP["sifre"].get(ip, "") if pw is None else pw)
+
+
+def mp_ask_pw(ip, why=""):
+    set_ui(TextInput("Oda şifresi", "", lambda v: mp_join(ip, v) if v else mp_menu(), mp_menu, 16, hint=why or "%s odası şifreli." % ip))
+
+
+def mp_create():
+    def done(pw):
+        MP["sifre"]["benim"] = pw
+        mp_save()
+        NET.create(MP["ad"], pw)
+    set_ui(TextInput("Odana şifre koy", MP["sifre"].get("benim", ""), done, mp_menu, 16, hint="Arkadaşların bu şifreyle girecek. Başka yerde kullandığın bir şifreyi yazma. Boş bırakırsan herkes girer."))
+
+
+def mp_ours():
+    """Bizim oda: 192.168.1.13. Bu cihaz oysa odayı kendisi kurar."""
+    if ag.my_ip() == ag.BIZIM and not NET.host:
+        toast("Bu cihaz %s, bizim odayı sen kuruyorsun." % ag.BIZIM, GOLD)
+        return mp_create()
+    mp_join(ag.BIZIM)
+
+
+def mp_other():
+    def done(v):
+        p = v.split(".")
+        if len(p) != 4 or not all(q.isdigit() and int(q) < 256 for q in p):
+            toast("IP adresi yanlış. Örnek: 192.168.1.20", RED)
+            return mp_other()
+        mp_join(v)
+    set_ui(TextInput("Odanın IP adresi", MP["ip"] if MP["ip"] not in ("", ag.BIZIM) else "192.168.1.", done, mp_menu, 15, True, "Odayı kuran kişinin ekranında yazar."))
+
+
+_found = [None]
+
+
+def mp_search():
+    _found[0] = None
+
+    def work():
+        r = ag.search()
+        _found[0] = r
+    threading.Thread(target=work, daemon=True).start()
+    toast("Wi-Fi'daki odalar aranıyor...", GOLD)
+
+
+def mp_place(q):
+    """Oyuncunun yerini okunur yazar."""
+    k, _, c = q["yer"].partition(":")
+    return {"sehir": c, "istasyon": c + " istasyonu", "hava": c + " havalimanı", "tren": "trende", "ucak": "uçakta", "jet": "savaş uçağında", "kabin": "tren sürüyor"}.get(k, "menüde")
+
+
+def mp_menu():
+    if NET.on:
+        o = [("%s (%s)" % (q["ad"], mp_place(q)), (lambda i=i: mp_goto(i)), "Yanına git") for i, q in sorted(NET.players.items())]
+        info = "Oda: %s\nAdın: %s   Kişi: %d" % (NET.room, NET.ad, len(NET.players) + 1)
+        if NET.host:
+            info += "\nArkadaşların şu IP'yi yazsın: %s" % ag.my_ip()
+
+        def out():
+            NET.leave()
+            _ghost.clear()
+            toast("Odadan çıktın." if not NET.host else "Oda kapandı.")
+        return set_ui(Menu("Çok oyunculu", o + [("Odadan çık" + (" (oda kapanır)" if NET.host else ""), out)], info))
+
+    def name():
+        def done(v):
+            if v:
+                MP["ad"] = ag.clean_name(v)
+                mp_save()
+            mp_menu()
+        set_ui(TextInput("Kullanıcı adı", MP["ad"], done, mp_menu, hint="Arkadaşların seni bu adla görecek. Gerçek soyadını yazma."))
+    set_ui(Menu("Çok oyunculu", [("Bizim odaya katıl", lambda: mp_need_name(mp_ours), ag.BIZIM), ("Oda oluştur (bu cihazda)", lambda: mp_need_name(mp_create), "şifreli"),
+                                 ("Yeni odaya katıl", lambda: mp_need_name(mp_other), "IP yaz"), ("Odaları ara", lambda: mp_need_name(mp_search), "Wi-Fi"),
+                                 ("Kullanıcı adı", name, MP["ad"] or "yaz")],
+                "Herkes aynı Wi-Fi'da olmalı.\nBu cihazın IP'si: %s" % ag.my_ip()))
+
+
+def mp_goto(i):
+    """Arkadaşının yanına ışınlan."""
+    global scene
+    q = NET.players.get(i)
+    k, _, c = (q or {}).get("yer", "").partition(":")
+    if k not in ("sehir", "istasyon", "hava") or c not in CITIES:
+        return toast("Şu an yanına gidilemez, yolculukta ya da menüde.", RED)
+    if isinstance(scene, (Train, Cab, Jet)):
+        return toast("Önce yolculuğun bitsin.", RED)
+    if isinstance(scene, City):
+        scene.store_car()
+    G.city, G.gps, G.task = c, None, None
+    if k == "sehir":
+        scene = City((q["x"] + 16, q["y"] + 10))
+    elif k == "istasyon":
+        scene = Station()
+        scene.x, scene.y = clamp(q["x"] + 14, 16, 1056), clamp(q["y"], 224, 620)
+    else:
+        scene = Airport()
+        scene.x, scene.y = clamp(q["x"] + 14, -700, 2300), clamp(q["y"], -530, 48)
+    play("bilet")
+    toast("%s yanındasın!" % q["ad"], GREEN)
+
+
+def mp_key():
+    """Aynı yazıya sahip oyuncular birbirini görür."""
+    s = scene
+    if isinstance(s, City):
+        return "sehir:" + G.city
+    if isinstance(s, Station):
+        return "istasyon:" + G.city
+    if isinstance(s, Airport):
+        return "hava:" + G.city
+    if isinstance(s, Train):
+        return "%s:%s>%s" % ("ucak" if isinstance(s, Flight) else "tren", s.t["from"], s.t["to"])
+    return "jet:" if isinstance(s, Jet) else "kabin:" if isinstance(s, Cab) else ""
+
+
+def mp_mine():
+    """Kendi durumum."""
+    s, d = scene, dict(yer=mp_key(), k=0)
+    if isinstance(s, City) and s.drive:
+        c = s.drive
+        d.update(x=round(c.x, 1), y=round(c.y, 1), a=round(c.ang, 3), car=c.model, col=list(c.color))
+    elif isinstance(s, Train):
+        p = s.sit or (s.x, s.z)
+        d.update(x=round(p[0], 1), y=round(p[1], 1), a=round(s.facing(s.sit) if s.sit else s.ang, 3), sit=1 if s.sit else 0)
+    elif hasattr(s, "ang"):
+        d.update(x=round(s.x, 1), y=round(s.y, 1), a=round(s.ang, 3))
+    if NET.host:
+        d["t"] = round(G.time, 1)
+    return d
+
+
+def mp_tick(dt):
+    """Her karede: olaylar, yer gönderme, arkadaşların hareketini yumuşatma."""
+    for e in NET.poll():
+        if e[0] == "ok":
+            ip = "benim" if NET.host else e[2]
+            MP["sifre"][ip] = e[3]
+            mp_save()
+            play("bilet")
+            toast("%s: bağlandın!" % e[1], GREEN)
+            if NET.host:
+                toast("Arkadaşların şu IP'yi yazsın: %s" % ag.my_ip(), GOLD)
+            if isinstance(scene, Title):                     # başlıktaysa oyuna gir
+                scene.cont() if os.path.exists(SAVE) else scene.new()
+        elif e[0] == "sifre":
+            if len(e) > 2:
+                toast(e[2], RED)
+            mp_ask_pw(e[1], e[2] if len(e) > 2 else "")
+        elif e[0] == "hata":
+            _ghost.clear()
+            play("hata")
+            toast(e[1], RED)
+        else:
+            play("ok")
+            toast(e[1] + (" odaya girdi." if e[0] == "gir" else " odadan çıktı."), GREEN if e[0] == "gir" else GREY)
+    if _found[0] is not None:
+        l, _found[0] = _found[0], None
+        if not l:
+            toast("Açık oda bulunamadı.", RED)
+        else:
+            set_ui(Menu("Bulunan odalar", [("%s (%d kişi)" % (q["oda"], q["n"]), (lambda ip=ip: mp_join(ip)), ("şifreli " if q["sifre"] else "") + ip) for ip, q in l],
+                        "Girmek için odaya bas.", back=lambda: (mp_menu(), ui)[1]))
+    if not NET.on:
+        return
+    NET.send(mp_mine())
+    if NET.time is not None and not NET.host and not isinstance(scene, Title):    # gece ve gündüz herkeste aynı
+        d = (NET.time - G.time + 720) % 1440 - 720
+        if abs(d) > 4:
+            G.time = (G.time + d) % 1440
+    pl = NET.players
+    for i in list(_ghost):
+        if i not in pl:
+            del _ghost[i]
+    for i, q in pl.items():
+        g = _ghost.get(i)
+        if not g or g["yer"] != q["yer"] or abs(g["x"] - q["x"]) + abs(g["y"] - q["y"]) > 400:
+            r = random.Random(q["ad"])
+            g = _ghost[i] = dict(yer=q["yer"], x=q["x"], y=q["y"], a=q["a"], walk=0., amp=0., v=0.,
+                                 pal=make_pal((r.choice(SHIRTS), r.choice(SKINS), r.choice(HAIRS)), r.choice(PANTS), r.choice(SHOES)), kind=r.randrange(5))
+        k = min(1, dt * 10)
+        dx, dy = (q["x"] - g["x"]) * k, (q["y"] - g["y"]) * k
+        g["x"] += dx
+        g["y"] += dy
+        g["a"] = turn(g["a"], q["a"], k)
+        v = math.hypot(dx, dy) / max(dt, .001)
+        g["v"] += (v - g["v"]) * min(1, dt * 8)
+        g["amp"] = clamp(g["v"] / RUN, 0, 1) ** .7 if g["v"] > 3 else 0.
+        g["walk"] += dt * g["v"] * (.30 if g["v"] < 60 else .20)
+
+
+def mp_here():
+    """Benimle aynı yerdeki oyuncular."""
+    key = mp_key()
+    return [(q, _ghost[i]) for i, q in NET.players.items() if key and q["yer"] == key and i in _ghost] if NET.on else []
+
+
+def mp_draw3d(h=lambda x, y: 0.):
+    l = mp_here()
+    if not l:
+        return
+    R.shadows([(g["x"], h(g["x"], g["y"]) + .1, g["y"], *((38, 19) if q["car"] else (9, 9)), g["a"]) for q, g in l if not q["sit"]])
+    for q, g in l:
+        if q["car"]:
+            R.mesh(R.car(q["car"]), g["x"], h(g["x"], g["y"]), g["y"], g["a"], [v / 255 for v in q["col"]])
+        else:
+            R.person(g["kind"], g["pal"], g["x"], h(g["x"], g["y"]), g["y"], g["a"], g["walk"], g["amp"], sit=1. if q["sit"] else 0.)
+
+
+def mp_names(s):
+    """Başlarının üstünde kullanıcı adları."""
+    for q, g in mp_here():
+        bubble(s, (g["x"], 36 if q["car"] else 31, g["y"]), q["ad"])
+    if NET.on:
+        l = "%s, %d kişi" % (NET.room, len(NET.players) + 1)
+        x, y = (12, H - 118) if not TOUCHY else (262, 90)
+        panel(s, (x, y, render(l, 14).get_width() + 20, 26), radius=8)
+        text(s, l, (x + 10, y + 4), 14, GREEN)
 
 
 BARISTA = make_pal(((150, 90, 60), SKINS[1], HAIRS[2]), PANTS[1], SHOES[0])
@@ -3875,7 +4224,7 @@ class Title:
         G.city, G.home = self.g, h
 
     def buttons(self):
-        o = [("Yeni oyun", self.new)]
+        o = [("Yeni oyun", self.new), ("Çok oyunculu", mp_menu)]
         if os.path.exists(SAVE):
             o.insert(0, ("Devam et", self.cont))
         o.append(("Çıkış", quit_game))
@@ -3945,6 +4294,7 @@ class Title:
 
 def quit_game():
     global running
+    NET.leave()
     running = False
 
 
@@ -3975,7 +4325,7 @@ def pause_menu():
     def sv():
         save_game()
 
-    set_ui(Menu("Duraklatıldı", [("Devam et", None), ("Kaydet", sv), ("Ayarlar", settings_menu, ">"), ("Ana menü (kaydetmeden)", title), ("Kaydet ve çık", lambda: (save_game(True), quit_game()))],
+    set_ui(Menu("Duraklatıldı", [("Devam et", None), ("Kaydet", sv), ("Çok oyunculu", mp_menu, ("%d kişi" % (len(NET.players) + 1)) if NET.on else ">"), ("Ayarlar", settings_menu, ">"), ("Ana menü (kaydetmeden)", title), ("Kaydet ve çık", lambda: (save_game(True), quit_game()))],
                 HELP.replace("       ", "\n")))
 
 
@@ -4100,6 +4450,7 @@ def frame(dt):
                 save_game(True)
     if ui and TOUCH.f:
         TOUCH.reset()
+    mp_tick(dt)
     if not isinstance(scene, Title):
         tick(dt)
     if ui:
@@ -4112,6 +4463,8 @@ def frame(dt):
     if dirty:
         screen.fill((0, 0, 0, 0))
         scene.draw(screen)
+        if not isinstance(scene, Title):
+            mp_names(screen)
         if ui:
             ui.draw(screen)
             q = close_rect()

@@ -12,6 +12,7 @@ fullscreen = 1
 icon.filename = %(source.dir)s/icon.png
 presplash.filename = %(source.dir)s/presplash.png
 presplash.color = #121832
+android.permissions = INTERNET
 android.api = 33
 android.minapi = 24
 android.build_tools_version = 34.0.0
