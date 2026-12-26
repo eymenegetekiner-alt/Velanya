@@ -7,8 +7,12 @@ on:
 permissions:
   contents: write
 jobs:
-  apk:
+  # 64 bit ve 32 bit telefonlar için ayrı ayrı derlenir, sonra tek APK'da birleştirilir
+  build:
     runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        arch: [arm64-v8a, armeabi-v7a]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,11 +45,36 @@ jobs:
       - name: Build APK
         run: |
           sed -i "s/^version = .*/version = 1.0.${{ github.run_number }}/" buildozer.spec
+          sed -i "s/^android.archs = .*/android.archs = ${{ matrix.arch }}/" buildozer.spec
           sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
           grep -n "sdk_path\|skip_update" buildozer.spec
           yes | buildozer android debug
       - name: Rename APK
-        run: cp bin/*.apk Velanya.apk
+        run: cp bin/*.apk ${{ matrix.arch }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.arch }}
+          path: ${{ matrix.arch }}.apk
+  apk:
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+      - name: One APK for both kinds of phone
+        run: |
+          BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)
+          mkdir v7 && unzip -q armeabi-v7a.apk 'lib/armeabi-v7a/*' -d v7
+          cp arm64-v8a.apk joined.apk
+          (cd v7 && zip -q -r ../joined.apk lib)
+          "$BT/zipalign" -p -f 4 joined.apk Velanya.apk
+          "$BT/apksigner" sign --ks android/debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey Velanya.apk
+          "$BT/apksigner" verify --print-certs Velanya.apk
+          unzip -l Velanya.apk | grep libmain.so
+          test "$(unzip -l Velanya.apk | grep -c libmain.so)" = 2
       - uses: actions/upload-artifact@v4
         with:
           name: Velanya-apk
