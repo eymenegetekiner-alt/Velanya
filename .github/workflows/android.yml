@@ -1,0 +1,61 @@
+# Builds Velanya as an Android APK on GitHub's computers.
+# Result: Actions -> latest run -> Artifacts -> Velanya-apk (a zip with the .apk inside)
+name: Android APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev \
+            libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          pip install --upgrade pip
+          pip install buildozer "cython<3.0"
+      - name: Use the Android SDK that GitHub already has
+        run: |
+          SDK="$ANDROID_SDK_ROOT"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-33" "platform-tools" > /dev/null
+          # older buildozer looks for tools/bin/sdkmanager
+          mkdir -p "$SDK/tools/bin"
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+          ls "$SDK/build-tools"
+          echo "SDK=$SDK" >> "$GITHUB_ENV"
+      - name: Same signing key every time (updates install over the old app)
+        run: |
+          mkdir -p ~/.android
+          cp android/debug.keystore ~/.android/debug.keystore
+      - name: Build APK
+        run: |
+          sed -i "s/^version = .*/version = 1.0.${{ github.run_number }}/" buildozer.spec
+          sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
+          grep -n "sdk_path\|skip_update" buildozer.spec
+          yes | buildozer android debug
+      - name: Rename APK
+        run: cp bin/*.apk Velanya.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Velanya-apk
+          path: Velanya.apk
+      # Releases page: direct .apk download, no zip, no sign-in.
+      # Always-newest link: https://github.com/<owner>/<repo>/releases/latest/download/Velanya.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Velanya v1.0.${{ github.run_number }}
+          body: ${{ github.event.head_commit.message }}
+          files: Velanya.apk
+          make_latest: "true"

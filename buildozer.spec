@@ -1,0 +1,24 @@
+[app]
+title = Velanya
+package.name = velanya
+package.domain = org.velanya
+source.dir = .
+source.include_exts = py,png,ttf
+source.exclude_dirs = __pycache__,.github,bin,.buildozer,android
+version = 1.0
+requirements = python3==3.10.12,hostpython3==3.10.12,pygame,pyjnius
+orientation = landscape
+fullscreen = 1
+icon.filename = %(source.dir)s/icon.png
+presplash.filename = %(source.dir)s/presplash.png
+presplash.color = #121832
+android.api = 33
+android.minapi = 24
+android.build_tools_version = 34.0.0
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+p4a.bootstrap = sdl2
+
+[buildozer]
+log_level = 2
+warn_on_root = 0
