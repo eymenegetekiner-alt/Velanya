@@ -307,8 +307,9 @@ class Player:
             who, a, b = place(t["to"]), t["gelis"] - now, t["kalkis"] - now
             n = num(max(1, min(30, math.ceil(b / 60 - .25))))
             if a > 25:
-                if self.once("bekle", t["kalkis"]) and a < 1800:
-                    self.say(*who, "treni", num(max(1, min(30, round(a / 60)))), "gelecek")
+                left = max(1, round(a / 60))                  # ilk girişte, sonra 10, 5, 3, 2, 1 kala
+                if left <= 30 and (self.once("bekle", t["kalkis"]) or left in (10, 5, 3, 2, 1)) and self.once("dk", t["kalkis"], left):
+                    self.say(*who, "treni", num(left), "gelecek")
             elif a > -4:
                 if self.once("gel", t["kalkis"]):
                     self.mem.add(("peron", t["kalkis"]))
@@ -328,7 +329,10 @@ class Player:
                 c = random.choice(ILCE[c])[1]
             if c != G.city:
                 a, b, _ = seferler("tren", G.city, c)[0 if first else random.randrange(6)]
-                self.say("perona" if first else None, *place(c), "treni", num(max(1, min(30, round((b - now) / 60)))), "sonra", "sari" if first else None)
+                if first or a - now < 80:                     # peronda ya da girmek üzere
+                    self.say("perona", *place(c), "treni", num(max(1, min(30, round((b - now) / 60)))), "sonra", "sari")
+                else:                                         # daha yolda
+                    self.say(*place(c), "treni", num(max(1, min(30, round((a - now) / 60)))), "gelecek")
             self.next = self.t + random.uniform(32, 50)
 
     def train(self, S, G, want, dt):
