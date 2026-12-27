@@ -4543,9 +4543,9 @@ def app_taxi():
         scene.cab = None
         toast("Taksi iptal edildi.")
     o = [("Taksiyi iptal et", drop)] if scene.cab and not scene.ride else []
-    o += [("Şehirden çık", app_road, ">")]
+    o += [("Başka şehre git", lambda: app_road(True), ">")]
     o += [(PLACES[b["type"]][0], (lambda b=b: scene.call((PLACES[b["type"]][0], b["door"], True))), "45") for b in scene.b if b["type"] in PLACES]
-    phone_menu("Taksi", o, "Taksi yanına gelir, seni sokaklardan götürür.")
+    phone_menu("Taksi", o, "Taksi yanına gelir. Şehir içinde de, başka şehre ya da ilçeye de götürür.")
 
 
 def place_menu(name, p, b=None):
@@ -4577,7 +4577,7 @@ def draw_route(s, pt):
         pygame.draw.lines(s, GOLD, False, [pt(k) for k in l], 3)
 
 
-def app_road():
+def app_road(taxi=False):
     """Şehirden çık: arabanla ya da taksiyle, önce şehrin yollarından çıkışa gidilir."""
     if isinstance(scene, (Train, Cab, Jet, Road)):
         return toast("Önce yolculuğun bitsin.", RED)
@@ -4597,14 +4597,25 @@ def app_road():
                 G.cikis = [c, v]
                 G.gps = list(EXIT)
                 toast("Sarı yolu izle, yeşil tabelalı çıkışa sür." if S.drive else "Arabana bin, sarı yolu izleyip çıkışa sür.", GOLD)
-            if S.ride or not S.mycar:
+            if S.ride or taxi or not S.mycar:
                 return S.call(None, (c, v))
             if mine:
                 return car()
             set_ui(Menu("Neyle gidelim?", [("Kendi arabamla", car), ("Taksiyle", lambda: S.call(None, (c, v)), "45")], "Önce şehrin yollarından çıkışa gidilir, sonra %s yolu başlar." % c))
         far = km(G.city, c)
-        set_ui(TextInput("Yolda en çok kaç km/sa gidilsin?", "", go, app_road, 60, num=True, hint="Yol %s. 120 ile yaklaşık %s. Sınır yok." % (yol(far * 1000), dur(int(far * 30), True))))
-    set_ui(CityGrid("Şehirden çık: nereye?", speed, None, None, skip=G.city))
+        set_ui(TextInput("Taksi en çok kaç km/sa gitsin?" if taxi else "Yolda en çok kaç km/sa gidilsin?", "120" if taxi else "", go, lambda: app_road(taxi), 60, num=True, hint="Yol %s. 120 ile yaklaşık %s. Sınır yok." % (yol(far * 1000), dur(int(far * 30), True))))
+    set_ui(CityGrid("Taksi: hangi şehre?" if taxi else "Şehirden çık: nereye?", speed, None, None, skip=G.city))
+
+
+def taxi_ask():
+    """Yeni şehre girince taksici nereye bırakacağını sorar."""
+    S = scene
+
+    def go(b):
+        if S.ride:
+            S.call((PLACES[b["type"]][0], b["door"], True))
+    set_ui(Menu("Taksici: Nereye bırakayım?", [(PLACES[b["type"]][0], (lambda b=b: go(b))) for b in sorted((b for b in S.b if b["type"] in PLACES), key=lambda b: b["type"] != "istasyon")],
+                "%s göründü. Seçmezsen tren istasyonuna bırakır." % G.city, who="taksi"))
 
 
 def at_exit(self):
@@ -5366,6 +5377,8 @@ class Road:
         play("bilet")
         if arrived:
             geldin()
+            if self.taxi:
+                taxi_ask()
 
     def pilot(self):
         """Otomatik sürüş: boş şeride geç, gerekirse yavaşla."""
