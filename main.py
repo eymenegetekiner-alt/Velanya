@@ -33,6 +33,7 @@ from motor3d import palette
 import ucus3d as U3
 import gemi3d as G3
 import ev3d as E3D
+import kaptan3d as K3
 import ses as SES
 import ag, threading
 from sehirler import TURKIYE, SEHIR, KARLI, KIYI, ISIMLER, SOZLER, ILCE, deniz, km, saat, seferler
@@ -229,6 +230,8 @@ JOBS = {  # ad: (tür, çalışma yeri, ücret, görev adımları)
     "Doktor": ("mesai", "hastane", 480, ["Dinle", "Ölç", "Yaz", "Sar"]),
     "Bankacı": ("mesai", "banka", 400, ["İmza", "Say", "Mühür", "Kasa"]),
     "Makinist": ("mesai", "istasyon", 440, ["Fren", "Gaz", "Korna", "Kapı"]),
+    "Pilot": ("mesai", "havaalani", 900, ["Gaz", "Flap", "Teker", "Kol"]),
+    "Gemi Kaptanı": ("mesai", "liman", 700, ["Dümen", "Yol ver", "Düdük", "Demir"]),
     "Pompacı": ("mesai", "benzin", 220, ["Kapak", "Pompa", "Cam sil", "Fiş"]),
 }
 CARS = {  # ad: (fiyat, azami hız, ivme, renk)
@@ -744,6 +747,9 @@ def app_job():
     if not G.job:
         return phone_menu("İşim", [], "Mesleğin yok. İş Bulma Kurumu'na git (haritada İ).")
     kind, place, wage, _ = JOBS[G.job]
+    if G.job in KAPJOB:
+        f = be_pilot if G.job == "Pilot" else be_captain
+        return phone_menu("İşim: " + G.job, [("Göreve başla", f)], "Kaptan sensin. Yardımcın yanında, istersen kumandayı ona verirsin.")
     if G.job == "Makinist":
         return phone_menu("İşim: Makinist", [("Treni sür", drive_train)], "Tren kaptanısın. İstediğin yerden trene geçebilirsin.")
     if G.task:
@@ -1099,6 +1105,11 @@ class Touch:
             return [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED), ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE),
                     ("OTO", rx - 128, by - 112, 44, pygame.K_c, False, GREEN if S.auto else GREY), ("BIRAK", W - 204, 100, 34, pygame.K_b, False, (200, 120, 60)),
                     ("GÖZ", W - 124, 100, 34, pygame.K_v, False, GREY), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
+        if isinstance(S, (Pilot, Kaptan)):
+            o = [("GAZ" if isinstance(S, Pilot) else "İLERİ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
+                 ("SEN AL" if S.auto else "YARDIMCI", rx - 128, by - 112, 46, pygame.K_c, False, GREEN if S.auto else BLUE), ("BIRAK", W - 204, 100, 34, pygame.K_b, False, (200, 120, 60)),
+                 ("GÖZ", W - 124, 100, 34, pygame.K_v, False, GREY), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
+            return o + ([("DÜDÜK", rx - 128, by, 44, pygame.K_h, False, BLUE)] if isinstance(S, Kaptan) else [])
         if isinstance(S, Jet):
             return [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
                     ("TURBO", rx - 128, by - 40, 48, pygame.K_LSHIFT, True, (240, 130, 40)), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY),
@@ -2007,8 +2018,11 @@ class City:
                 G.job, G.task = j, None
                 k, pl, w, _ = JOBS[j]
                 toast("Yeni mesleğin: %s. %s" % (j, "Telefondan görev al." if k != "mesai" else "Çalışma yeri: " + PLACES[pl][0]), GREEN)
-                if pl:
+                if pl and self.find(pl):
                     G.gps = list(self.find(pl)["door"])
+                if j in KAPJOB:
+                    f = be_pilot if j == "Pilot" else be_captain
+                    set_ui(Menu("Kaptan oldun!", [("Göreve başla", f), ("Sonra", None)], "Sonra başlamak için telefonda İşim ya da %s." % PLACES[pl][0].lower(), who=t))
                 if j == "Makinist":
                     set_ui(Menu("Makinist oldun!", [("Treni şimdi sür", drive_train), ("Sonra", None)],
                                 "Sonra sürmek için: istasyon kapısı ya da telefonda İşim.", who=t))
@@ -3714,7 +3728,7 @@ class Airport:
         if self.ready() and dist(me, self.BOARD) < 62:
             return "Uçağa bin (kapı açık)", self.board
         if dist(me, self.DESK) < 75:
-            return "Uçak bileti al", self.counter
+            return "Bilet al ya da kaptan ol", self.counter
         if dist(me, (self.jx, U3.JZ)) < 130:
             return "Savaş uçağına bin", self.fighter
         if self.y > 30 and abs(self.x - 950) < 60:
@@ -3740,6 +3754,9 @@ class Airport:
             scene.x, scene.y = b["door"][0], b["door"][1] + 14
 
     def counter(self):
+        set_ui(Menu("Havalimanı", [("Uçak bileti al", self.sell), ("Kaptan pilot ol", be_pilot, "+900"), ("Vazgeç", None)], "Yolcu mu, kaptan mı?", who="ucak"))
+
+    def sell(self):
         if G.ticket:
             return toast("Zaten biletin var. Telefonda oBilet'ten bak.", GOLD)
 
@@ -3748,7 +3765,7 @@ class Airport:
                 if pay(400):
                     new_ticket("ucak", c, sure, hiz)
                     toast("Uçak hangardan çıkıyor. Yanaşınca merdivenden bin.", GOLD)
-            set_ui(TimePicker("%s uçuşu: süreyi ve hızı yaz" % c, buy, self.counter, 850))
+            set_ui(TimePicker("%s uçuşu: süreyi ve hızı yaz" % c, buy, self.sell, 850))
         set_ui(CityGrid("Normal uçak: nereye uçuyoruz?", city, None, True, skip=G.city))
 
     def board(self):
@@ -4078,6 +4095,14 @@ class Flight(Train):
     LEN, WID = 600, 14
     cabin = None
 
+    def near(self):
+        if not self.sit and self.x > self.LEN - 62:
+            return "Kaptanla konuş", self.captain
+        return super().near()
+
+    def captain(self):
+        set_ui(Menu("Kaptan pilot", [("Teşekkürler kaptan", None)], "Uçağımıza hoş geldin! Yükseklik %d metre, hız %s km/sa. %s şehrine %s kaldı. Yardımcı pilotum şimdi kumandada.\nSen de kaptan olmak istersen havalimanındaki gişeye söyle." % (self.alt() * 2.4, nokta(self.v), self.t["to"], dur(max(1, self.left), True)), who="kaptan"))
+
     def __init__(self, t):
         self.t = t
         self.clock_setup()
@@ -4154,6 +4179,7 @@ class Flight(Train):
             if abs(q[0] - cam[0]) < 260:
                 R.person(p["kind"], p["pal"], q[0] - 1.4, 0, q[1], 0., sit=1.)
         R.person(1, CONDPAL, self.LEN - 18, 0, 12, math.pi)
+        R.person(3, KAPPAL, self.LEN - 20, 0, -11, math.pi)
         mp_draw3d()
         if not (self.sit or CAM.first):
             R.shadows([(self.x, .1, self.z, 7, 7, 0)])
@@ -5018,6 +5044,8 @@ class Ferry(Train):
         self.seats = rows + [(x + o, s * 68) for x in G3.OUT for s in (-1, 1) for o in (-6, 6)] + [(240, z + o) for z in (-34, 0, 34) for o in (-6, 6)]
         self.pas = {q: self.someone() for q in self.seats if random.random() < .4}
         self.stands = [dict(self.someone(), x=x, z=z, a=a) for x, z, a in ((-60, 86, 1.57), (150, 86, 1.4), (-20, -86, -1.57), (200, -84, -1.3), (330, 48, .9), (360, -34, -.6), (-170, 84, 1.57))]
+        for q, x, z, w in ((3, 210, 24, -.3), (1, 214, -22, .3)):
+            self.stands.append(dict(kind=q, pal=KAPPAL, name="Kaptan" if q == 3 else "İkinci kaptan", say=None, x=x, z=z, a=w))
         self.cars = [(x, z, *(random.choice(["mini", "sedan", "sedan", "4x4", "spor"]), random.choice(CARCOL))) for x in (-372, -286, -204) for z in (-64, -21, 21, 64) if random.random() < .6 and (x, z) != (-204, 64)]
         if t.get("araba"):
             c = CARS[G.car["ad"]]
@@ -5026,16 +5054,7 @@ class Ferry(Train):
         CAM.yaw, CAM.pitch = 1.1, .16
         c = t["to"]
         self.key = (is_snow(c), CITIES[c]["ev"])
-        if Ferry.m is None or Ferry.m["key"] != self.key:
-            loading("Gemi hazırlanıyor...")
-            if Ferry.m is None:
-                g, w = G3.gull_mesh()
-                Ferry.m = dict(ship=G3.ship_mesh(), sea=G3.water_mesh(), wake=G3.wake_mesh(), flag=G3.flag_mesh(), bridge=G3.gangway_mesh(), gull=g, wing=w)
-            else:
-                for q in ("coast", "port"):
-                    Ferry.m[q].free()
-            Ferry.m.update(key=self.key, coast=G3.coast_mesh(*self.key), port=G3.harbor_mesh(*self.key))
-            R.bound = None
+        ferry_mesh(self.key)
         toast("Gemiye hoş geldin! Güvertede gez, salonda çay iç.", GOLD)
 
     @staticmethod
@@ -5250,10 +5269,10 @@ def port_menu():
         if t.get("gelis") and time.time() < t["gelis"]:
             return set_ui(Menu("Liman", [("Yenile", port_menu), ("Bileti iptal et", cancel), ("Kapat", None)],
                                "%s gemisi daha gelmedi. Geliş %s, kalkış %s." % (t["to"], saat(t["gelis"]), saat(t["kalkis"])), who="liman"))
-        return set_ui(Menu("Liman", [("Gemiye bin: " + t["to"], board), ("Bileti iptal et", cancel), ("Kapat", None)], "Gemin iskelede. Araban bu şehirdeyse o da biner.", who="liman"))
+        return set_ui(Menu("Liman", [("Gemiye bin: " + t["to"], board), ("Gemi kaptanı ol", be_captain, "+700"), ("Bileti iptal et", cancel), ("Kapat", None)], "Gemin iskelede. Araban bu şehirdeyse o da biner.", who="liman"))
     if t:
         return toast("Elinde başka bilet var. Telefonda oBilet'ten iptal edebilirsin.", RED)
-    set_ui(Menu("Liman", [("Gemi bileti al", lambda: set_ui(CityGrid("Gemi: nereye gidiyoruz?", city, port_menu, True, skip=G.city, uygun=port_ok)), "120"), ("Kapat", None)],
+    set_ui(Menu("Liman", [("Gemi bileti al", lambda: set_ui(CityGrid("Gemi: nereye gidiyoruz?", city, port_menu, True, skip=G.city, uygun=port_ok)), "120"), ("Gemi kaptanı ol", be_captain, "+700"), ("Kapat", None)],
                 "Limanı olan şehir ve ilçelere gemi kalkar.", who="liman"))
 
 
@@ -5470,6 +5489,469 @@ class Road:
         phone_peek(s)
 
 
+# ------------------------------------------------------------------ kaptanlar: yolcu uçağı ve gemi
+KAPPAL = make_pal(((240, 242, 248), SKINS[1], (28, 38, 74)), (30, 38, 70), (24, 24, 28))
+KAPJOB = {"Pilot": "havaalani", "Gemi Kaptanı": "liman"}
+
+
+def crew_say(self, key, msg, now=True):
+    """Yardımcı konuşur: hem ses hem altyazı."""
+    self.sub = [msg, 4.5]
+    SES.PLAYER.say(key, head=None, now=now)
+
+
+def draw_sub(self, s):
+    if self.sub and self.sub[1] > 0:
+        l = "%s: %s" % (self.mate, self.sub[0])
+        w = render(l, 18).get_width() + 36
+        panel(s, (W // 2 - w // 2, 136, w, 36), border=GOLD)
+        text(s, l, (W // 2, 154), 18, WHITE, center=True)
+
+
+class Pilot(Jet):
+    """Yolcu uçağını sen uçurursun; yanında yardımcı pilot oturur ve istersen devralır."""
+    ck = None
+    LIFT = 270.
+
+    def __init__(self, to, top):
+        super().__init__(to, top)
+        toasts.clear()
+        self.D = max(90000., self.top / KMH * .6 * 110)
+        self.mate = "Yardımcı pilot " + random.choice(NAMES)
+        self.auto, self.sub, self.done = False, None, set()
+        self.look = [.8, .1]                                  # önce yardımcı pilota bakar
+        CAM.first = True
+        if Pilot.ck is None:
+            loading("Kokpit hazırlanıyor...")
+            Pilot.ck = K3.cockpit2_mesh()
+            R.bound = None
+
+    def once(self, k, key, msg):
+        if k not in self.done:
+            self.done.add(k)
+            crew_say(self, key, msg)
+
+    def event(self, e):
+        super().event(e)
+        if e.type == pygame.KEYDOWN and e.key == pygame.K_c and self.land is None:
+            self.auto = not self.auto
+            crew_say(self, *(("kp_devral", "Kumanda bende kaptanım.") if self.auto else ("kp_sende", "Kumanda sizde kaptanım.")))
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_b:
+            set_ui(Menu("Uçuşu bırakalım mı?", [("Uçmaya devam", None), ("Geri dön: " + G.city, self.back)], "%d km kaldı." % self.far()))
+
+    def far(self):
+        return self.km * clamp(self.left() / (self.D + 3300), 0, 9)
+
+    def back(self):
+        global scene
+        scene = Airport()
+
+    def update(self, dt):
+        global scene
+        self.clk += dt
+        self.warn -= dt
+        if self.sub:
+            self.sub[1] -= dt
+        if self.clk > .8:
+            self.once("hazir", "kp_hazir", "Kaptanım, kalkışa hazırız. Gaz verebilirsiniz.")
+        if self.land is not None:                            # pist göründü, iniş
+            self.land += dt
+            self.v += (240 - self.v) * min(1, dt * 1.6)
+            self.pitch += (-.07 - self.pitch) * dt * 2
+            self.roll *= 1 - min(1, dt * 3)
+            self.h = max(60, self.h - self.h * .42 * dt)
+            self.x += min(self.v, 1500.) / KMH * .6 * dt
+            if self.land > 5:
+                p = int(JOBS["Pilot"][2] * (1. if not self.auto else .6))
+                earn(p)
+                G.city = self.to
+                G.gps = G.task = G.ticket = None
+                G.stars = G.dirty = 0
+                G.time += 60
+                scene = Airport("ucak")
+                SES.PLAYER.say("kp_indik", head=None)
+                toast("%s: Güzel iniş kaptanım. +%d luma" % (self.mate, p), GREEN)
+                save_game(True)
+            return
+        k = KEYS()
+        gas = k[pygame.K_w] - k[pygame.K_s]
+        tx = (k[pygame.K_d] or k[pygame.K_RIGHT]) - (k[pygame.K_a] or k[pygame.K_LEFT]) + self.mx
+        ty = k[pygame.K_UP] - k[pygame.K_DOWN] + self.my
+        self.mx *= 1 - min(1, dt * 2.2)
+        self.my *= 1 - min(1, dt * 2.2)
+        if TOUCHY and TOUCH.stick:
+            tx, ty = TOUCH.stick[0], -TOUCH.stick[1]
+        self.look[0] *= 1 - min(1, dt * .5)
+        self.look[1] *= 1 - min(1, dt * .5)
+        if self.auto:
+            d = (math.atan2(-self.z, self.D - self.x) - self.yaw + math.pi) % (2 * math.pi) - math.pi
+            gas, tx, ty = 1, clamp(d * 2.6, -1, 1), clamp((5200 - self.h) / 900 - self.pitch * 4, -1, 1) if self.fly else 1.
+        tx, ty = clamp(tx, -1, 1), clamp(ty, -1, 1)
+        if gas > 0:
+            self.v += self.top / 20 * dt if self.v < self.top else 0
+        elif gas < 0:
+            self.v -= self.top / 9 * dt
+        self.v = clamp(self.v, 220 if self.fly else 0, self.top)
+        self.roll += (tx * (.62 if self.fly else 0) - self.roll) * min(1, dt * 1.7)
+        if self.v > 100:
+            self.once("yuz", "kp_yuz", "Hız yüz.")
+        if self.fly:
+            self.yaw += self.roll * .42 * dt
+            self.pitch = clamp(self.pitch + ty * .42 * dt, -.42, .42)
+            if abs(ty) < .08:
+                self.pitch *= 1 - min(1, dt * .8)
+        elif self.v > self.LIFT:
+            self.once("kaldir", "kp_kaldir", "Kalkış hızı. Burnu kaldırın.")
+            if ty > .25 or self.x > 4600:
+                self.fly, self.pitch = True, .16
+        if self.fly and self.h > 240:
+            self.once("teker", "kp_teker", "Havalandık. İniş takımları yukarı.")
+        if self.h > 4600:
+            self.once("seyir", "kp_seyir", "Seyir yüksekliğindeyiz kaptanım.")
+        u = self.v / KMH * .6 * dt
+        self.x += math.cos(self.yaw) * math.cos(self.pitch) * u
+        self.z += math.sin(self.yaw) * math.cos(self.pitch) * u
+        if self.fly:
+            self.h = clamp(self.h + math.sin(self.pitch) * u * .7, 24., 9000.)
+            self.up = getattr(self, "up", False) or self.h > 420
+            if self.up and self.h < 380 and self.left() > 12000:
+                self.h, self.pitch = max(self.h, 200.), max(self.pitch, .1)
+                if self.warn <= 0:
+                    self.warn = 6.
+                    play("hata")
+                    crew_say(self, "kp_alcak", "Dikkat! Çok alçaksınız. Yükselin.")
+        elif self.x > 5200:                                  # pist bitti
+            self.x, self.v = -3300., 0.
+            self.done.discard("yuz")
+            toast("Pist bitti! Baştan: gazı bırakma.", RED)
+        if self.fly and self.left() < max(9000., self.D * .05):
+            self.land = 0.
+            crew_say(self, "kp_inis", "Pist göründü kaptanım. İnişe geçiyoruz.")
+
+    def draw3d(self):
+        a = Airport.a
+        env = E3.Env(G.time)
+        env.lamp = (0., 0., 0.)
+        first = CAM.first
+        lx, ly = self.look
+        if first:
+            y, p = self.yaw + lx, self.pitch - ly
+            roll = self.roll * math.cos(lx)
+        else:
+            y, p, roll = self.yaw + lx, self.pitch * .4 - ly, self.roll * .25
+        c, n, cp, sp = math.cos(y), math.sin(y), math.cos(p), math.sin(p)
+        H = self.h + 46
+        if first:
+            shake = math.sin(self.clk * 31) * .10 * (0 if self.fly else min(1., self.v / 200))
+            cam, look = (0., H + shake, 0.), (100 * c * cp, H + shake + 100 * sp, 100 * n * cp)
+        else:
+            d = 640 + min(200., self.v * .05)
+            cam, look = (-d * c * cp, max(20., H + 130 - d * sp), -d * n * cp), (300 * c * cp, H + 30 + 300 * sp, 300 * n * cp)
+        R.begin(cam, look, 72 if first else 62, env, (3500, 13000), self.clk, roll)
+        R.draw_sky()
+        A = U3.AIR
+        base = -14. if self.h < 1500 else 0.
+        for i in range(-1, 2):
+            for j in range(-1, 2):
+                ox, oz = i * A - self.x % A, j * A - self.z % A
+                if (ox + A / 2) * c + (oz + A / 2) * n > -A * .75:
+                    R.mesh(self.air, ox, base, oz)
+                    if self.h > 300:
+                        R.mesh(a["clouds"], ox, 2600, oz)
+        for px in (0., self.D):
+            if abs(px - self.x) < 14000 and abs(self.z) < 12000:
+                R.mesh(a["mesh"], px - self.x, 0, 700 - self.z)
+        if first:
+            inn = E3.Env(G.time, indoor=True)
+            R.env(inn, (4000, 9000))
+            R.mesh6(Pilot.ck, 0, H, 0, self.yaw, self.pitch, self.roll)
+        else:
+            R.mesh6(a["plane"], 0, self.h - 24, 0, self.yaw, self.pitch, self.roll, (.96, .97, .99))
+
+    def draw(self, s):
+        panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
+        text(s, "%s  >  %s" % (G.city, self.to), (24, 5), 20, GOLD, True)
+        text(s, "Kaptan pilotsun" + (", yardımcı pilot uçuruyor" if self.auto else "") + ("" if TOUCHY else "   W/S gaz-fren, fare/oklar yön, C yardımcı pilota ver, B bırak"), (24, 33), 14, GREY)
+        text(s, "%d km kaldı" % self.far(), (W - 24, 16), 22, WHITE, True, right=True)
+        a = math.atan2(-self.z, self.D - self.x) - self.yaw - math.pi / 2
+        x, y = W // 2 + 90, 30
+        pygame.draw.polygon(s, GOLD, [(x + math.cos(a + o) * l, y + math.sin(a + o) * l) for o, l in ((0, 24), (2.5, 18), (math.pi, 7), (-2.5, 18))])
+        for i, (n, v) in enumerate((("HIZ", (nokta(self.v) if self.v < 1e6 else kisa(self.v)) + " km/sa"), ("YÜKSEKLİK", nokta((self.h - 24) * 1.2) + " m"))):
+            panel(s, (W // 2 - 215 + i * 220, 66, 210, 58), alpha=200)
+            text(s, n, (W // 2 - 110 + i * 220, 78), 13, GREY, center=True)
+            text(s, v, (W // 2 - 110 + i * 220, 102), 26, WHITE, True, center=True)
+        draw_sub(self, s)
+        if not self.fly and not self.auto and self.land is None:
+            text(s, "Gaz ver!" if self.v < self.LIFT else "Burnu kaldır: " + ("çubuğu yukarı it" if TOUCHY else "yukarı ok"), (W // 2, 200), 28, GOLD, True, center=True)
+        if self.land is not None:
+            panel(s, (0, 0, W, H), (10, 12, 24), int(255 * clamp((self.land - 3.6) / 1.4, 0, 1)), 0)
+        phone_peek(s)
+
+
+class Kaptan(Jet):
+    """Gemiyi kaptan köşkünden sen sürersin; yanında ikinci kaptan var."""
+    br = wh = None
+    ISLES = ((1500, -2300, 520), (4300, 2100, 400), (6900, -1700, 340), (8000, 2900, 560))
+
+    def __init__(self, to, top):
+        self.to, self.top = to, float(top)
+        self.x = self.z = self.yaw = self.v = self.rud = self.clk = self.warn = self.hit = 0.
+        self.lever = 0
+        self.f = .8 * max(1., math.log10(max(10., self.top)) / 9)
+        self.end = km(G.city, to) * 14000.
+        self.mate = "İkinci kaptan " + random.choice(NAMES)
+        self.auto, self.sub, self.done, self.dock = False, None, set(), None
+        self.fly, self.land = True, None
+        self.key = (is_snow(to), CITIES[to]["ev"])
+        ferry_mesh(self.key)
+        if Kaptan.br is None:
+            loading("Kaptan köşkü hazırlanıyor...")
+            Kaptan.br, Kaptan.wh = K3.bridge_mesh(), K3.wheel_mesh()
+            R.bound = None
+        self.ships = [[random.uniform(2500, 12000) + i * 5000, random.choice([-1, 1]) * random.uniform(480, 950), random.uniform(18, 34)] for i in range(3)]
+        CAM.first, CAM.yaw, CAM.pitch = True, 0., .06
+        self.car = G.car["city"] == G.city
+
+    once = Pilot.once
+
+    def left(self):
+        return max(0., self.end - self.x)
+
+    def far(self):
+        return self.left() / 14000
+
+    def event(self, e):
+        if e.type == pygame.MOUSEMOTION:
+            CAM.mouse(e.rel)
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_h:
+            SES.play("duduk", .7)
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_c and self.dock is None:
+            self.auto = not self.auto
+            crew_say(self, *(("gk_devral", "Dümen bende kaptanım.") if self.auto else ("gk_sende", "Dümen sizde kaptanım.")))
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_b:
+            set_ui(Menu("Seferi bırakalım mı?", [("Yola devam", None), ("Geri dön: " + G.city, lambda: go_port())], "Kalan yol: " + yol(self.left() / 14)))
+
+    def pilot(self):
+        """İkinci kaptan: rotanın ortasında kalır, gemilerden kaçar."""
+        want = 0.
+        for x, z, _ in self.ships:
+            if -200 < x - self.x < 3200 and abs(z - self.z) < 330:
+                want = -260. if z > 0 else 260.
+        a = clamp((want - self.z) / 900, -.4, .4)
+        return clamp((a - self.yaw) * 5, -1, 1), 1
+
+    def update(self, dt):
+        self.clk += dt
+        self.warn -= dt
+        self.hit -= dt
+        if self.sub:
+            self.sub[1] -= dt
+        if self.clk > .8:
+            self.once("hazir", "gk_hazir", "Kaptanım, halatlar çözüldü. Yola çıkabiliriz.")
+        CAM.keys(0)
+        if self.dock is not None:                            # yanaşma: rıhtıma süzülür
+            self.dock += dt
+            rem = self.end - self.x
+            self.v = max(3., min(self.v, rem * KMH * .55 + 2))
+            self.x += self.v / KMH * dt
+            self.z += (0. - self.z) * min(1, dt * .8)
+            self.yaw += (0. - self.yaw) * min(1, dt * .9)
+            self.rud *= 1 - min(1, dt * 2)
+            if rem < 25 or self.dock > 14:
+                p = int(JOBS["Gemi Kaptanı"][2] * (1. if not self.auto else .6))
+                earn(p)
+                G.city = self.to
+                G.gps = G.task = None
+                G.stars = G.dirty = 0
+                G.time += 120
+                SES.play("duduk", .6)
+                go_port(self.car)
+                SES.PLAYER.say("gk_yanas", head=None)
+                toast("%s: Yanaştık kaptanım, halatlar bağlandı. +%d luma" % (self.mate, p), GREEN)
+                save_game(True)
+            return
+        k = KEYS()
+        dx = (k[pygame.K_d] or k[pygame.K_RIGHT]) - (k[pygame.K_a] or k[pygame.K_LEFT])
+        if TOUCHY and TOUCH.stick:
+            dx = TOUCH.stick[0]
+        self.lever = (k[pygame.K_w] or k[pygame.K_UP]) - (k[pygame.K_s] or k[pygame.K_DOWN] or k[pygame.K_SPACE])
+        if self.auto:
+            dx, self.lever = self.pilot()
+        lo = min(self.top, 1000.)
+        if self.lever > 0:
+            self.v += (max(lo, 20.) / 9 * max(.12, 1.1 - self.v / lo) + max(0., self.v - 700) * self.f * (self.top > 1000)) * dt
+        elif self.lever < 0:
+            self.v -= (max(6., lo / 6) + max(0., self.v - 1000) * self.f) * dt
+        else:
+            self.v -= self.v / 45 * dt
+        self.v = clamp(self.v, 0, self.top)
+        self.rud += (dx - self.rud) * min(1, dt * 1.6)
+        self.yaw = clamp(self.yaw + self.rud * .2 * min(1., self.v / 14) * dt, -1.1, 1.1)
+        if abs(dx) < .1 and not self.auto:
+            self.yaw *= 1 - min(1, dt * .12)                 # rota kendiliğinden biraz düzelir
+        u = self.v / KMH * dt
+        self.x = max(0., self.x + math.cos(self.yaw) * u)
+        self.z += math.sin(self.yaw) * min(u, 400 * dt)
+        if self.x < 1300 and self.z > 0:                     # kalkış rıhtımına girme
+            self.z = 0.
+        if abs(self.z) > 3700:
+            self.z, self.yaw = clamp(self.z, -3700, 3700), self.yaw * .5
+        if abs(self.z) > 1000 and self.warn <= 0:
+            self.warn = 14.
+            crew_say(self, "gk_yol", "Dikkat kaptanım! Rotadan çıkıyoruz.")
+        for q in self.ships:
+            q[0] -= q[2] / KMH * dt
+            d = q[0] - self.x
+            if d < -3000:
+                q[:] = [self.x + random.uniform(9000, 16000), random.choice([-1, 1]) * random.uniform(480, 950), random.uniform(18, 34)]
+            if 900 < d < 3000 and abs(q[1] - self.z) < 260 and self.warn <= 0 and self.v < 1000:
+                self.warn = 12.
+                crew_say(self, "gk_gemi", "Dikkat! İleride gemi var.")
+                SES.play("duduk", .4)
+            if abs(d) < 860 and abs(q[1] - self.z) < 190 and self.v < 1000:
+                self.bump(1 if self.z > q[1] else -1)
+        if self.v < 1000:
+            for ix, iz, r in self.ISLES:
+                d = (self.x % G3.COAST) - ix
+                if math.hypot(d, (self.z - iz) * 1.3) < r + 120:
+                    self.bump(-1 if iz > self.z else 1)
+        if self.left() < max(2600., self.v / KMH * 6):
+            self.once("liman", "gk_liman", "Liman göründü kaptanım. Yavaşlıyoruz.")
+        if self.left() < max(1500., min(self.v, 600.) / KMH * 3.2):
+            self.dock = 0.
+            self.v = min(self.v, 400.)
+            self.x = max(self.x, self.end - 5200)
+
+    def bump(self, way):
+        self.z += way * 14
+        if self.hit <= 0:
+            self.hit = 5.
+            self.v *= .15
+            G.hp = max(5, G.hp - 5)
+            play("hata")
+            crew_say(self, "gk_carp", "Çarptık! Yavaşlayın.")
+
+    def draw3d(self):
+        a = Ferry.m
+        out = E3.Env(G.time, self.key[0])
+        out.lamp = tuple(q * .5 for q in out.lamp)
+        c, n = math.cos(self.yaw), math.sin(self.yaw)
+        dip = math.sin(self.clk * .9) * 1.4
+        if CAM.first:
+            bx, bz, bh = 184., 0., 66.
+            ex, ez = bx * c - bz * n, self.z + bx * n + bz * c
+            y, p = self.yaw + clamp(CAM.yaw, -2.4, 2.4), clamp(CAM.pitch, -.6, .8)
+            cam = (ex, bh, ez)
+            look = (ex + math.cos(y) * math.cos(p) * 50, bh - math.sin(p) * 50, ez + math.sin(y) * math.cos(p) * 50)
+        else:
+            y, p = self.yaw + CAM.yaw, clamp(CAM.pitch + .12, .02, 1.2)
+            cam = (-math.cos(y) * 1150 * math.cos(p), 90 + 1150 * math.sin(p), self.z - math.sin(y) * 1150 * math.cos(p))
+            look = (120 * c, 40, self.z + 120 * n)
+        R.sea = self.x % 1000
+        R.begin(cam, look, 68, out, (5000, 13500), self.clk, math.sin(self.clk * .7) * .010 + self.rud * .02)
+        R.draw_sky()
+        sea = G3.SEA + dip
+        R.mesh(a["sea"], 0, sea)
+        L = G3.COAST
+        o = -(self.x % L)
+        for k in range(-1, 3):
+            if o + k * L < 13500 and (self.x > 6000 or k > 0) and (self.left() > 9000 or k < 0):
+                R.mesh(a["coast"], o + k * L, sea)
+        port = -self.x if self.x < 14000 else self.left() if self.left() < 14000 else None
+        if port is not None:
+            R.mesh(a["port"], port, dip)
+        for x, z, _ in self.ships:
+            if abs(x - self.x) < 11000:
+                R.mesh(a["ship"], x - self.x, dip * .6, z, math.pi)
+        if self.v > 2:
+            R.mesh(a["wake"], 0, sea + 1.4, self.z, self.yaw)
+        R.mesh(a["ship"], 0, 0, self.z, self.yaw)
+        R.mesh6(a["flag"], -424 * c, 23, self.z - 424 * n, self.yaw + math.sin(self.clk * 3) * .18)
+        for i in range(5):                                   # martılar
+            t = self.clk * (.22 + i * .05) + i * 2
+            gx, gz, gy = 260 + math.cos(t) * (120 + i * 40), self.z + math.sin(t) * 190, 100 + i * 9 + math.sin(self.clk + i) * 8
+            f, w = math.sin(self.clk * 7 + i * 2) * .5, math.atan2(math.cos(t), -math.sin(t))
+            R.mesh(a["gull"], gx, gy, gz, w)
+            R.mesh6(a["wing"], gx, gy, gz, w, 0, -f)
+            R.mesh6(a["wing"], gx, gy, gz, w + math.pi, 0, -f)
+        if CAM.first:
+            R.env(E3.Env(G.time, indoor=True), (4000, 9000))
+            R.mesh(Kaptan.br, ex, bh, ez, self.yaw)
+            at = lambda x, z: (ex + x * c - z * n, ez + x * n + z * c)
+            x, z = at(9, 0)
+            R.mesh6(Kaptan.wh, x, bh - 8.5, z, self.yaw, 0, self.rud * 2.6)
+            x, z = at(4, 20)
+            R.person(3, KAPPAL, x, bh - 22, z, self.yaw - .25)
+            x, z = at(-24, -20)
+            R.person(1, KAPPAL, x, bh - 22, z, self.yaw + math.pi * .85)
+
+    def draw(self, s):
+        panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
+        text(s, "%s  >  %s" % (G.city, self.to), (24, 5), 20, GOLD, True)
+        text(s, "Gemi kaptanısın" + (", dümen ikinci kaptanda" if self.auto else "") + ("" if TOUCHY else "   W ileri, S yavaşla, A/D dümen, C ikinci kaptana ver, H düdük, B bırak"), (24, 33), 14, GREY)
+        text(s, "Kalan " + yol(self.left() / 14), (W // 2 + 110, 30), 24, WHITE, True, center=True)
+        text(s, nokta(self.v) + " km/sa", (W - 24, 5), 22, WHITE, True, right=True)
+        if self.v > 3:
+            t = self.left() / 14 / (self.v / 3.6)
+            text(s, "Varış " + (countdown(t) if t < 1e6 else "çok sonra"), (W - 24, 34), 15, GREY, right=True)
+        q = pygame.Rect(W // 2 - 110, H - 86 if not TOUCHY else 72, 220, 26)      # rota göstergesi: ortada kal
+        panel(s, q.inflate(12, 12), alpha=190, radius=10)
+        pygame.draw.line(s, GREY, (q.centerx, q.y), (q.centerx, q.bottom), 2)
+        for x, z, _ in self.ships:
+            if 0 < x - self.x < 6000:
+                pygame.draw.circle(s, RED, (int(q.centerx + clamp(z / 1400, -1, 1) * 104), q.centery), 5)
+        x = q.centerx + clamp(self.z / 1400, -1, 1) * 104
+        pygame.draw.polygon(s, GREEN if abs(self.z) < 1000 else RED, [(x - 8, q.bottom - 4), (x + 8, q.bottom - 4), (x + self.yaw * 10, q.y + 3)])
+        draw_sub(self, s)
+        if self.dock is not None:
+            text(s, "Yanaşılıyor...", (W // 2, 200), 28, GOLD, True, center=True)
+        elif self.v < 1 and not self.auto and self.x < 10:
+            text(s, "Yol ver!", (W // 2, 200), 28, GOLD, True, center=True)
+        phone_peek(s)
+
+
+def ferry_mesh(key):
+    """Feribot ve kaptan sahnesinin ortak modelleri."""
+    if Ferry.m is None or Ferry.m["key"] != key:
+        loading("Gemi hazırlanıyor...")
+        if Ferry.m is None:
+            g, w = G3.gull_mesh()
+            Ferry.m = dict(ship=G3.ship_mesh(), sea=G3.water_mesh(), wake=G3.wake_mesh(), flag=G3.flag_mesh(), bridge=G3.gangway_mesh(), gull=g, wing=w)
+        else:
+            for q in ("coast", "port"):
+                Ferry.m[q].free()
+        Ferry.m.update(key=key, coast=G3.coast_mesh(*key), port=G3.harbor_mesh(*key))
+        R.bound = None
+
+
+def be_pilot():
+    """Kaptan pilot: şehir ve hız seç."""
+    if isinstance(scene, (Train, Cab, Jet, Road)):
+        return toast("Zaten yoldasın.", RED)
+
+    def go(c, v):
+        global scene
+        if isinstance(scene, City):
+            scene.store_car()
+        scene = Pilot(c, max(320, v))
+    set_ui(CityGrid("Kaptan pilot: nereye uçuyoruz?", lambda c: set_ui(TimePicker("Uçak en çok kaç km/sa uçsun?", lambda _, v: go(c, v), None, 850, True)), None, True, skip=G.city))
+
+
+def be_captain():
+    """Gemi kaptanı: liman ve hız seç."""
+    if isinstance(scene, (Train, Cab, Jet, Road)):
+        return toast("Zaten yoldasın.", RED)
+    if G.city not in KIYI:
+        return toast("%s kıyıda değil, gemi yok. Kıyıdaki bir yere git." % G.city, RED)
+
+    def go(c, v):
+        global scene
+        if isinstance(scene, City):
+            scene.store_car()
+        scene = Kaptan(c, max(10, v))
+    set_ui(CityGrid("Gemi kaptanı: hangi limana?", lambda c: set_ui(TimePicker("Gemi en çok kaç km/sa gitsin? Yol %s." % yol(km(G.city, c) * 1000), lambda _, v: go(c, v), None, 40, True)), None, True, skip=G.city, uygun=port_ok))
+
+
 # ------------------------------------------------------------------ çok oyunculu
 NET = ag.Net()
 MPSET = os.path.join(os.path.dirname(SAVE), "velanya_oda.json")
@@ -5665,7 +6147,7 @@ def mp_search():
 def mp_place(q):
     """Oyuncunun yerini okunur yazar."""
     k, _, c = q["yer"].partition(":")
-    return {"sehir": c, "istasyon": c + " istasyonu", "hava": c + " havalimanı", "tren": "trende", "ucak": "uçakta", "gemi": "gemide", "araba": "araba yolunda", "jet": "savaş uçağında", "kabin": "tren sürüyor"}.get(k, "menüde")
+    return {"sehir": c, "istasyon": c + " istasyonu", "hava": c + " havalimanı", "tren": "trende", "ucak": "uçakta", "gemi": "gemide", "araba": "araba yolunda", "kaptan": "kaptanlık yapıyor", "jet": "savaş uçağında", "kabin": "tren sürüyor"}.get(k, "menüde")
 
 
 def mp_menu():
@@ -5729,7 +6211,7 @@ def mp_key():
         return "hava:" + G.city
     if isinstance(s, Train):
         return "%s:%s>%s" % ("ucak" if isinstance(s, Flight) else "gemi" if isinstance(s, Ferry) else "tren", s.t["from"], s.t["to"])
-    return "jet:" if isinstance(s, Jet) else "kabin:" if isinstance(s, Cab) else "araba:" if isinstance(s, Road) else ""
+    return "kaptan:" if isinstance(s, (Pilot, Kaptan)) else "jet:" if isinstance(s, Jet) else "kabin:" if isinstance(s, Cab) else "araba:" if isinstance(s, Road) else ""
 
 
 def mp_mine():

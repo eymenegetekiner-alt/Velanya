@@ -409,6 +409,20 @@ class Player:
             elif b is not None and 60 < b < 1800 and self.once("bekle", id(t)):
                 self.say(*place(t["to"]), "ucagi", num(max(1, min(30, round(b / 60)))), "kalkar", head="gong")
 
+    def pilot(self, S, G, want, dt):
+        want["l_ucak"] = .2 + min(.5, S.v / 850 * .5)
+        if S.land is not None and S.land > 3.2 and self.once("teker"):
+            play("hava", .7)
+
+    def kaptan(self, S, G, want, dt):
+        want["l_deniz"] = .7
+        want["l_mot1"] = .15 + min(.3, S.v / 120)
+        if self.t > 2.5 and self.once("duduk"):
+            play("duduk", .6)
+        if self.t > self.next:
+            play("marti", random.uniform(.2, .5))
+            self.next = self.t + random.uniform(6, 18)
+
     def house(self, S, G, want, dt):
         want["l_sehir"] = .1
 
