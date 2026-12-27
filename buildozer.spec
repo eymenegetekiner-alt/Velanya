@@ -3,7 +3,7 @@ title = VelanyaCraft
 package.name = velanya
 package.domain = org.velanya
 source.dir = .
-source.include_exts = py,png,ttf
+source.include_exts = py,png,ttf,pak
 source.exclude_dirs = __pycache__,.github,bin,.buildozer,android
 version = 1.0
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame,pyjnius

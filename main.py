@@ -32,6 +32,7 @@ import motor3d as E3                                  # OpenGL penceresi açıld
 from motor3d import palette
 import ucus3d as U3
 import gemi3d as G3
+import ses as SES
 import ag, threading
 from sehirler import TURKIYE, SEHIR, KARLI, KIYI, ISIMLER, SOZLER, ILCE, deniz, km, saat, seferler
 
@@ -152,7 +153,12 @@ SND = {
 }
 
 
+SESAD = {"korna": "korna", "tren": "tdudu"}
+
+
 def play(n):
+    if not SES.ON[0] or SES.play(SESAD.get(n, ""), .6):
+        return
     if SND.get(n):
         SND[n].play()
 
@@ -331,7 +337,7 @@ def save_game(silent=False):
     if isinstance(scene, City):
         scene.store_car()
         G.px, G.py = scene.x, scene.y
-    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0])
+    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0], ses=SES.ON[0], anons=SES.ANONS[0])
     G.trip = scene.t if isinstance(scene, Train) else None
     d = {k: v for k, v in G.__dict__.items() if k not in ("stars", "cool", "dirty", "task")}
     try:
@@ -350,7 +356,7 @@ def load_game():
             d = json.load(f)
         G = State()
         G.__dict__.update(d)
-        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS)):
+        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS), ("ses", SES.ON), ("anons", SES.ANONS)):
             q[0] = d.get("ayar", {}).get(k, q[0])
         return True
     except (OSError, ValueError):
@@ -5059,6 +5065,8 @@ def settings_menu():
     set_ui(Menu("Ayarlar", [("Açlık ve enerji", lambda: flip(NEEDS), "Açık" if NEEDS[0] else "Kapalı"),
                             ("Para", lambda: flip(MONEY), "Açık" if MONEY[0] else "Kapalı (ücretsiz)"),
                             ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
+                            ("Sesler", lambda: flip(SES.ON), "Açık" if SES.ON[0] else "Kapalı"),
+                            ("Anonslar (konuşma)", lambda: flip(SES.ANONS), "Açık" if SES.ANONS[0] else "Kapalı"),
                             ("Kamera", view, "Göz hizası" if CAM.first else "Arkadan"), ("Geri", pause_menu)],
                 "Değiştirmek için üstüne bas. Oyunu kaydedince ayarlar da kaydedilir.", back=lambda: (pause_menu(), ui)[1]))
 
@@ -5203,6 +5211,7 @@ def frame(dt):
         ui.update(dt)
     else:
         scene.update(dt)
+    SES.PLAYER.tick(scene, G, bool(ui), dt)
     scene.draw3d()
     _tick[0] += 1
     dirty = bool(ui) or ui is not was or _tick[0] % 3 == 0   # arayüz üç karede bir yenilenir
@@ -5236,6 +5245,7 @@ def main():
     global scene
     fit()
     loading()
+    SES.start()
     scene = Title()
     while running:
         frame(min(clock.tick(60) / 1000, .05))
