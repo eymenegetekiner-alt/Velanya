@@ -1,0 +1,24 @@
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 5622 ms
+
+kurulu ['1.0.1']
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  mLastOrientationSource=ActivityRecord{8b5419b u0 org.velanya.velanya/org.kivy.android.PythonActivity t9}
+  Display: mDisplayId=0 stacks=4
+    init=1080x2400 420dpi cur=2400x1080 app=2274x1080 rng=1080x1017-2274x2211
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion((0,0,2400,1080))
+
+  mLayoutSeq=120
+  mCurrentFocus=Windo
+[]
+['VelanyaCraft', 'For your security, your phone is not allowed to install unknown apps from this source.', 'Cancel', 'Settings']
+bas Settings
+['Install unknown apps', 'VelanyaCraft', '1.0.1', 'Allow from this source', 'Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use.']
+bas Allow from this source
+['VelanyaCraft', 'Do you want to install an update to this existing application? Your existing data will not be lost.', 'Cancel', 'Install']
+bas Install
+['VelanyaCraft', 'App installed.', 'Done', 'Open']
+SONUC True ['1.0.23']
+['VelanyaCraft', 'App installed.', 'Done', 'Open']
