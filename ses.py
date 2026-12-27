@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
 """Oyunun sesleri: Türkçe anonslar, motor, tren, deniz, kalabalık, ayak sesi. Hepsi ses.pak içinde."""
-import io, json, math, os, random, struct, time
+import json, math, os, random, struct, time
+from array import array
 import pygame
+try:
+    import audioop
+except ImportError:                                           # yeni Python sürümlerinde yok
+    audioop = None
 from sehirler import TURKIYE, ILCE, seferler
 
 ON, ANONS = [True], [True]                                    # ayarlardaki düğmeler
@@ -9,29 +14,72 @@ PAK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ses.pak")
 KMH = 3.6 / 14
 _ix, _base, _snd = {}, 0, {}
 _ready = False
+INFO = ["Ses paketi açılmadı."]
+RATE = 16000
+
+
+def _table():
+    lo, hi = bytearray(256), bytearray(256)
+    for i in range(256):
+        y = i / 127.5 - 1
+        v = int(math.copysign((256 ** abs(y) - 1) / 255 * 32767, y)) & 65535
+        lo[i], hi[i] = v & 255, v >> 8
+    return bytes(lo), bytes(hi)
+
+
+_LO, _HI = _table()
+
+
+def decode(b):
+    """Paketteki ham sesi, ses kartının açıldığı biçime çevirir."""
+    f, _, c = pygame.mixer.get_init()
+    raw = bytearray(len(b) * 2)
+    raw[0::2], raw[1::2] = b.translate(_LO), b.translate(_HI)
+    raw = bytes(raw)
+    if f != RATE:
+        if audioop:
+            raw = audioop.ratecv(raw, 2, 1, RATE, f, None)[0]
+        else:
+            a = array("h", raw)
+            a.append(a[-1])
+            q = RATE / f
+            raw = array("h", [int(a[int(i * q)] + (a[int(i * q) + 1] - a[int(i * q)]) * (i * q % 1)) for i in range(int(len(b) / q) - 1)]).tobytes()
+    if c > 1:
+        a = array("h", raw)
+        z = array("h", bytes(len(raw) * c))
+        for i in range(c):
+            z[i::c] = a
+        raw = z.tobytes()
+    return raw
 
 
 def start():
     global _ix, _base, _ready
     try:
         with open(PAK, "rb") as f:
-            assert f.read(4) == b"SES1"
+            assert f.read(4) == b"SES2"
             n = struct.unpack("<I", f.read(4))[0]
             _ix = json.loads(f.read(n).decode("utf-8"))
             _base = 8 + n
         pygame.mixer.set_num_channels(16)
         pygame.mixer.set_reserved(6)                          # 0 anons, 1-4 döngüler, 5 ayak
+        f, bits, c = pygame.mixer.get_init()
+        assert bits == -16, "ses biçimi %s" % bits
         _ready = True
+        INFO[0] = "Ses çalışıyor: %d Hz, %d kanal, %d ses." % (f, c, len(_ix))
     except Exception as e:
-        print("ses yok:", e)
+        INFO[0] = "Ses açılamadı: %s %s" % (type(e).__name__, e)
+        print(INFO[0])
+
+
+def data(k):
+    with open(PAK, "rb") as f:
+        f.seek(_base + _ix[k][0])
+        return f.read(_ix[k][1])
 
 
 def load(k):
-    if k not in _ix:
-        return None
-    with open(PAK, "rb") as f:
-        f.seek(_base + _ix[k][0])
-        return pygame.mixer.Sound(file=io.BytesIO(f.read(_ix[k][1])))
+    return pygame.mixer.Sound(buffer=decode(data(k)))
 
 
 def get(k):
@@ -60,10 +108,26 @@ def num(n):
     return "n%d" % n
 
 
+def load_line(l):
+    """Anonsun parçalarını tek ses yapar."""
+    return pygame.mixer.Sound(buffer=decode(b"".join(data(k) + (b"" if k == "ding" else b"\x80" * 800) for k in l)))
+
+
+def test():
+    """Ayarlardaki Ses testi: durum yazısı döner, bir de konuşur."""
+    if _ready:
+        pygame.mixer.Channel(0).stop()
+        PLAYER.q = []
+        PLAYER.cur = load_line(["ding", "perona", "yİstanbul", "yPendik", "treni", "n2", "sonra", "sari"])
+        pygame.mixer.Channel(0).set_volume(1.)
+        pygame.mixer.Channel(0).play(PLAYER.cur)
+    return INFO[0]
+
+
 class Player:
     def __init__(self):
         self.q, self.amb, self.vol = [], {}, {}
-        self.obj = None
+        self.obj = self.cur = None
         self.mem = set()
         self.t = self.next = self.wait = 0.
         self.step = 0
@@ -85,14 +149,10 @@ class Player:
     def talk(self):
         ch = pygame.mixer.Channel(0)
         if self.q and not ch.get_busy():
-            f, _, c = pygame.mixer.get_init()
-            one = 2 * c
-            raw = b""
-            for k in self.q.pop(0):
-                s = load(k) if k[0] == "y" else get(k)
-                raw += s.get_raw() + b"\0" * (int(f * (.05 if k[0] != "d" else 0)) * one)
-            ch.play(pygame.mixer.Sound(buffer=raw))
+            self.cur = load_line(self.q.pop(0))
+            self.cur.set_volume(1.)
             ch.set_volume(1.)
+            ch.play(self.cur)
 
     def once(self, *key):
         if key in self.mem:
