@@ -1,0 +1,1615 @@
+12-27 19:38:22.107   485  1065 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:38:22.200   962   962 D MediaPlayerList: Name of package changed: org.velanya.velanya
+12-27 19:38:22.256   485  1660 W BackupTransportManager: Package org.velanya.velanya enabled setting: 0
+12-27 19:38:22.581   485   823 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.velanya.velanya/org.kivy.android.PythonActivity} from uid 2000
+12-27 19:38:22.876   990   990 D CarrierSvcBindHelper: onPackageAdded: org.velanya.velanya
+12-27 19:38:22.893   485   823 V SplashScreenExceptionList: SplashScreen checking exception for package org.velanya.velanya (target sdk:33) -> false
+12-27 19:38:23.066   485  1956 D CoreBackPreview: Window{595942c u0 Splash Screen org.velanya.velanya}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@31eeae2, mPriority=0}
+12-27 19:38:23.188  3586  3586 I velanya.velanya: Late-enabling -Xcheck:jni
+12-27 19:38:23.205   485   523 I ActivityManager: Start proc 3586:org.velanya.velanya/u0a174 for next-top-activity {org.velanya.velanya/org.kivy.android.PythonActivity}
+12-27 19:38:23.823  3586  3586 I velanya.velanya: Using CollectorTypeCC GC.
+12-27 19:38:23.824  3586  3586 W velanya.velanya: Unexpected CPU variant for x86: x86_64.
+12-27 19:38:23.824  3586  3586 W velanya.velanya: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-27 19:38:24.587   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{94acca5 com.google.android.apps.messaging/10112} BLOCKED
+12-27 19:38:24.587   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{bd1987a com.google.android.gm/10144} BLOCKED
+12-27 19:38:24.588   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{d0f482b com.google.android.partnersetup/10104} BLOCKED
+12-27 19:38:24.588   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{3c10488 com.google.android.cellbroadcastreceiver/10171} BLOCKED
+12-27 19:38:24.652  3586  3586 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:38:24.652  3586  3586 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:38:24.666  3586  3586 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/lib/x86_64:/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/org.velanya.velanya
+12-27 19:38:24.723  3586  3586 V GraphicsEnvironment: ANGLE Developer option for 'org.velanya.velanya' set to: 'default'
+12-27 19:38:24.728  3586  3586 V GraphicsEnvironment: ANGLE GameManagerService for org.velanya.velanya: false
+12-27 19:38:24.811   990   990 D CarrierSvcBindHelper: onPackageModified: org.velanya.velanya
+12-27 19:38:25.217   485  2922 E ActivityManager:  +0% 3586/org.velanya.velanya: 0% user + 0% kernel
+12-27 19:38:25.415   990   990 D ImsResolver: maybeAddedImsService, packageName: org.velanya.velanya
+12-27 19:38:25.560  3586  3586 V PythonActivity: PythonActivity onCreate running
+12-27 19:38:25.560  3586  3586 V PythonActivity: About to do super onCreate
+12-27 19:38:25.560  3586  3586 V PythonActivity: Did super onCreate
+12-27 19:38:25.560  3586  3586 E velanya.velanya: Invalid ID 0x00000000.
+12-27 19:38:25.610  3586  3657 V PythonActivity: Ready to unpack
+12-27 19:38:25.610  3586  3657 V pythonutil: Unpacking private app
+12-27 19:38:25.611  3586  3657 V pythonutil: Data version is 08b561eb54551d383e8b31af5ed56eb8eb2cf7de
+12-27 19:38:25.611  3586  3657 V pythonutil: Extracting private assets.
+12-27 19:38:25.614  3586  3586 V PythonActivity: onResume()
+12-27 19:38:25.618  3586  3657 V python  : extracting ag.pyc
+12-27 19:38:25.623  3586  3657 V python  : extracting cacert.pem
+12-27 19:38:25.640  3586  3657 V python  : extracting ev3d.pyc
+12-27 19:38:25.642  3586  3657 V python  : extracting fonts/
+12-27 19:38:25.643  3586  3657 V python  : extracting fonts/DejaVuSans-Bold.ttf
+12-27 19:38:25.684  3586  3657 V python  : extracting fonts/DejaVuSans.ttf
+12-27 19:38:25.745  3586  3657 V python  : extracting gemi3d.pyc
+12-27 19:38:25.746  3586  3657 V python  : extracting gles.pyc
+12-27 19:38:25.747  3586  3657 V python  : extracting guncel.pyc
+12-27 19:38:25.748  3586  3657 V python  : extracting icon.png
+12-27 19:38:25.905   485   916 D CoreBackPreview: Window{e452db1 u0 org.velanya.velanya/org.kivy.android.PythonActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6e605cc, mPriority=0}
+12-27 19:38:26.021  3586  3657 V python  : extracting kaptan3d.pyc
+12-27 19:38:26.024  3586  3657 V python  : extracting main.pyc
+12-27 19:38:26.095  3586  3657 V python  : extracting motor3d.pyc
+12-27 19:38:26.106  3586  3657 V python  : extracting presplash.png
+12-27 19:38:26.165  3586  3657 V python  : extracting sehirler.pyc
+12-27 19:38:26.172  3586  3657 V python  : extracting ses.pak
+12-27 19:38:26.850   990   990 D ImsResolver: maybeAddedImsService, packageName: org.velanya.velanya
+12-27 19:38:26.991   485   511 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:38:26.992   485   511 I ActivityTaskManager: Displayed org.velanya.velanya/org.kivy.android.PythonActivity: +4s625ms
+12-27 19:38:27.276   485  1991 W InputManager-JNI: Input channel object '595942c Splash Screen org.velanya.velanya (client)' was disposed without first being removed with the input manager!
+12-27 19:38:27.383  1516  1516 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=org.velanya.velanya fieldId=-1 fieldName=null extras=null}, false)
+12-27 19:38:27.547  3586  3657 V python  : extracting ses.pyc
+12-27 19:38:27.547  3586  3657 V python  : extracting sitecustomize.pyc
+12-27 19:38:27.548  3586  3657 V python  : extracting surum.pyc
+12-27 19:38:27.548  3586  3657 V python  : extracting ucus3d.pyc
+12-27 19:38:27.548  3586  3657 V python  : extracting p4a_env_vars.txt
+12-27 19:38:27.549  3586  3657 V pythonutil: Unpacking /data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/lib/x86_64/libpybundle app
+12-27 19:38:27.549  3586  3657 V pythonutil: Data version is 08b561eb54551d383e8b31af5ed56eb8eb2cf7de
+12-27 19:38:27.549  3586  3657 V pythonutil: Extracting /data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/lib/x86_64/libpybundle assets.
+12-27 19:38:27.553  3586  3657 V python  : extracting _python_bundle/
+12-27 19:38:27.553  3586  3657 V python  : extracting _python_bundle/modules/
+12-27 19:38:27.553  3586  3657 V python  : extracting _python_bundle/modules/_asyncio.cpython-310.so
+12-27 19:38:27.554  3586  3657 V python  : extracting _python_bundle/modules/_bisect.cpython-310.so
+12-27 19:38:27.554  3586  3657 V python  : extracting _python_bundle/modules/_blake2.cpython-310.so
+12-27 19:38:27.555  3586  3657 V python  : extracting _python_bundle/modules/_codecs_cn.cpython-310.so
+12-27 19:38:27.558  3586  3657 V python  : extracting _python_bundle/modules/_codecs_hk.cpython-310.so
+12-27 19:38:27.559  3586  3657 V python  : extracting _python_bundle/modules/_codecs_iso2022.cpython-310.so
+12-27 19:38:27.559  3586  3657 V python  : extracting _python_bundle/modules/_codecs_jp.cpython-310.so
+12-27 19:38:27.565  3586  3657 V python  : extracting _python_bundle/modules/_codecs_kr.cpython-310.so
+12-27 19:38:27.567  3586  3657 V python  : extracting _python_bundle/modules/_codecs_tw.cpython-310.so
+12-27 19:38:27.569  3586  3657 V python  : extracting _python_bundle/modules/_contextvars.cpython-310.so
+12-27 19:38:27.569  3586  3657 V python  : extracting _python_bundle/modules/_csv.cpython-310.so
+12-27 19:38:27.570  3586  3657 V python  : extracting _python_bundle/modules/_ctypes.cpython-310.so
+12-27 19:38:27.571  3586  3657 V python  : extracting _python_bundle/modules/_ctypes_test.cpython-310.so
+12-27 19:38:27.571  3586  3657 V python  : extracting _python_bundle/modules/_datetime.cpython-310.so
+12-27 19:38:27.573  3586  3657 V python  : extracting _python_bundle/modules/_decimal.cpython-310.so
+12-27 19:38:27.579  3586  3657 V python  : extracting _python_bundle/modules/_elementtree.cpython-310.so
+12-27 19:38:27.579  3586  3657 V python  : extracting _python_bundle/modules/_hashlib.cpython-310.so
+12-27 19:38:27.580  3586  3657 V python  : extracting _python_bundle/modules/_heapq.cpython-310.so
+12-27 19:38:27.580  3586  3657 V python  : extracting _python_bundle/modules/_json.cpython-310.so
+12-27 19:38:27.581  3586  3657 V python  : extracting _python_bundle/modules/_lsprof.cpython-310.so
+12-27 19:38:27.581  3586  3657 V python  : extracting _python_bundle/modules/_md5.cpython-310.so
+12-27 19:38:27.582  3586  3657 V python  : extracting _python_bundle/modules/_multibytecodec.cpython-310.so
+12-27 19:38:27.585  3586  3657 V python  : extracting _python_bundle/modules/_multiprocessing.cpython-310.so
+12-27 19:38:27.585  3586  3657 V python  : extracting _python_bundle/modules/_opcode.cpython-310.so
+12-27 19:38:27.585  3586  3657 V python  : extracting _python_bundle/modules/_pickle.cpython-310.so
+12-27 19:38:27.587  3586  3657 V python  : extracting _python_bundle/modules/_posixsubprocess.cpython-310.so
+12-27 19:38:27.587  3586  3657 V python  : extracting _python_bundle/modules/_queue.cpython-310.so
+12-27 19:38:27.587  3586  3657 V python  : extracting _python_bundle/modules/_random.cpython-310.so
+12-27 19:38:27.588  3586  3657 V python  : extracting _python_bundle/modules/_sha1.cpython-310.so
+12-27 19:38:27.588  3586  3657 V python  : extracting _python_bundle/modules/_sha256.cpython-310.so
+12-27 19:38:27.588  3586  3657 V python  : extracting _python_bundle/modules/_sha3.cpython-310.so
+12-27 19:38:27.589  3586  3657 V python  : extracting _python_bundle/modules/_sha512.cpython-310.so
+12-27 19:38:27.590  3586  3657 V python  : extracting _python_bundle/modules/_socket.cpython-310.so
+12-27 19:38:27.591  3586  3657 V python  : extracting _python_bundle/modules/_sqlite3.cpython-310.so
+12-27 19:38:27.596  3586  3657 V python  : extracting _python_bundle/modules/_ssl.cpython-310.so
+12-27 19:38:27.597  3586  3657 V python  : extracting _python_bundle/modules/_statistics.cpython-310.so
+12-27 19:38:27.598  3586  3657 V python  : extracting _python_bundle/modules/_struct.cpython-310.so
+12-27 19:38:27.598  3586  3657 V python  : extracting _python_bundle/modules/_sysconfigdata__linux_.pyc
+12-27 19:38:27.599  3586  3657 V python  : extracting _python_bundle/modules/_testbuffer.cpython-310.so
+12-27 19:38:27.605  3586  3657 V python  : extracting _python_bundle/modules/_testcapi.cpython-310.so
+12-27 19:38:27.606  3586  3657 V python  : extracting _python_bundle/modules/_testclinic.cpython-310.so
+12-27 19:38:27.607  3586  3657 V python  : extracting _python_bundle/modules/_testimportmultiple.cpython-310.so
+12-27 19:38:27.607  3586  3657 V python  : extracting _python_bundle/modules/_testinternalcapi.cpython-310.so
+12-27 19:38:27.607  3586  3657 V python  : extracting _python_bundle/modules/_testmultiphase.cpython-310.so
+12-27 19:38:27.607  3586  3657 V python  : extracting _python_bundle/modules/_xxsubinterpreters.cpython-310.so
+12-27 19:38:27.608  3586  3657 V python  : extracting _python_bundle/modules/_xxtestfuzz.cpython-310.so
+12-27 19:38:27.608  3586  3657 V python  : extracting _python_bundle/modules/_zoneinfo.cpython-310.so
+12-27 19:38:27.609  3586  3657 V python  : extracting _python_bundle/modules/array.cpython-310.so
+12-27 19:38:27.609  3586  3657 V python  : extracting _python_bundle/modules/audioop.cpython-310.so
+12-27 19:38:27.611  3586  3657 V python  : extracting _python_bundle/modules/binascii.cpython-310.so
+12-27 19:38:27.611  3586  3657 V python  : extracting _python_bundle/modules/cmath.cpython-310.so
+12-27 19:38:27.612  3586  3657 V python  : extracting _python_bundle/modules/fcntl.cpython-310.so
+12-27 19:38:27.612  3586  3657 V python  : extracting _python_bundle/modules/math.cpython-310.so
+12-27 19:38:27.613  3586  3657 V python  : extracting _python_bundle/modules/mmap.cpython-310.so
+12-27 19:38:27.613  3586  3657 V python  : extracting _python_bundle/modules/ossaudiodev.cpython-310.so
+12-27 19:38:27.614  3586  3657 V python  : extracting _python_bundle/modules/pyexpat.cpython-310.so
+12-27 19:38:27.619  3586  3657 V python  : extracting _python_bundle/modules/resource.cpython-310.so
+12-27 19:38:27.619  3586  3657 V python  : extracting _python_bundle/modules/select.cpython-310.so
+12-27 19:38:27.620  3586  3657 V python  : extracting _python_bundle/modules/syslog.cpython-310.so
+12-27 19:38:27.620  3586  3657 V python  : extracting _python_bundle/modules/termios.cpython-310.so
+12-27 19:38:27.620  3586  3657 V python  : extracting _python_bundle/modules/unicodedata.cpython-310.so
+12-27 19:38:27.640  3586  3657 V python  : extracting _python_bundle/modules/xxlimited.cpython-310.so
+12-27 19:38:27.640  3586  3657 V python  : extracting _python_bundle/modules/xxlimited_35.cpython-310.so
+12-27 19:38:27.642  3586  3657 V python  : extracting _python_bundle/modules/zlib.cpython-310.so
+12-27 19:38:27.643  3586  3657 V python  : extracting _python_bundle/site-packages/
+12-27 19:38:27.643  3586  3657 V python  : extracting _python_bundle/site-packages/_distutils_hack/
+12-27 19:38:27.643  3586  3657 V python  : extracting _python_bundle/site-packages/_distutils_hack/__init__.pyc
+12-27 19:38:27.643  3586  3657 V python  : extracting _python_bundle/site-packages/_distutils_hack/override.pyc
+12-27 19:38:27.643  3586  3657 V python  : extracting _python_bundle/site-packages/distutils-precedence.pth
+12-27 19:38:27.644  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/
+12-27 19:38:27.644  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/__init__.pyc
+12-27 19:38:27.644  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/env.pyc
+12-27 19:38:27.645  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/jnius.so
+12-27 19:38:27.655  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/reflect.pyc
+12-27 19:38:27.656  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/signatures.pyc
+12-27 19:38:27.656  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/src/org/
+12-27 19:38:27.656  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/src/org/jnius/
+12-27 19:38:27.656  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/src/org/jnius/NativeInvocationHandler.class
+12-27 19:38:27.656  3586  3657 V python  : extracting _python_bundle/site-packages/jnius/src/org/jnius/NativeInvocationHandler.java
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/jnius_config.pyc
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/INSTALLER
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/METADATA
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/RECORD
+12-27 19:38:27.657  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/REQUESTED
+12-27 19:38:27.658  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/WHEEL
+12-27 19:38:27.661  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/direct_url.json
+12-27 19:38:27.662  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/entry_points.txt
+12-27 19:38:27.662  3586  3657 V python  : extracting _python_bundle/site-packages/pygame-2.1.0.dist-info/top_level.txt
+12-27 19:38:27.662  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/
+12-27 19:38:27.662  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/__init__.pyc
+12-27 19:38:27.663  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_camera_opencv.pyc
+12-27 19:38:27.663  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_camera_vidcapture.pyc
+12-27 19:38:27.663  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/
+12-27 19:38:27.663  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/__init__.pyc
+12-27 19:38:27.663  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/audio.so
+12-27 19:38:27.667  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/controller.so
+12-27 19:38:27.669  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/mixer.so
+12-27 19:38:27.675  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/sdl2.so
+12-27 19:38:27.675  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/touch.so
+12-27 19:38:27.676  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sdl2/video.so
+12-27 19:38:27.682  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/_sprite.so
+12-27 19:38:27.689  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/base.so
+12-27 19:38:27.689  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/bufferproxy.so
+12-27 19:38:27.690  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/camera.pyc
+12-27 19:38:27.690  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/color.so
+12-27 19:38:27.692  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/colordict.pyc
+12-27 19:38:27.692  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/compat.pyc
+12-27 19:38:27.692  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/constants.so
+12-27 19:38:27.693  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/cursors.pyc
+12-27 19:38:27.693  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/display.so
+12-27 19:38:27.696  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/draw.so
+12-27 19:38:27.697  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/draw_py.pyc
+12-27 19:38:27.697  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/event.so
+12-27 19:38:27.698  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/fastevent.so
+12-27 19:38:27.698  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/font.so
+12-27 19:38:27.699  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/freesansbold.ttf
+12-27 19:38:27.700  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/freetype.pyc
+12-27 19:38:27.700  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/ftfont.pyc
+12-27 19:38:27.701  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/gfxdraw.so
+12-27 19:38:27.706  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/image.so
+12-27 19:38:27.707  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/imageext.so
+12-27 19:38:27.710  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/joystick.so
+12-27 19:38:27.710  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/key.so
+12-27 19:38:27.711  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/locals.pyc
+12-27 19:38:27.716  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/macosx.pyc
+12-27 19:38:27.716  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/mask.so
+12-27 19:38:27.718  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/math.so
+12-27 19:38:27.719  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/midi.pyc
+12-27 19:38:27.719  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/mixer.so
+12-27 19:38:27.720  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/mixer_music.so
+12-27 19:38:27.720  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/mouse.so
+12-27 19:38:27.720  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/newbuffer.so
+12-27 19:38:27.721  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pixelarray.so
+12-27 19:38:27.721  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pixelcopy.so
+12-27 19:38:27.722  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pkgdata.pyc
+12-27 19:38:27.722  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pygame.ico
+12-27 19:38:27.732  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pygame_icon.bmp
+12-27 19:38:27.733  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pygame_icon.icns
+12-27 19:38:27.734  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pygame_icon.svg
+12-27 19:38:27.734  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/pygame_icon.tiff
+12-27 19:38:27.735  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/rect.so
+12-27 19:38:27.735  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/rwobject.so
+12-27 19:38:27.740  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/scrap.so
+12-27 19:38:27.740  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/sndarray.pyc
+12-27 19:38:27.741  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/sprite.pyc
+12-27 19:38:27.741  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/surface.so
+12-27 19:38:27.744  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/surfarray.pyc
+12-27 19:38:27.744  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/surflock.so
+12-27 19:38:27.749  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/sysfont.pyc
+12-27 19:38:27.750  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/threads/
+12-27 19:38:27.750  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/threads/__init__.pyc
+12-27 19:38:27.751  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/time.so
+12-27 19:38:27.751  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/transform.so
+12-27 19:38:27.755  3586  3657 V python  : extracting _python_bundle/site-packages/pygame/version.pyc
+12-27 19:38:27.755  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/
+12-27 19:38:27.755  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/METADATA
+12-27 19:38:27.755  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/RECORD
+12-27 19:38:27.755  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/WHEEL
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/licenses/
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/licenses/LICENSE
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/pyjnius-1.7.0.dist-info/top_level.txt
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/setup_sdist.pyc
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/
+12-27 19:38:27.756  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/INSTALLER
+12-27 19:38:27.757  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/METADATA
+12-27 19:38:27.757  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/RECORD
+12-27 19:38:27.757  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/REQUESTED
+12-27 19:38:27.757  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/WHEEL
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/entry_points.txt
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/licenses/
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/licenses/LICENSE
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools-84.2.1.dist-info/top_level.txt
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/
+12-27 19:38:27.758  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/__init__.pyc
+12-27 19:38:27.759  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_core_metadata.pyc
+12-27 19:38:27.759  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_discovery.pyc
+12-27 19:38:27.759  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/
+12-27 19:38:27.759  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/__init__.pyc
+12-27 19:38:27.759  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/_dataclass.pyc
+12-27 19:38:27.760  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/_log.pyc
+12-27 19:38:27.760  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/_macos_compat.pyc
+12-27 19:38:27.760  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/_modified.pyc
+12-27 19:38:27.760  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/_msvccompiler.pyc
+12-27 19:38:27.769  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/archive_util.pyc
+12-27 19:38:27.769  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/ccompiler.pyc
+12-27 19:38:27.770  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/cmd.pyc
+12-27 19:38:27.770  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/
+12-27 19:38:27.770  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/__init__.pyc
+12-27 19:38:27.770  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/_framework_compat.pyc
+12-27 19:38:27.770  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/bdist.pyc
+12-27 19:38:27.771  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/bdist_dumb.pyc
+12-27 19:38:27.771  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/bdist_rpm.pyc
+12-27 19:38:27.771  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/build.pyc
+12-27 19:38:27.771  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/build_clib.pyc
+12-27 19:38:27.772  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/build_ext.pyc
+12-27 19:38:27.772  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/build_py.pyc
+12-27 19:38:27.772  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/build_scripts.pyc
+12-27 19:38:27.773  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/check.pyc
+12-27 19:38:27.773  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/clean.pyc
+12-27 19:38:27.773  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/config.pyc
+12-27 19:38:27.773  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install.pyc
+12-27 19:38:27.774  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install_data.pyc
+12-27 19:38:27.774  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install_egg_info.pyc
+12-27 19:38:27.774  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install_headers.pyc
+12-27 19:38:27.774  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install_lib.pyc
+12-27 19:38:27.774  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/install_scripts.pyc
+12-27 19:38:27.775  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/command/sdist.pyc
+12-27 19:38:27.775  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compat/
+12-27 19:38:27.775  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compat/__init__.pyc
+12-27 19:38:27.775  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compat/numpy.pyc
+12-27 19:38:27.775  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compat/py310.pyc
+12-27 19:38:27.785  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/
+12-27 19:38:27.785  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/
+12-27 19:38:27.786  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/base.pyc
+12-27 19:38:27.787  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/cygwin.pyc
+12-27 19:38:27.787  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/errors.pyc
+12-27 19:38:27.788  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/msvc.pyc
+12-27 19:38:27.788  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/py.typed
+12-27 19:38:27.788  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/unix.pyc
+12-27 19:38:27.788  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/C/zos.pyc
+12-27 19:38:27.789  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/_modified.pyc
+12-27 19:38:27.789  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/_util.pyc
+12-27 19:38:27.789  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/errors.pyc
+12-27 19:38:27.789  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/logging.pyc
+12-27 19:38:27.790  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/platform/
+12-27 19:38:27.790  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/platform/detect.pyc
+12-27 19:38:27.790  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/compilers/platform/macos.pyc
+12-27 19:38:27.790  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/core.pyc
+12-27 19:38:27.790  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/cygwinccompiler.pyc
+12-27 19:38:27.791  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/debug.pyc
+12-27 19:38:27.791  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/dep_util.pyc
+12-27 19:38:27.791  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/dir_util.pyc
+12-27 19:38:27.791  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/dist.pyc
+12-27 19:38:27.792  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/errors.pyc
+12-27 19:38:27.792  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/extension.pyc
+12-27 19:38:27.793  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/fancy_getopt.pyc
+12-27 19:38:27.793  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/file_util.pyc
+12-27 19:38:27.793  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/filelist.pyc
+12-27 19:38:27.794  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/log.pyc
+12-27 19:38:27.794  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/py.typed
+12-27 19:38:27.794  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/spawn.pyc
+12-27 19:38:27.794  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/sysconfig.pyc
+12-27 19:38:27.795  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/text_file.pyc
+12-27 19:38:27.795  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/unixccompiler.pyc
+12-27 19:38:27.795  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/util.pyc
+12-27 19:38:27.795  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/version.pyc
+12-27 19:38:27.795  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/versionpredicate.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_distutils/zosccompiler.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_entry_points.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_imp.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_importlib.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_itertools.pyc
+12-27 19:38:27.796  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_normalization.pyc
+12-27 19:38:27.797  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_path.pyc
+12-27 19:38:27.797  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_reqs.pyc
+12-27 19:38:27.797  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_scripts.pyc
+12-27 19:38:27.797  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_shutil.pyc
+12-27 19:38:27.797  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_static.pyc
+12-27 19:38:27.798  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/
+12-27 19:38:27.798  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/.lock
+12-27 19:38:27.798  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/
+12-27 19:38:27.798  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/INSTALLER
+12-27 19:38:27.798  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE
+12-27 19:38:27.799  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA
+12-27 19:38:27.800  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/RECORD
+12-27 19:38:27.800  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/REQUESTED
+12-27 19:38:27.802  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/WHEEL
+12-27 19:38:27.802  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/top_level.txt
+12-27 19:38:27.803  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/
+12-27 19:38:27.803  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/__init__.pyc
+12-27 19:38:27.804  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/autoasync.pyc
+12-27 19:38:27.805  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/autocommand.pyc
+12-27 19:38:27.806  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/automain.pyc
+12-27 19:38:27.809  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/autoparse.pyc
+12-27 19:38:27.809  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/autocommand/errors.pyc
+12-27 19:38:27.809  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/
+12-27 19:38:27.810  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/INSTALLER
+12-27 19:38:27.810  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE
+12-27 19:38:27.810  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA
+12-27 19:38:27.810  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/RECORD
+12-27 19:38:27.810  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/REQUESTED
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/WHEEL
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/top_level.txt
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/__init__.pyc
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/
+12-27 19:38:27.811  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/__init__.pyc
+12-27 19:38:27.812  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/__main__.pyc
+12-27 19:38:27.812  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/compat/
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/compat/__init__.pyc
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/backports/tarfile/compat/py38.pyc
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED
+12-27 19:38:27.813  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL
+12-27 19:38:27.814  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/
+12-27 19:38:27.814  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE
+12-27 19:38:27.814  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt
+12-27 19:38:27.814  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/
+12-27 19:38:27.819  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/__init__.pyc
+12-27 19:38:27.820  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_adapters.pyc
+12-27 19:38:27.820  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_collections.pyc
+12-27 19:38:27.820  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_compat.pyc
+12-27 19:38:27.820  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_functools.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_itertools.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_meta.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_text.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/_typing.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/compat/
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/compat/__init__.pyc
+12-27 19:38:27.821  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/compat/py311.pyc
+12-27 19:38:27.822  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/compat/py39.pyc
+12-27 19:38:27.822  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/diagnose.pyc
+12-27 19:38:27.822  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/importlib_metadata/py.typed
+12-27 19:38:27.822  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/INSTALLER
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/RECORD
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/REQUESTED
+12-27 19:38:27.826  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/WHEEL
+12-27 19:38:27.827  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/top_level.txt
+12-27 19:38:27.827  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/
+12-27 19:38:27.827  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/context/
+12-27 19:38:27.829  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/context/__init__.pyc
+12-27 19:38:27.829  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/context/py.typed
+12-27 19:38:27.829  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/functools/
+12-27 19:38:27.829  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/functools/__init__.pyc
+12-27 19:38:27.830  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/functools/__init__.pyi
+12-27 19:38:27.830  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/functools/py.typed
+12-27 19:38:27.830  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/
+12-27 19:38:27.830  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/Lorem ipsum.txt
+12-27 19:38:27.830  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/__init__.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/layouts.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/show-newlines.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/strip-prefix.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/to-dvorak.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco/text/to-qwerty.pyc
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/INSTALLER
+12-27 19:38:27.831  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA
+12-27 19:38:27.832  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/RECORD
+12-27 19:38:27.838  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/REQUESTED
+12-27 19:38:27.838  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/WHEEL
+12-27 19:38:27.839  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/
+12-27 19:38:27.839  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/top_level.txt
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/INSTALLER
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/RECORD
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/REQUESTED
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/WHEEL
+12-27 19:38:27.840  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/top_level.txt
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/INSTALLER
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/RECORD
+12-27 19:38:27.841  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/REQUESTED
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/WHEEL
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/__init__.pyc
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/__init__.pyi
+12-27 19:38:27.842  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/more.pyc
+12-27 19:38:27.843  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/more.pyi
+12-27 19:38:27.843  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/py.typed
+12-27 19:38:27.844  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/recipes.pyc
+12-27 19:38:27.844  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/more_itertools/recipes.pyi
+12-27 19:38:27.844  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/
+12-27 19:38:27.844  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/INSTALLER
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/METADATA
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/RECORD
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/REQUESTED
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/WHEEL
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/
+12-27 19:38:27.846  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/__init__.pyc
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_elffile.pyc
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_manylinux.pyc
+12-27 19:38:27.847  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_musllinux.pyc
+12-27 19:38:27.848  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_parser.pyc
+12-27 19:38:27.848  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_ranges.pyc
+12-27 19:38:27.850  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_structures.pyc
+12-27 19:38:27.850  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/_tokenizer.pyc
+12-27 19:38:27.850  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/dependency_groups.pyc
+12-27 19:38:27.851  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/direct_url.pyc
+12-27 19:38:27.851  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/errors.pyc
+12-27 19:38:27.851  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/licenses/
+12-27 19:38:27.851  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/licenses/__init__.pyc
+12-27 19:38:27.851  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/licenses/_spdx.pyc
+12-27 19:38:27.852  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/markers.pyc
+12-27 19:38:27.852  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/metadata.pyc
+12-27 19:38:27.853  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/py.typed
+12-27 19:38:27.853  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/pylock.pyc
+12-27 19:38:27.853  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/ranges.pyc
+12-27 19:38:27.854  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/requirements.pyc
+12-27 19:38:27.857  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/specifiers.pyc
+12-27 19:38:27.858  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/tags.pyc
+12-27 19:38:27.859  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/utils.pyc
+12-27 19:38:27.859  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/packaging/version.pyc
+12-27 19:38:27.859  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/
+12-27 19:38:27.859  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/INSTALLER
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/RECORD
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/REQUESTED
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/WHEEL
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/
+12-27 19:38:27.860  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/__init__.pyc
+12-27 19:38:27.861  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/__main__.pyc
+12-27 19:38:27.861  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/android.pyc
+12-27 19:38:27.862  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/api.pyc
+12-27 19:38:27.864  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/macos.pyc
+12-27 19:38:27.865  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/py.typed
+12-27 19:38:27.866  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/unix.pyc
+12-27 19:38:27.868  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/version.pyc
+12-27 19:38:27.868  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/platformdirs/windows.pyc
+12-27 19:38:27.868  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/
+12-27 19:38:27.869  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/INSTALLER
+12-27 19:38:27.869  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/RECORD
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/REQUESTED
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/WHEEL
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE
+12-27 19:38:27.870  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/
+12-27 19:38:27.872  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/__init__.pyc
+12-27 19:38:27.872  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/_parser.pyc
+12-27 19:38:27.872  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/_re.pyc
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/_types.pyc
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/tomli/py.typed
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/INSTALLER
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/METADATA
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/RECORD
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/REQUESTED
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/WHEEL
+12-27 19:38:27.873  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/entry_points.txt
+12-27 19:38:27.874  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/
+12-27 19:38:27.874  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt
+12-27 19:38:27.874  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/
+12-27 19:38:27.875  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/__init__.pyc
+12-27 19:38:27.875  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/__main__.pyc
+12-27 19:38:27.877  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_bdist_wheel.pyc
+12-27 19:38:27.880  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/
+12-27 19:38:27.880  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/__init__.pyc
+12-27 19:38:27.880  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/convert.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/pack.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/tags.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_commands/unpack.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_metadata.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/_setuptools_logging.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/bdist_wheel.pyc
+12-27 19:38:27.881  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/macosx_libfile.pyc
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/metadata.pyc
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/wheel/wheelfile.pyc
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/INSTALLER
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/METADATA
+12-27 19:38:27.882  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/RECORD
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/REQUESTED
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/WHEEL
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/top_level.txt
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/
+12-27 19:38:27.883  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/__init__.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/_functools.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/compat/
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/compat/__init__.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/compat/overlay.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/compat/py310.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/compat/py313.pyc
+12-27 19:38:27.884  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/_vendor/zipp/glob.pyc
+12-27 19:38:27.885  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/archive_util.pyc
+12-27 19:38:27.885  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/build_meta.pyc
+12-27 19:38:27.885  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/cli-32.exe
+12-27 19:38:27.894  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/cli-64.exe
+12-27 19:38:27.894  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/cli-arm64.exe
+12-27 19:38:27.896  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/cli.exe
+12-27 19:38:27.898  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/
+12-27 19:38:27.899  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/__init__.pyc
+12-27 19:38:27.899  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/_requirestxt.pyc
+12-27 19:38:27.899  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/alias.pyc
+12-27 19:38:27.899  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/bdist_egg.pyc
+12-27 19:38:27.899  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/bdist_rpm.pyc
+12-27 19:38:27.900  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/bdist_wheel.pyc
+12-27 19:38:27.900  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/build.pyc
+12-27 19:38:27.900  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/build_clib.pyc
+12-27 19:38:27.900  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/build_ext.pyc
+12-27 19:38:27.901  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/build_py.pyc
+12-27 19:38:27.901  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/develop.pyc
+12-27 19:38:27.901  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/dist_info.pyc
+12-27 19:38:27.901  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/easy_install.pyc
+12-27 19:38:27.901  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/editable_wheel.pyc
+12-27 19:38:27.902  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/egg_info.pyc
+12-27 19:38:27.902  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/install.pyc
+12-27 19:38:27.902  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/install_egg_info.pyc
+12-27 19:38:27.903  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/install_lib.pyc
+12-27 19:38:27.903  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/install_scripts.pyc
+12-27 19:38:27.903  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/rotate.pyc
+12-27 19:38:27.903  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/saveopts.pyc
+12-27 19:38:27.903  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/sdist.pyc
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/setopt.pyc
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/command/test.pyc
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/__init__.pyc
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/py310.pyc
+12-27 19:38:27.904  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/py311.pyc
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/py312.pyc
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/compat/py39.pyc
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/NOTICE
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/__init__.pyc
+12-27 19:38:27.905  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_apply_pyprojecttoml.pyc
+12-27 19:38:27.906  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/
+12-27 19:38:27.906  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/NOTICE
+12-27 19:38:27.906  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/__init__.pyc
+12-27 19:38:27.906  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/error_reporting.pyc
+12-27 19:38:27.907  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/extra_validations.pyc
+12-27 19:38:27.907  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_exceptions.pyc
+12-27 19:38:27.907  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_validations.pyc
+12-27 19:38:27.908  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/_validate_pyproject/formats.pyc
+12-27 19:38:27.909  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/distutils.schema.json
+12-27 19:38:27.909  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/expand.pyc
+12-27 19:38:27.909  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/pyprojecttoml.pyc
+12-27 19:38:27.910  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/setupcfg.pyc
+12-27 19:38:27.910  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/config/setuptools.schema.json
+12-27 19:38:27.910  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/depends.pyc
+12-27 19:38:27.911  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/discovery.pyc
+12-27 19:38:27.911  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/dist.pyc
+12-27 19:38:27.911  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/errors.pyc
+12-27 19:38:27.912  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/extension.pyc
+12-27 19:38:27.912  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/glob.pyc
+12-27 19:38:27.912  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/gui-32.exe
+12-27 19:38:27.913  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/gui-64.exe
+12-27 19:38:27.913  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/gui-arm64.exe
+12-27 19:38:27.913  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/gui.exe
+12-27 19:38:27.913  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/installer.pyc
+12-27 19:38:27.913  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/launch.pyc
+12-27 19:38:27.914  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/launcher manifest.xml
+12-27 19:38:27.914  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/logging.pyc
+12-27 19:38:27.914  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/modified.pyc
+12-27 19:38:27.914  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/monkey.pyc
+12-27 19:38:27.914  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/msvc.pyc
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/namespaces.pyc
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/script (dev).tmpl
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/script.tmpl
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/unicode_utils.pyc
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/version.pyc
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/warnings.pyc
+12-27 19:38:27.915  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/wheel.pyc
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/setuptools/windows_support.pyc
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/INSTALLER
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/LICENSE
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/METADATA
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/RECORD
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/REQUESTED
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/WHEEL
+12-27 19:38:27.916  3586  3657 V python  : extracting _python_bundle/site-packages/six-1.17.0.dist-info/top_level.txt
+12-27 19:38:27.917  3586  3657 V python  : extracting _python_bundle/site-packages/six.pyc
+12-27 19:38:27.917  3586  3657 V python  : extracting _python_bundle/stdlib.zip
+12-27 19:38:27.970  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libsqlite3.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Pattern libsqlite3\.so matched file libsqlite3.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libSDL2_image.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libssl.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libmain.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libSDL2_ttf.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libSDL2_mixer.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libSDL2.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libcrypto.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libpng16.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libpythonbin.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libpython3.10.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libffi.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libsqlite3\.so against libpybundle.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libsqlite3.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libSDL2_image.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libssl.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libmain.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libSDL2_ttf.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libSDL2_mixer.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libSDL2.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libcrypto.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libpng16.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libpythonbin.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libpython3.10.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libffi.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Pattern libffi\.so matched file libffi.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libffi\.so against libpybundle.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libsqlite3.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libSDL2_image.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libssl.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libmain.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libSDL2_ttf.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libSDL2_mixer.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libSDL2.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libcrypto.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libpng16.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Pattern libpng16\.so matched file libpng16.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libpythonbin.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libpython3.10.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libffi.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libpng16\.so against libpybundle.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libsqlite3.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libSDL2_image.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libssl.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Pattern libssl.*\.so matched file libssl.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libmain.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libSDL2_ttf.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libSDL2_mixer.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libSDL2.so
+12-27 19:38:27.971  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libcrypto.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libpng16.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libpythonbin.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libpython3.10.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libffi.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libssl.*\.so against libpybundle.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libsqlite3.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libSDL2_image.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libssl.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libmain.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libSDL2_ttf.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libSDL2_mixer.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libSDL2.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libcrypto.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Pattern libcrypto.*\.so matched file libcrypto.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libpng16.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libpythonbin.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libpython3.10.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libffi.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libcrypto.*\.so against libpybundle.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libsqlite3.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libSDL2_image.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libssl.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libmain.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libSDL2_ttf.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libSDL2_mixer.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libSDL2.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Pattern libSDL2\.so matched file libSDL2.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libcrypto.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libpng16.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libpythonbin.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libpython3.10.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libffi.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2\.so against libpybundle.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libsqlite3.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libSDL2_image.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Pattern libSDL2_image\.so matched file libSDL2_image.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libssl.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libmain.so
+12-27 19:38:27.972  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libSDL2.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libcrypto.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libpng16.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libpythonbin.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libpython3.10.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libffi.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_image\.so against libpybundle.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libsqlite3.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libSDL2_image.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libssl.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libmain.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Pattern libSDL2_mixer\.so matched file libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libSDL2.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libcrypto.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libpng16.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libpythonbin.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libpython3.10.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libffi.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_mixer\.so against libpybundle.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libsqlite3.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libSDL2_image.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libssl.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libmain.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Pattern libSDL2_ttf\.so matched file libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libSDL2.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libcrypto.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libpng16.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libpythonbin.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libpython3.10.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libffi.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL2_ttf\.so against libpybundle.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libsqlite3.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libSDL2_image.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libssl.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libmain.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libSDL2.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libcrypto.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libpng16.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libpythonbin.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libpython3.10.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libffi.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3\.so against libpybundle.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libsqlite3.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libSDL2_image.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libssl.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libmain.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libSDL2_ttf.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libSDL2_mixer.so
+12-27 19:38:27.973  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libSDL2.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libcrypto.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libpng16.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libpythonbin.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libpython3.10.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libffi.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_image\.so against libpybundle.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libsqlite3.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libSDL2_image.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libssl.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libmain.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libSDL2_ttf.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libSDL2_mixer.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libSDL2.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libcrypto.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libpng16.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libpythonbin.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libpython3.10.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libffi.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_mixer\.so against libpybundle.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libsqlite3.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libSDL2_image.so
+12-27 19:38:27.974  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libssl.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libmain.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libSDL2_ttf.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libSDL2_mixer.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libSDL2.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libcrypto.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libpng16.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libpythonbin.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libpython3.10.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libffi.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Checking pattern libSDL3_ttf\.so against libpybundle.so
+12-27 19:38:27.975  3586  3586 V pythonutil: Loading library: sqlite3
+12-27 19:38:27.977  3586  3586 V pythonutil: Loading library: ffi
+12-27 19:38:27.978  3586  3586 V pythonutil: Loading library: png16
+12-27 19:38:27.979  3586  3586 V pythonutil: Loading library: ssl
+12-27 19:38:27.995  3586  3586 V pythonutil: Loading library: crypto
+12-27 19:38:27.997  3586  3586 V pythonutil: Loading library: SDL2
+12-27 19:38:28.009  3586  3586 V pythonutil: Loading library: SDL2_image
+12-27 19:38:28.011  3586  3586 V pythonutil: Loading library: SDL2_mixer
+12-27 19:38:28.013  3586  3586 V pythonutil: Loading library: SDL2_ttf
+12-27 19:38:28.026  3586  3586 V pythonutil: Loading library: python3.14
+12-27 19:38:28.027  3586  3586 V pythonutil: Library loading error: dlopen failed: library "libpython3.14.so" not found
+12-27 19:38:28.027  3586  3586 V pythonutil: Loading library: python3.13
+12-27 19:38:28.027  3586  3586 V pythonutil: Library loading error: dlopen failed: library "libpython3.13.so" not found
+12-27 19:38:28.027  3586  3586 V pythonutil: Loading library: python3.12
+12-27 19:38:28.028  3586  3586 V pythonutil: Library loading error: dlopen failed: library "libpython3.12.so" not found
+12-27 19:38:28.028  3586  3586 V pythonutil: Loading library: python3.11
+12-27 19:38:28.028  3586  3586 V pythonutil: Library loading error: dlopen failed: library "libpython3.11.so" not found
+12-27 19:38:28.028  3586  3586 V pythonutil: Loading library: python3.10
+12-27 19:38:28.036  3586  3586 V pythonutil: Loading library: main
+12-27 19:38:28.037  3586  3586 V pythonutil: Loaded everything!
+12-27 19:38:28.108  3586  3586 V PythonActivity: Setting env vars for start.c and Python to use
+12-27 19:38:28.108  3586  3586 V PythonActivity: Access to our meta-data...
+12-27 19:38:28.108  3586  3586 I PythonActivity: Surface will NOT be transparent
+12-27 19:38:28.118  3586  3749 V SDL     : Running main function SDL_main from library /data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/lib/x86_64/libmain.so
+12-27 19:38:28.118  3586  3749 V PythonActivity: appConfirmedActive() -> preparing loading screen removal
+12-27 19:38:28.118  3586  3749 I python  : Initializing Python for Android
+12-27 19:38:28.118  3586  3749 I python  : Setting additional env vars from p4a_env_vars.txt
+12-27 19:38:28.118  3586  3749 I python  : Changing directory to '/data/user/0/org.velanya.velanya/files/app'
+12-27 19:38:28.118  3586  3749 I python  : symlink: libpythonbin.so -> python
+12-27 19:38:28.173  3586  3749 I python  : Preparing to initialize python
+12-27 19:38:28.176  3586  3749 I python  : _python_bundle dir exists
+12-27 19:38:28.176  3586  3749 I python  : set wchar paths...
+12-27 19:38:28.342  3586  3749 I python  : Python initialized using legacy Py_Initialize().
+12-27 19:38:28.342  3586  3749 I python  : Initialized python
+12-27 19:38:28.344  3586  3749 I python  : testing python print redirection
+12-27 19:38:28.345  3586  3749 I python  : Android kivy bootstrap done. __name__ is __main__
+12-27 19:38:28.305  3586  3586 W SDLThread: type=1400 audit(0.0:18): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/zlib.cpython-310.so" dev="dm-34" ino=132175 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.357  3586  3586 W SDLThread: type=1400 audit(0.0:19): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/math.cpython-310.so" dev="dm-34" ino=132162 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.373  3586  3586 W SDLThread: type=1400 audit(0.0:20): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_bisect.cpython-310.so" dev="dm-34" ino=132111 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.373  3586  3586 W SDLThread: type=1400 audit(0.0:21): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_random.cpython-310.so" dev="dm-34" ino=132137 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.373  3586  3586 W SDLThread: type=1400 audit(0.0:22): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_sha512.cpython-310.so" dev="dm-34" ino=132141 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.528  1516  1516 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=org.velanya.velanya fieldId=-1 fieldName=null extras=null}, false)
+12-27 19:38:28.405  3586  3586 W SDLThread: type=1400 audit(0.0:23): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_json.cpython-310.so" dev="dm-34" ino=132128 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.405  3586  3586 W SDLThread: type=1400 audit(0.0:24): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/array.cpython-310.so" dev="dm-34" ino=132157 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.413  3586  3586 W SDLThread: type=1400 audit(0.0:25): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/site-packages/pygame/base.so" dev="dm-34" ino=132215 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.417  3586  3586 W SDLThread: type=1400 audit(0.0:26): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/site-packages/pygame/constants.so" dev="dm-34" ino=132221 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:28.706  3586  3749 I python  : pygame 2.1.0 (SDL 2.30.11, Python 3.10.12)
+12-27 19:38:28.706  3586  3749 I python  : Hello from the pygame community. https://www.pygame.org/contribute.html
+12-27 19:38:28.967  3586  3749 D velanya.velanya: PlayerBase::PlayerBase()
+12-27 19:38:28.967  3586  3749 D velanya.velanya: TrackPlayerBase::TrackPlayerBase()
+12-27 19:38:29.019  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.041  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.166  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.351  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.351  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.458  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:29.470  3586  3749 E BLASTBufferQueue: [SurfaceView[org.velanya.velanya/org.kivy.android.PythonActivity]#1](f:0,a:0) rejecting buffer:active_size=2272x1080, requested_size=2272x1080 buffer{size=2272x954 transform=0}
+12-27 19:38:29.501  3586  3586 W SDLThread: type=1400 audit(0.0:57): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_ctypes.cpython-310.so" dev="dm-34" ino=132121 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:29.517  3586  3586 W SDLThread: type=1400 audit(0.0:58): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_struct.cpython-310.so" dev="dm-34" ino=132146 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:29.545  3586  3586 W SDLThread: type=1400 audit(0.0:59): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/audioop.cpython-310.so" dev="dm-34" ino=132158 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:29.557  3586  3586 W SDLThread: type=1400 audit(0.0:60): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_hashlib.cpython-310.so" dev="dm-34" ino=132126 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:29.605  3586  3586 W SDLThread: type=1400 audit(0.0:61): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/_blake2.cpython-310.so" dev="dm-34" ino=132112 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:30.399  1317  1317 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:38:30.399  1317  1317 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:38:31.956  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:32.451  3586  3749 I python  : Ses çalışıyor: 22050 Hz, biçim -16, 1 kanal, 1086 ses.
+12-27 19:38:35.070   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{ea1f470 com.google.android.apps.messaging/10112} BLOCKED
+12-27 19:38:35.070   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{20f63e9 com.android.remoteprovisioner/10150} BLOCKED
+12-27 19:38:36.875  1630  1630 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=235, reason=org.velanya.velanya is added]
+12-27 19:38:37.101  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:38.792  1317  3619 I BlockstoreStorage: Clearing Blockstore Data for package org.velanya.velanya [CONTEXT service_id=258 ]
+12-27 19:38:39.112  3762  3858 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-27 19:38:40.700  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:40.960   485   506 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-27 19:38:40.976  3762  3858 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{org.velanya.velanya/org.kivy.android.PythonActivity}
+12-27 19:38:41.022   485   522 I ActivityManager: com.google.android.packageinstaller is exempt from freezer
+12-27 19:38:41.059   485   523 I ActivityManager: Start proc 4076:com.google.android.packageinstaller/u0a79 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+12-27 19:38:41.312   485   507 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-27 19:38:41.711  4076  4076 D nativeloader: Configuring classloader-namespace-shared for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=33, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+12-27 19:38:41.845  4076  4076 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.packageinstaller' set to: 'default'
+12-27 19:38:41.846  4076  4076 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.packageinstaller: false
+12-27 19:38:42.905   485   522 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-27 19:38:42.905   485   522 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-27 19:38:45.320   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{61714a8 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-27 19:38:45.320   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{20f2bc1 com.google.android.apps.messaging/10112} BLOCKED
+12-27 19:38:45.320   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{8109f66 com.google.android.apps.docs/10123} BLOCKED
+12-27 19:38:45.321   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{e8922a7 com.google.android.settings.intelligence/10107} BLOCKED
+12-27 19:38:46.265  3586  3586 W SDLThread: type=1400 audit(0.0:83): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/modules/unicodedata.cpython-310.so" dev="dm-34" ino=132170 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:38:47.179  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:48.611   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{d3b7dcd com.android.camera2/10143} BLOCKED
+12-27 19:38:48.611   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{4cd5213 com.google.android.calendar/10121} BLOCKED
+12-27 19:38:51.611   485  4432 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+12-27 19:38:51.611   485  4432 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-27 19:38:51.632  1317  1317 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:38:53.028  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:54.743   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{a1e7134 com.android.remoteprovisioner/10150} BLOCKED
+12-27 19:38:57.100  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:57.214  3586  3607 I velanya.velanya: Background concurrent copying GC freed 53637(9203KB) AllocSpace objects, 2(2056KB) LOS objects, 49% free, 2195KB/4390KB, paused 41us,8us total 253.878ms
+12-27 19:38:58.528  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:58.587  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:58.665  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:38:58.715  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:00.069  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:00.752   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{ff3edcd com.google.android.apps.maps/10141} BLOCKED
+12-27 19:39:01.346  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:02.351   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{e3c7cb3 com.google.android.youtube/10138} BLOCKED
+12-27 19:39:02.352   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{3f6289d com.google.android.apps.maps/10141} BLOCKED
+12-27 19:39:05.162   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{8af70f9 com.google.android.apps.maps/10141} BLOCKED
+12-27 19:39:05.415  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:06.143  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:06.301  1317  1317 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:39:06.872   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{51dbd98 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-27 19:39:10.151   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{82d1a18 com.google.android.apps.photos/10139} BLOCKED
+12-27 19:39:13.016  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:13.673   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{37a135 com.google.android.apps.photos/10139} BLOCKED
+12-27 19:39:15.128   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{8687bde com.google.android.apps.messaging/10112} BLOCKED
+12-27 19:39:15.332  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:17.951  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:17.991  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:18.693  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:19.750  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:19.960  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:21.065  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:22.225  1317  1317 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:39:22.392  1317  1317 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:39:23.503  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:24.572  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:24.909  5038  5038 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:39:24.944  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:24.996  5038  5038 I AndroidRuntime: Using default boot image
+12-27 19:39:24.996  5038  5038 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:39:25.175  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:25.563  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:25.698  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:25.776  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:26.825  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:26.828  5038  5038 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:39:27.092  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:27.427  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:28.776  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:28.847  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:29.265  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:29.966  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:30.064   485  1880 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{3151f74 com.google.android.gm/10144} BLOCKED
+12-27 19:39:30.482  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:31.293  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:31.378  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:31.789  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:31.845  5038  5038 D AndroidRuntime: Shutting down VM
+12-27 19:39:32.170  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:33.398  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:33.490  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:33.576  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:34.132  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:34.496   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{be6c953 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-27 19:39:34.496   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{bcd3290 com.google.android.gm/10144} BLOCKED
+12-27 19:39:34.820  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:35.101  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:36.226  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:36.971  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:37.042   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{4bdf141 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-27 19:39:37.043   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{da7b6e6 com.google.android.gm/10144} BLOCKED
+12-27 19:39:37.178  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:37.498  1317  1317 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:39:37.553  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:37.910  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:38.136  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:38.872  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:39.238  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:43.115   485  1990 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{500d179 com.google.android.settings.intelligence/10107} BLOCKED
+12-27 19:39:43.124   485  1990 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{fc6cb1f com.google.android.settings.intelligence/10107} BLOCKED
+12-27 19:39:43.961   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{d1013cd com.google.android.settings.intelligence/10107} BLOCKED
+12-27 19:39:43.961   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{ea45af8 com.google.android.projection.gearhead/10108} BLOCKED
+12-27 19:39:45.135   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{9a9950b com.google.android.setupwizard/10116} BLOCKED
+12-27 19:39:47.050  5327  5327 I HibernationPolicy: ed_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.twobutton=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as=Sun Dec 27 19:38:35 UTC 2026, com.google.android.gm=Sun Dec 27 19:39:30 UTC 2026, com.android.internal.systemui.navbar.gestural_extra_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.google.android.permissioncontroller=Sun Dec 27 19:39:41 UTC 2026, com.android.systemui.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.setupwizard=Sun Dec 27 19:38:01 UTC 2026, com.android.emulator.radio.config=Thu Jan 01 00:00:00 UTC 1970, com.google.android.bluetooth=Sun Dec 27 19:37:53 UTC 2026, com.android.providers.settings=Thu Jan 01 00:00:00 UTC 1970, com.android.sharedstoragebackup=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.printspooler=Sun Dec 27 19:38:02 UTC 2026, com.android.emergency.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources.goldfish.overlay=Thu Jan 01 00:00:00 UTC 1970, com.android.dreams.basic=Thu Jan 01 00:00:00 UTC 1970, com.google.android.networkstack.tethering.emulator=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as.oss=Sun Dec 27 19:38:07 UTC 2026, com.android.se=Sun Dec 27 19:37:53 UTC 2026, com.android.inputdevices=Thu Jan 01 00:00:00 UTC 1970, com.android.traceur.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wellbeing=Sun Dec 27 19:38:12 UTC 2026, com.google.android.dialer=Sun Dec 27 19:38:57 UTC 2026, com.android.bips=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.captiveportallogin=Thu Jan 01 00:00:00 UTC 1970, com.android.musicfx=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.docs=Sun Dec 27 19:38:42 UTC 2026, com.google.android.modulemetadata=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.emu01=Thu Jan 01 00:00:00 UTC 1970, com.google.android.markup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.cellbroadcastreceiver=Sun Dec 27 19:37:56 UTC 2026, com.google.android.webview=Sun Dec 27 19:38:08 UTC 2026, com.google.android.networkstack=Sun Dec 27 19:37:53 UTC 2026, com.google.android.contacts=Sun Dec 27 19:38:07 UTC 2026, com.android.server.telecom=Sun Dec 27 19:37:52 UTC 2026, com.android.keychain=Sun Dec 27 19:38:06 UTC 2026, com.android.server.telecom.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googleconfig=Thu Jan 01 00:00:00 UTC 1970, com.android.chrome=Sun Dec 27 19:38:06 UTC 2026, com.android.bips.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.packageinstaller=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.customization.pixel=Thu Jan 01 00:00:00 UTC 1970, com.google.android.gms=Sun Dec 27 19:39:39 UTC 2026, com.google.android.gsf=Sun Dec 27 19:38:42 UTC 2026, com.google.android.ims=Sun Dec 27 19:38:42 UTC 2026, com.google.android.tag=Thu Jan 01 00:00:00 UTC 1970, com.google.android.tts=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.permissioncontroller=Thu Jan 01 00:00:00 UTC 1970, com.android.calllogbackup=Thu Jan 01 00:00:00 UTC 1970, com.google.android.partnersetup=Thu Jan 01 00:00:00 UTC 1970, com.
+12-27 19:39:47.050  5327  5327 I HibernationPolicy: android.cameraextensions=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wallpaper.nexus=Thu Jan 01 00:00:00 UTC 1970, com.android.localtransport=Sun Dec 27 19:38:05 UTC 2026, com.google.android.apps.nexuslauncher=Sun Dec 27 19:38:40 UTC 2026, com.google.android.nearby.halfsheet=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierdefaultapp=Thu Jan 01 00:00:00 UTC 1970, com.android.theme.font.notoserifsource=Thu Jan 01 00:00:00 UTC 1970, com.android.proxyhandler=Thu Jan 01 00:00:00 UTC 1970, com.google.android.safetycenter.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.waterfall=Thu Jan 01 00:00:00 UTC 1970, com.android.intentresolver=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources=Thu Jan 01 00:00:00 UTC 1970, org.velanya.velanya=Sun Dec 27 19:38:24 UTC 2026, com.android.providers.contacts.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.feedback=Thu Jan 01 00:00:00 UTC 1970, com.google.android.printservice.recommendation=Thu Jan 01 00:00:00 UTC 1970, com.android.managedprovisioning=Sun Dec 27 19:38:02 UTC 2026, com.android.soundpicker=Thu Jan 01 00:00:00 UTC 1970, com.google.android.documentsui=Sun Dec 27 19:38:42 UTC 2026, com.android.systemui.emulation.pixel_3a_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6_pro=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7_pro=Thu Jan 01 00:00:00 UTC 1970, com.google.mainline.telemetry=Thu Jan 01 00:00:00 UTC 1970, com.google.android.systemui.gxoverlay=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.emulator.multidisplay=Sun Dec 27 19:38:42 UTC 2026, com.android.providers.partnerbookmarks=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpaper.livepicker=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.telephony.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.phone.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.google.mainline.adservices=Thu Jan 01 00:00:00 UTC 1970, com.android.imsserviceentitlement=Thu Jan 01 00:00:00 UTC 1970, com.google.android.sdksetup=Sun Dec 27 19:38:04 UTC 2026, com.android.internal.emulation.pixel_2_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.storagemanager=Thu Jan 01 00:00:00 UTC 1970, com.android.bookmarkprovider=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.pixelconfigcommon=Thu Jan 01 00:00:00 UTC 1970, com.android.settings=Sun Dec 27 19:38:42 UTC 2026, com.android.systemui.emulation.pixel_3a=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4a=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6a=Thu Jan 01 00:00:00 UTC 1970, com.google.android.settings.intelligence=Sun Dec 27 19:38:42 UTC 2026, com.google.android.uwb.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.cts.ctsshim=Thu Jan 01 00:00:00 UTC 1970, com.google.android.wifi.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.remoteprovisioner=Sun Dec 27 19:39:12 UTC 2026, com.google.android.wifi.dialog=Thu Jan 01 00:00:00 UTC 1970, com.android.vpndialogs=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wallpaper=Sun Dec 27 19:38:09 UTC 2026, com.google.android.odad=Thu Jan 01 00:00:00 UTC 1970, com.android.phone=Sun Dec 27 19:37:53 UTC 2026, com.android.shell=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpaperbackup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.blockednumber=Sun Dec 27 19:38:04 UTC 2026, com.android.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.userdictionary=Thu Jan 01 00:00:00 UTC 1970, com.android.emergency=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.gestural=Thu Jan 01 00:00:00 UTC 1970, com.android.location.fused=Sun Dec 27 19:37:53 UTC 2026, com.android.systemui=Sun Dec 27 19:3
+12-27 19:39:47.558  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:49.047  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:49.931  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:52.120  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:55.913  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:56.020  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:56.705  5681  5681 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:39:56.770  5681  5681 I AndroidRuntime: Using default boot image
+12-27 19:39:56.770  5681  5681 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:39:57.296  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:57.373  5681  5681 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:39:57.671  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:57.784  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:58.411  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:58.591  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:39:59.458  5681  5681 D AndroidRuntime: Shutting down VM
+12-27 19:40:01.258  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:01.280   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{2334f57 com.google.android.gm/10144} BLOCKED
+12-27 19:40:03.569   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:04.105  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:05.665  3586  3586 W SDLThread: type=1400 audit(0.0:98): avc: granted { execute } for path="/data/data/org.velanya.velanya/files/app/_python_bundle/site-packages/jnius/jnius.so" dev="dm-34" ino=132184 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=org.velanya.velanya
+12-27 19:40:05.863   485  2161 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://org.velanya.velanya.kur/... typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart} from uid 10174
+12-27 19:40:05.928   485  2161 V SplashScreenExceptionList: SplashScreen checking exception for package com.google.android.packageinstaller (target sdk:33) -> false
+12-27 19:40:05.963  3586  3586 V PythonActivity: onPause()
+12-27 19:40:06.161   485  1956 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://org.velanya.velanya.kur/... typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging (has extras)} from uid 10079
+12-27 19:40:06.351  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:06.511  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:06.622   485  1086 D CoreBackPreview: Window{a09dde1 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc371c7, mPriority=0}
+12-27 19:40:07.368  5754  5754 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:40:07.424  5754  5754 I AndroidRuntime: Using default boot image
+12-27 19:40:07.424  5754  5754 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:40:08.201  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:08.481  5754  5754 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:40:08.622  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:09.462   485  1086 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... flg=0x2010001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult (has extras)} from uid 10079
+12-27 19:40:09.972  5754  5754 D AndroidRuntime: Shutting down VM
+12-27 19:40:09.979   485   514 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{3f0db91 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging} t10 f}}
+12-27 19:40:10.044   485   514 W ActivityTaskManager: Activity pause timeout for ActivityRecord{3f0db91 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging} t10 f}}
+12-27 19:40:10.101   485   507 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... flg=0x10000 cmp=com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (has extras)} from uid 10079
+12-27 19:40:10.323   485  1956 D CoreBackPreview: Window{1d0c7fd u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e64f43, mPriority=0}
+12-27 19:40:10.603   485   514 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f029224 u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} t10}
+12-27 19:40:10.603   485   514 W ActivityTaskManager: Activity pause timeout for ActivityRecord{f029224 u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} t10}
+12-27 19:40:10.789  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:11.309  4076  4076 W ackageinstaller: type=1400 audit(0.0:99): avc: denied { read } for name="filesystems" dev="proc" ino=4026532078 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:proc_filesystems:s0 tclass=file permissive=0 app=com.google.android.packageinstaller
+12-27 19:40:11.348   485   507 D CoreBackPreview: Window{a2bf6a2 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@809ba25, mPriority=0}
+12-27 19:40:11.349   485   507 D CoreBackPreview: Window{963eb8f u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79b7fa, mPriority=0}
+12-27 19:40:11.374   485   755 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:12.049  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:12.412   485   511 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity: +6s454ms
+12-27 19:40:12.612  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:12.726  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:13.258   485  1078 D CoreBackPreview: Window{a09dde1 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging}: Setting back callback null
+12-27 19:40:13.306   485  1082 W InputManager-JNI: Input channel object 'a09dde1 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging (client)' was disposed without first being removed with the input manager!
+12-27 19:40:13.494  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:15.183  5798  5798 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:40:15.191  5798  5798 I AndroidRuntime: Using default boot image
+12-27 19:40:15.191  5798  5798 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:40:15.480  5798  5798 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:40:17.904  5798  5798 D AndroidRuntime: Shutting down VM
+12-27 19:40:21.090   485  1602 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:21.809  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:21.940   485  1602 D CoreBackPreview: Window{a2bf6a2 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback null
+12-27 19:40:22.168   485  1602 W InputManager-JNI: Input channel object 'a2bf6a2 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (client)' was disposed without first being removed with the input manager!
+12-27 19:40:23.079  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:24.519  5896  5896 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:40:24.536  5896  5896 I AndroidRuntime: Using default boot image
+12-27 19:40:24.538  5896  5896 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:40:24.749  5896  5896 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:40:26.512  5896  5896 D AndroidRuntime: Shutting down VM
+12-27 19:40:26.539  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:27.486   485  1990 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:30.824  5956  5956 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:40:30.905  5956  5956 I AndroidRuntime: Using default boot image
+12-27 19:40:30.905  5956  5956 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:40:31.691  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:32.359  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:32.444  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:40:32.617  5956  5956 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:40:33.064  3586  3749 D velanya.velanya: PlayerBase::pause() from IPlayer
+12-27 19:40:33.849  5956  5956 D AndroidRuntime: Shutting down VM
+12-27 19:40:35.052   485  1602 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:35.611   485  1602 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... flg=0x30000 cmp=com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (has extras)} from uid 10079
+12-27 19:40:35.617   485  1602 I ActivityTaskManager: Launching r: ActivityRecord{f500748 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity} from background: ActivityRecord{c7bb066 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity} t10}. New task: false
+12-27 19:40:35.668   485  1568 W InputManager-JNI: Input channel object '963eb8f com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (client)' was disposed without first being removed with the input manager!
+12-27 19:40:35.671   485  1602 E WindowManager: setOnBackInvokedCallback(): No window state for package:com.google.android.packageinstaller
+12-27 19:40:35.784   485   755 D CoreBackPreview: Window{210931d u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@781df63, mPriority=0}
+12-27 19:40:35.830   485  1977 I WindowManager: finishDrawing of relaunch: Window{210931d u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity} 176ms
+12-27 19:40:36.933  1516  1631 I PlayCore: UID: [10135]  PID: [1516] SplitInstallService : deferredInstall([tenoranimation_feature_split])
+12-27 19:40:36.935  1516  6036 I PlayCore: UID: [10135]  PID: [1516] SplitInstallService : Initiate binding to the service.
+12-27 19:40:36.969  1516  6036 I PlayCore: UID: [10135]  PID: [1516] SplitInstallService : Failed to bind to the service.
+12-27 19:40:39.058  4754  4754 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:39.722  6078  6078 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:39.971  6098  6098 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:40.209  6115  6115 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:40.390  6135  6135 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:40.552  6152  6152 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:41.734   485   569 D CoreBackPreview: Window{210931d u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback null
+12-27 19:40:41.791   485  1065 W InputManager-JNI: Input channel object '210931d com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (client)' was disposed without first being removed with the input manager!
+12-27 19:40:43.728  6214  6214 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:43.837  6232  6232 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:44.225  6251  6251 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:44.605  6269  6269 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:44.841  6287  6287 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:44.917  1516  4013 I Environment: Environment.isPackageInstalled():237 com.bitstrips.imoji is not installed
+12-27 19:40:44.929   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{4a1b1a7 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-27 19:40:45.228  6304  6304 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.170  6355  6355 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.288  6372  6372 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.440  6397  6397 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.526  6418  6418 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.614  6435  6435 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:46.714  6452  6452 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:40:47.705   485  6483 E StatsCompanionService: 	at android.app.ApplicationPackageManager.getInstallSourceInfo(ApplicationPackageManager.java:2541)
+12-27 19:40:48.702   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{f2ae079 com.google.android.as/10117} BLOCKED
+12-27 19:40:49.937  6528  6528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:40:50.000  6528  6528 I AndroidRuntime: Using default boot image
+12-27 19:40:50.000  6528  6528 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:40:50.534  6528  6528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:40:50.924   485  1520 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{3668c3b com.google.android.settings.intelligence/10107} BLOCKED
+12-27 19:40:51.700  6528  6528 D AndroidRuntime: Shutting down VM
+12-27 19:40:52.629   485   569 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:40:53.152   485  1880 D CoreBackPreview: Window{1d0c7fd u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult}: Setting back callback null
+12-27 19:40:53.156   485   755 W InputManager-JNI: Input channel object '1d0c7fd com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult (client)' was disposed without first being removed with the input manager!
+12-27 19:40:53.560  3586  3586 V PythonActivity: onResume()
+12-27 19:40:54.254  1516  1516 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=org.velanya.velanya fieldId=-1 fieldName=null extras=null}, false)
+12-27 19:40:54.964  3586  3749 E BLASTBufferQueue: [SurfaceView[org.velanya.velanya/org.kivy.android.PythonActivity]#3](f:0,a:0) rejecting buffer:active_size=2272x1080, requested_size=2272x1080 buffer{size=2272x954 transform=0}
+12-27 19:41:00.582  6718  6718 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:00.929  6737  6737 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:01.214  6754  6754 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:01.383  6774  6774 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:01.446  6769  6769 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:41:01.480  6769  6769 I AndroidRuntime: Using default boot image
+12-27 19:41:01.481  6769  6769 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:41:01.871  6769  6769 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:41:02.100  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:02.988  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:03.127  6769  6769 D AndroidRuntime: Shutting down VM
+12-27 19:41:04.041  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:04.104   485   507 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:41:06.726  6847  6847 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:06.991  6865  6865 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:07.176  6883  6883 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:07.347  6901  6901 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:41:11.955   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{d221789 com.google.android.apps.messaging/10112} BLOCKED
+12-27 19:41:19.527  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:21.582  1317  1317 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:41:22.424  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:22.494  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:27.074  7104  7104 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:41:27.074  7104  7104 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:41:27.519  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:27.923  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:29.918   485   546 I AppsFilter: interaction: PackageSetting{a12da9c org.velanya.velanya/10174} -> PackageSetting{d110746 com.google.android.apps.docs/10123} BLOCKED
+12-27 19:41:34.410  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:36.312  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:37.481   485   824 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://org.velanya.velanya.kur/... typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart} from uid 10174
+12-27 19:41:37.556   485   824 V SplashScreenExceptionList: SplashScreen checking exception for package com.google.android.packageinstaller (target sdk:33) -> false
+12-27 19:41:37.605  3586  3586 V PythonActivity: onPause()
+12-27 19:41:37.638  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:41:37.669   485  1977 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://org.velanya.velanya.kur/... typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging (has extras)} from uid 10079
+12-27 19:41:38.179   485   824 D CoreBackPreview: Window{4c28263 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b91f19, mPriority=0}
+12-27 19:41:39.967   485   511 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging: +1s319ms
+12-27 19:41:39.974   485   824 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... flg=0x2010001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult (has extras)} from uid 10079
+12-27 19:41:40.109   485  1989 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... flg=0x10000 cmp=com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (has extras)} from uid 10079
+12-27 19:41:40.154   485  2159 D CoreBackPreview: Window{1e22b9f u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7ba0b5, mPriority=0}
+12-27 19:41:40.618   485   514 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{9213f9a u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} t11}
+12-27 19:41:40.618   485   514 W ActivityTaskManager: Activity pause timeout for ActivityRecord{9213f9a u0 com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} t11}
+12-27 19:41:40.632  3586  3606 I velanya.velanya: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-27 19:41:41.294   485   820 D CoreBackPreview: Window{2ab3584 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fce71a2, mPriority=0}
+12-27 19:41:41.341  7517  7517 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:41:41.946  7517  7517 I AndroidRuntime: Using default boot image
+12-27 19:41:41.946  7517  7517 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:41:41.975   485   511 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity: +1s993ms
+12-27 19:41:42.197   485  2159 D CoreBackPreview: Window{4c28263 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging}: Setting back callback null
+12-27 19:41:42.543   485   506 W InputManager-JNI: Input channel object '4c28263 com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging (client)' was disposed without first being removed with the input manager!
+12-27 19:41:42.948  7104  7104 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:41:44.373  7517  7517 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:41:45.794  7517  7517 D AndroidRuntime: Shutting down VM
+12-27 19:41:47.931   485  1989 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:41:48.228   485  1989 I ActivityTaskManager: START u0 {dat=file:///... flg=0x2000000 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallInstalling (has extras)} from uid 10079
+12-27 19:41:49.034   485   854 D CoreBackPreview: Window{cba85f3 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallInstalling}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ab73529, mPriority=0}
+12-27 19:41:49.590   485   511 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.InstallInstalling: +1s361ms
+12-27 19:41:49.684   485   506 D CoreBackPreview: Window{2ab3584 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback null
+12-27 19:41:49.684   485   854 W InputManager-JNI: Input channel object '2ab3584 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (client)' was disposed without first being removed with the input manager!
+12-27 19:41:51.501   485  2161 W system_server: Long monitor contention with owner PackageInstaller (568) at com.android.server.pm.InstallSource com.android.server.pm.PackageInstallerSession.getInstallSource()(PackageInstallerSession.java:3330) waiters=0 in int com.android.server.pm.PackageInstallerSession.getInstallerUid() for 535ms
+12-27 19:41:51.503   485   568 W system_server: Long monitor contention with owner binder:485_1E (2161) at android.content.pm.PackageInstaller$SessionInfo com.android.server.pm.PackageInstallerService.getSessionInfo(int)(PackageInstallerService.java:1091) waiters=0 in com.android.server.pm.PackageInstallerSession com.android.server.pm.PackageInstallerService.getSession(int) for 559ms
+12-27 19:41:51.512   485   568 D PackageInstallerSession: Marking session 1385891713 as failed: INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113
+12-27 19:41:51.520   485   568 E PackageInstallerSession: Failed to verify session 1385891713
+12-27 19:41:51.525   485  2161 I ActivityTaskManager: START u0 {dat=file:///... flg=0x2000000 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallFailed (has extras)} from uid 10079
+12-27 19:41:51.657  7561  7561 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:41:51.665  7561  7561 I AndroidRuntime: Using default boot image
+12-27 19:41:51.674  7561  7561 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:41:52.160   485   506 D CoreBackPreview: Window{ccfd910 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallFailed}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9cfbe0e, mPriority=0}
+12-27 19:41:52.354   485   511 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.InstallFailed: +823ms
+12-27 19:41:52.377  7561  7561 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:41:53.026   485   881 D CoreBackPreview: Window{cba85f3 u0 com.google.android.packageinstaller/com.android.packageinstaller.InstallInstalling}: Setting back callback null
+12-27 19:41:53.027   485  1989 W InputManager-JNI: Input channel object 'cba85f3 com.google.android.packageinstaller/com.android.packageinstaller.InstallInstalling (client)' was disposed without first being removed with the input manager!
+12-27 19:41:54.889  7561  7561 D AndroidRuntime: Shutting down VM
+12-27 19:41:56.870   485   506 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:41:59.989  7628  7628 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:41:59.993  7628  7628 I AndroidRuntime: Using default boot image
+12-27 19:41:59.994  7628  7628 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:00.184  7628  7628 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:00.402  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:01.290  7628  7628 D AndroidRuntime: Shutting down VM
+12-27 19:42:02.229   485  1602 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:05.385  7660  7660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:05.388  7660  7660 I AndroidRuntime: Using default boot image
+12-27 19:42:05.389  7660  7660 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:05.579  7660  7660 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:06.260  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:06.609  7660  7660 D AndroidRuntime: Shutting down VM
+12-27 19:42:06.726  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:07.624   485  1086 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:07.644  7687  7687 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:08.084  7717  7717 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:08.243  7737  7737 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:08.312  7754  7754 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:08.442  7771  7771 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:10.928  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:11.000  7801  7801 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:11.030  7801  7801 I AndroidRuntime: Using default boot image
+12-27 19:42:11.030  7801  7801 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:11.240  7801  7801 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:12.285  7801  7801 D AndroidRuntime: Shutting down VM
+12-27 19:42:13.246   485  1078 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:16.541  7104  7104 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:42:16.566  7854  7854 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:16.576  7854  7854 I AndroidRuntime: Using default boot image
+12-27 19:42:16.576  7854  7854 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:16.706  7856  7856 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:16.998  7879  7879 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:17.003  7854  7854 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:18.104  7854  7854 D AndroidRuntime: Shutting down VM
+12-27 19:42:19.034   485  1086 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:22.154  7927  7927 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:22.159  7927  7927 I AndroidRuntime: Using default boot image
+12-27 19:42:22.160  7927  7927 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:22.285  7927  7927 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:22.581  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:23.322  7927  7927 D AndroidRuntime: Shutting down VM
+12-27 19:42:24.221   485  1082 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:26.834  7985  7985 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:42:27.336  8005  8005 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:27.340  8005  8005 I AndroidRuntime: Using default boot image
+12-27 19:42:27.340  8005  8005 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:27.507  8005  8005 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:28.691  8005  8005 D AndroidRuntime: Shutting down VM
+12-27 19:42:29.644   485   755 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:32.749  8043  8043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:32.753  8043  8043 I AndroidRuntime: Using default boot image
+12-27 19:42:32.753  8043  8043 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:32.889  8043  8043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:32.969  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:33.916  8043  8043 D AndroidRuntime: Shutting down VM
+12-27 19:42:34.768   485  8064 E StatsCompanionService: 	at android.app.ApplicationPackageManager.getInstallSourceInfo(ApplicationPackageManager.java:2541)
+12-27 19:42:34.841   485   854 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:37.954  8080  8080 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:37.958  8080  8080 I AndroidRuntime: Using default boot image
+12-27 19:42:37.958  8080  8080 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:38.111  8080  8080 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:39.135  8080  8080 D AndroidRuntime: Shutting down VM
+12-27 19:42:40.028   485  1086 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:43.125  8102  8102 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:43.129  8102  8102 I AndroidRuntime: Using default boot image
+12-27 19:42:43.130  8102  8102 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:43.242  8102  8102 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:43.587  7104  7104 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-27 19:42:44.291  8102  8102 D AndroidRuntime: Shutting down VM
+12-27 19:42:45.230   485  1568 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:48.325  8132  8132 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:48.336  8132  8132 I AndroidRuntime: Using default boot image
+12-27 19:42:48.336  8132  8132 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:48.475  8132  8132 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:49.500  8132  8132 D AndroidRuntime: Shutting down VM
+12-27 19:42:50.380   485  1520 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:52.455  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:53.508  8154  8154 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:53.529  8154  8154 I AndroidRuntime: Using default boot image
+12-27 19:42:53.529  8154  8154 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:53.666  8154  8154 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:53.819  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:54.173  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:42:54.689  8154  8154 D AndroidRuntime: Shutting down VM
+12-27 19:42:55.613   485  1520 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:42:58.731  8181  8181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:42:58.735  8181  8181 I AndroidRuntime: Using default boot image
+12-27 19:42:58.735  8181  8181 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:42:58.847  8181  8181 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:42:59.871  8181  8181 D AndroidRuntime: Shutting down VM
+12-27 19:42:59.996  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:00.767   485  1082 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:03.850  8208  8208 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:03.867  8208  8208 I AndroidRuntime: Using default boot image
+12-27 19:43:03.868  8208  8208 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:04.022  8208  8208 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:05.055  8208  8208 D AndroidRuntime: Shutting down VM
+12-27 19:43:05.095  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:05.929   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:06.841  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:09.096  8230  8230 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:09.100  8230  8230 I AndroidRuntime: Using default boot image
+12-27 19:43:09.102  8230  8230 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:09.286  8230  8230 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:10.394  8230  8230 D AndroidRuntime: Shutting down VM
+12-27 19:43:11.276   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:14.384  8251  8251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:14.388  8251  8251 I AndroidRuntime: Using default boot image
+12-27 19:43:14.388  8251  8251 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:14.508  8251  8251 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:15.548  8251  8251 D AndroidRuntime: Shutting down VM
+12-27 19:43:16.577   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:19.741  8272  8272 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:19.747  8272  8272 I AndroidRuntime: Using default boot image
+12-27 19:43:19.747  8272  8272 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:19.888  8272  8272 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:20.907  8272  8272 D AndroidRuntime: Shutting down VM
+12-27 19:43:21.799   485  2223 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:24.878  8308  8308 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:24.882  8308  8308 I AndroidRuntime: Using default boot image
+12-27 19:43:24.882  8308  8308 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:25.060  8308  8308 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:25.900  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:26.085  8308  8308 D AndroidRuntime: Shutting down VM
+12-27 19:43:26.991   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:30.091  8330  8330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:30.095  8330  8330 I AndroidRuntime: Using default boot image
+12-27 19:43:30.095  8330  8330 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:30.213  8330  8330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:30.372  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:31.277  8330  8330 D AndroidRuntime: Shutting down VM
+12-27 19:43:32.180   485  2159 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:35.266  8350  8350 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:35.270  8350  8350 I AndroidRuntime: Using default boot image
+12-27 19:43:35.270  8350  8350 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:35.381  8350  8350 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:36.453  8350  8350 D AndroidRuntime: Shutting down VM
+12-27 19:43:36.686  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:37.328   485   506 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:40.423  8372  8372 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:40.426  8372  8372 I AndroidRuntime: Using default boot image
+12-27 19:43:40.426  8372  8372 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:40.563  8372  8372 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:41.318  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:41.733  8372  8372 D AndroidRuntime: Shutting down VM
+12-27 19:43:42.837   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:45.940  8394  8394 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:45.945  8394  8394 I AndroidRuntime: Using default boot image
+12-27 19:43:45.945  8394  8394 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:46.064  8394  8394 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:47.217  8394  8394 D AndroidRuntime: Shutting down VM
+12-27 19:43:47.451  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:48.219   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:51.327  8416  8416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:51.331  8416  8416 I AndroidRuntime: Using default boot image
+12-27 19:43:51.331  8416  8416 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:51.448  8416  8416 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:52.508  8416  8416 D AndroidRuntime: Shutting down VM
+12-27 19:43:53.408   485  2159 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:43:56.509  8440  8440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:43:56.526  8440  8440 I AndroidRuntime: Using default boot image
+12-27 19:43:56.527  8440  8440 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:43:56.739  8440  8440 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:43:56.854  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:57.851  8440  8440 D AndroidRuntime: Shutting down VM
+12-27 19:43:58.054  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:43:58.748   485  2159 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:01.890  8477  8477 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:01.906  8477  8477 I AndroidRuntime: Using default boot image
+12-27 19:44:01.907  8477  8477 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:02.024  8477  8477 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:03.074  8477  8477 D AndroidRuntime: Shutting down VM
+12-27 19:44:04.075   485   506 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:07.186  8499  8499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:07.191  8499  8499 I AndroidRuntime: Using default boot image
+12-27 19:44:07.191  8499  8499 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:07.311  8499  8499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:08.355  8499  8499 D AndroidRuntime: Shutting down VM
+12-27 19:44:08.494  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:09.247   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:12.318  8519  8519 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:12.322  8519  8519 I AndroidRuntime: Using default boot image
+12-27 19:44:12.322  8519  8519 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:12.421  8519  8519 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:13.449  8519  8519 D AndroidRuntime: Shutting down VM
+12-27 19:44:14.335   485  2159 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:17.435  8540  8540 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:17.439  8540  8540 I AndroidRuntime: Using default boot image
+12-27 19:44:17.439  8540  8540 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:17.602  8540  8540 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:18.171  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:18.623  8540  8540 D AndroidRuntime: Shutting down VM
+12-27 19:44:19.515   485   506 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:22.617  8560  8560 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:22.621  8560  8560 I AndroidRuntime: Using default boot image
+12-27 19:44:22.621  8560  8560 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:22.738  8560  8560 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:23.776  8560  8560 D AndroidRuntime: Shutting down VM
+12-27 19:44:24.653   485  2159 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:26.374  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:26.757  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:27.733  8580  8580 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:27.748  8580  8580 I AndroidRuntime: Using default boot image
+12-27 19:44:27.748  8580  8580 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:27.856  8580  8580 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:28.578  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:28.925  8580  8580 D AndroidRuntime: Shutting down VM
+12-27 19:44:29.825   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:32.925  8615  8615 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:32.929  8615  8615 I AndroidRuntime: Using default boot image
+12-27 19:44:32.929  8615  8615 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:33.044  8615  8615 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:34.098  8615  8615 D AndroidRuntime: Shutting down VM
+12-27 19:44:35.047   485   824 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:38.147  8637  8637 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:38.155  8637  8637 I AndroidRuntime: Using default boot image
+12-27 19:44:38.157  8637  8637 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:38.440  8637  8637 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:39.469  8637  8637 D AndroidRuntime: Shutting down VM
+12-27 19:44:39.570  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:40.361   485   824 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:41.015  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:43.458  8658  8658 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:43.463  8658  8658 I AndroidRuntime: Using default boot image
+12-27 19:44:43.463  8658  8658 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:43.578  8658  8658 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:44.620  8658  8658 D AndroidRuntime: Shutting down VM
+12-27 19:44:45.666   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:48.782  8678  8678 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:48.786  8678  8678 I AndroidRuntime: Using default boot image
+12-27 19:44:48.786  8678  8678 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:48.951  8678  8678 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:49.135  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:49.978  8678  8678 D AndroidRuntime: Shutting down VM
+12-27 19:44:50.039  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:50.895   485  2223 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:54.023  8700  8700 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:54.026  8700  8700 I AndroidRuntime: Using default boot image
+12-27 19:44:54.027  8700  8700 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:54.202  8700  8700 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:54.814  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:44:55.319  8700  8700 D AndroidRuntime: Shutting down VM
+12-27 19:44:56.232   485  1520 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:44:59.330  8721  8721 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:44:59.334  8721  8721 I AndroidRuntime: Using default boot image
+12-27 19:44:59.334  8721  8721 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:44:59.442  8721  8721 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:44:59.568  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:00.507  8721  8721 D AndroidRuntime: Shutting down VM
+12-27 19:45:01.416   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:04.513  8743  8743 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:04.524  8743  8743 I AndroidRuntime: Using default boot image
+12-27 19:45:04.524  8743  8743 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:04.650  8743  8743 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:05.705  8743  8743 D AndroidRuntime: Shutting down VM
+12-27 19:45:07.037   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:10.144  8765  8765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:10.148  8765  8765 I AndroidRuntime: Using default boot image
+12-27 19:45:10.148  8765  8765 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:10.297  8765  8765 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:11.323  8765  8765 D AndroidRuntime: Shutting down VM
+12-27 19:45:12.216   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:15.313  8785  8785 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:15.320  8785  8785 I AndroidRuntime: Using default boot image
+12-27 19:45:15.320  8785  8785 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:15.457  8785  8785 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:15.505  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:16.183  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:16.510  8785  8785 D AndroidRuntime: Shutting down VM
+12-27 19:45:17.842   485  2010 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:20.969  8807  8807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:20.973  8807  8807 I AndroidRuntime: Using default boot image
+12-27 19:45:20.973  8807  8807 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:21.107  8807  8807 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:21.209  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:21.685  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:22.142  8807  8807 D AndroidRuntime: Shutting down VM
+12-27 19:45:22.988  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:23.298   485   823 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:23.482  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:26.428  8829  8829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:26.432  8829  8829 I AndroidRuntime: Using default boot image
+12-27 19:45:26.432  8829  8829 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:26.587  8829  8829 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:27.623  8829  8829 D AndroidRuntime: Shutting down VM
+12-27 19:45:28.538   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:31.661  8853  8853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:31.664  8853  8853 I AndroidRuntime: Using default boot image
+12-27 19:45:31.665  8853  8853 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:31.787  8853  8853 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:32.808  8853  8853 D AndroidRuntime: Shutting down VM
+12-27 19:45:32.974  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:33.710   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:35.290  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:35.880  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:36.792  8873  8873 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:36.799  8873  8873 I AndroidRuntime: Using default boot image
+12-27 19:45:36.799  8873  8873 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:36.923  8873  8873 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:36.998  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:37.959  8873  8873 D AndroidRuntime: Shutting down VM
+12-27 19:45:38.867   485  1880 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:41.951  8893  8893 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:41.955  8893  8893 I AndroidRuntime: Using default boot image
+12-27 19:45:41.955  8893  8893 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:42.077  8893  8893 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:43.122  8893  8893 D AndroidRuntime: Shutting down VM
+12-27 19:45:43.167  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:43.782  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:44.086   485  1989 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:47.173  8913  8913 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:47.179  8913  8913 I AndroidRuntime: Using default boot image
+12-27 19:45:47.179  8913  8913 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:47.285  8913  8913 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:47.558  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:48.402  8913  8913 D AndroidRuntime: Shutting down VM
+12-27 19:45:48.498  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:49.368   485   755 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:52.467  8933  8933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:52.471  8933  8933 I AndroidRuntime: Using default boot image
+12-27 19:45:52.474  8933  8933 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:52.594  8933  8933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:52.818  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:53.632  8933  8933 D AndroidRuntime: Shutting down VM
+12-27 19:45:53.802  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:54.496   485  1957 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:45:54.672  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:57.588  8953  8953 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:45:57.592  8953  8953 I AndroidRuntime: Using default boot image
+12-27 19:45:57.592  8953  8953 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:45:57.709  8953  8953 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:45:57.790  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:45:58.738  8953  8953 D AndroidRuntime: Shutting down VM
+12-27 19:45:59.652   485  1520 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:00.615  8975  8992 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:46:02.735  9006  9006 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:02.739  9006  9006 I AndroidRuntime: Using default boot image
+12-27 19:46:02.739  9006  9006 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:02.849  9006  9006 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:03.045  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:03.973  9006  9006 D AndroidRuntime: Shutting down VM
+12-27 19:46:04.108  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:04.884   485  1078 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:05.472  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:07.991  9028  9028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:07.995  9028  9028 I AndroidRuntime: Using default boot image
+12-27 19:46:07.995  9028  9028 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:08.101  9028  9028 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:09.118  9028  9028 D AndroidRuntime: Shutting down VM
+12-27 19:46:10.031   485  1568 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:13.130  9049  9049 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:13.133  9049  9049 I AndroidRuntime: Using default boot image
+12-27 19:46:13.133  9049  9049 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:13.234  9049  9049 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:14.250  9049  9049 D AndroidRuntime: Shutting down VM
+12-27 19:46:15.169   485   755 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:18.309  9069  9069 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:18.316  9069  9069 I AndroidRuntime: Using default boot image
+12-27 19:46:18.316  9069  9069 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:18.441  9069  9069 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:18.700  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:19.590  9069  9069 D AndroidRuntime: Shutting down VM
+12-27 19:46:19.668  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:20.494   485  1990 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:23.610  9091  9091 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:23.614  9091  9091 I AndroidRuntime: Using default boot image
+12-27 19:46:23.614  9091  9091 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:23.731  9091  9091 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:24.843  9091  9091 D AndroidRuntime: Shutting down VM
+12-27 19:46:25.726   485  2118 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:28.825  9114  9114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:28.829  9114  9114 I AndroidRuntime: Using default boot image
+12-27 19:46:28.829  9114  9114 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:28.947  9114  9114 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:30.109  9114  9114 D AndroidRuntime: Shutting down VM
+12-27 19:46:30.359  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:30.753  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:31.236   485  2239 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:33.640  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:34.317  9135  9135 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:34.320  9135  9135 I AndroidRuntime: Using default boot image
+12-27 19:46:34.320  9135  9135 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:34.505  9135  9135 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:34.717  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:34.984  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:35.580  9135  9135 D AndroidRuntime: Shutting down VM
+12-27 19:46:36.445   485   507 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:39.574  9161  9161 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:39.578  9161  9161 I AndroidRuntime: Using default boot image
+12-27 19:46:39.578  9161  9161 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:39.690  9161  9161 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:40.854  9161  9161 D AndroidRuntime: Shutting down VM
+12-27 19:46:41.744   485  2118 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:44.850  9181  9181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:44.854  9181  9181 I AndroidRuntime: Using default boot image
+12-27 19:46:44.854  9181  9181 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:44.986  9181  9181 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:46.113  9181  9181 D AndroidRuntime: Shutting down VM
+12-27 19:46:46.364  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:46:47.441   485  2118 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:50.551  9202  9202 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:50.555  9202  9202 I AndroidRuntime: Using default boot image
+12-27 19:46:50.555  9202  9202 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:50.669  9202  9202 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:51.888  9202  9202 D AndroidRuntime: Shutting down VM
+12-27 19:46:52.784   485  1086 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:46:55.052  9235  9235 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:46:55.259  9269  9269 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:46:55.431  9289  9289 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-27 19:46:55.919  9318  9318 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:46:55.923  9318  9318 I AndroidRuntime: Using default boot image
+12-27 19:46:55.923  9318  9318 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:46:56.057  9318  9318 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:46:57.192  9318  9318 D AndroidRuntime: Shutting down VM
+12-27 19:46:58.333   485   916 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:47:01.384   485   506 W ziparchive: Unable to open '/data/app/~~b98wkgtSTHLLnAVBN5LVTw==/org.velanya.velanya-_2vrcqEhY3g1YJ5O_-fBsg==/base.dm': No such file or directory
+12-27 19:47:06.476  9407  9407 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 19:47:06.478  9407  9407 I AndroidRuntime: Using default boot image
+12-27 19:47:06.478  9407  9407 I AndroidRuntime: Leaving lock profiling enabled
+12-27 19:47:06.622  9407  9407 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 19:47:06.830  3586  3782 D velanya.velanya: PlayerBase::stop() from IPlayer
+12-27 19:47:07.739  9407  9407 D AndroidRuntime: Shutting down VM

@@ -1,0 +1,25 @@
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 6443 ms
+
+kurulu ['1.0.1']
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  Display: mDisplayId=0 (organized)
+    init=1080x2400 420dpi mMinSizeOfResizeableTaskDp=220 cur=2400x1080 app=2272x1017 rng=1080x954-2272x2209
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion((0,0,2400,1080))
+
+  mLastOrientationSource=WindowedMagnification:0:31@145736614
+  deepestLastOrientationSource=ActivityRecord{f313
+[]
+['VelanyaCraft', 'For your security, your phone currently isn’t allowed to install unknown apps from this source. You can change this in Settings.', 'Cancel', 'Settings']
+bas Settings
+bas Settings
+['VelanyaCraft', '1.0.1', 'Allow from this source', 'Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use.']
+bas Allow from this source
+Kur'a basildi
+['VelanyaCraft', 'Do you want to update this app?', 'Cancel', 'Update']
+bas Update
+['VelanyaCraft', "App not installed as app isn't compatible with your phone.", 'Done']
+SONUC False ['1.0.1']
+['VelanyaCraft', "App not installed as app isn't compatible with your phone.", 'Done']
