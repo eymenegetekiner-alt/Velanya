@@ -165,7 +165,10 @@ def seferler(tur, a, b, n=7):
     off = zlib.crc32((tur + a + b).encode()) % (ara // 60) * 60
     now = time.time()
     k = int((now + 45 - off) // ara) + 1
-    return [(off + (k + i) * ara - once, off + (k + i) * ara, bool((k + i) % 2)) for i in range(n)]
+    def bekler(j):
+        """Tren peronda 1, 2 ya da 3 dakika durur; sefere göre değişir, herkeste aynıdır."""
+        return once if ucak else 60 * (1 + zlib.crc32(("%s%s%s%d" % (tur, a, b, j)).encode()) % 3)
+    return [(off + j * ara - bekler(j), off + j * ara, bool(j % 2)) for j in range(k, k + n)]
 
 
 def saat(t):

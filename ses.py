@@ -327,8 +327,8 @@ class Player:
             if random.random() < .6:
                 c = random.choice(ILCE[c])[1]
             if c != G.city:
-                a, b, _ = seferler("tren", G.city, c)[0]
-                self.say("perona" if first else None, *place(c), "treni", num(2 if first else max(1, min(30, round((b - now) / 60)))), "sonra", "sari" if first else None)
+                a, b, _ = seferler("tren", G.city, c)[0 if first else random.randrange(6)]
+                self.say("perona" if first else None, *place(c), "treni", num(max(1, min(30, round((b - now) / 60)))), "sonra", "sari" if first else None)
             self.next = self.t + random.uniform(32, 50)
 
     def train(self, S, G, want, dt):
