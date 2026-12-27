@@ -32,7 +32,7 @@ _LO, _HI = _table()
 
 def decode(b):
     """Paketteki ham sesi, ses kartının açıldığı biçime çevirir."""
-    f, _, c = pygame.mixer.get_init()
+    f, bits, c = pygame.mixer.get_init()[:3]
     raw = bytearray(len(b) * 2)
     raw[0::2], raw[1::2] = b.translate(_LO), b.translate(_HI)
     raw = bytes(raw)
@@ -50,26 +50,66 @@ def decode(b):
         for i in range(c):
             z[i::c] = a
         raw = z.tobytes()
+    if abs(bits) == 32:                                       # bazı cihazlar ondalıklı ses ister
+        raw = array("f", [v / 32768 for v in array("h", raw)]).tobytes()
+    elif abs(bits) == 8:
+        raw = bytes((v >> 8) + (128 if bits > 0 else 0) & 255 for v in array("h", raw))
     return raw
 
 
+def _mixer(note):
+    """Ses kartını açar; olmazsa başka biçimlerle dener."""
+    if pygame.mixer.get_init():
+        return True
+    for a in ((22050, -16, 1, 512), (44100, -16, 2, 1024), (48000, -16, 2, 1024), (48000, 32, 2, 1024), (16000, -16, 1, 1024)):
+        try:
+            pygame.mixer.quit()
+            pygame.mixer.init(*a)
+            if pygame.mixer.get_init():
+                return True
+        except Exception as e:
+            note.append("kart %d: %s" % (a[0], e))
+    return False
+
+
 def start():
-    global _ix, _base, _ready
+    global _ix, _base, _ready, PAK
+    note, step = [], "kart"
+    _ready = False
     try:
-        with open(PAK, "rb") as f:
-            assert f.read(4) == b"SES2"
-            n = struct.unpack("<I", f.read(4))[0]
-            _ix = json.loads(f.read(n).decode("utf-8"))
-            _base = 8 + n
-        pygame.mixer.set_num_channels(16)
-        pygame.mixer.set_reserved(6)                          # 0 anons, 1-4 döngüler, 5 ayak
-        f, bits, c = pygame.mixer.get_init()
-        assert bits == -16, "ses biçimi %s" % bits
+        if not _mixer(note):
+            raise RuntimeError("ses kartı açılmadı")
+        step = "paket"
+        here = [os.path.dirname(os.path.abspath(__file__)), os.getcwd(), os.environ.get("ANDROID_APP_PATH", ""), os.environ.get("ANDROID_ARGUMENT", ""),
+                os.path.join(os.environ.get("ANDROID_PRIVATE", ""), "app")]
+        for d in here:
+            p = os.path.join(d, "ses.pak")
+            try:
+                with open(p, "rb") as f:
+                    if f.read(4) != b"SES2":
+                        note.append("eski paket: " + p)
+                        continue
+                    n = struct.unpack("<I", f.read(4))[0]
+                    _ix = json.loads(f.read(n).decode("utf-8"))
+                    _base, PAK = 8 + n, p
+                    break
+            except (OSError, ValueError, struct.error) as e:
+                note.append(str(e))
+        else:
+            raise RuntimeError("ses paketi yok")
+        step = "kanal"
+        try:
+            pygame.mixer.set_num_channels(16)
+            pygame.mixer.set_reserved(6)                      # 0 anons, 1-4 döngüler, 5 ayak
+        except Exception as e:
+            note.append("kanal: %s" % e)
+        step = "deneme"
+        load("ding")
         _ready = True
-        INFO[0] = "Ses çalışıyor: %d Hz, %d kanal, %d ses." % (f, c, len(_ix))
+        INFO[0] = "Ses çalışıyor: %s Hz, biçim %s, %s kanal, %d ses." % (*pygame.mixer.get_init()[:3], len(_ix))
     except Exception as e:
-        INFO[0] = "Ses açılamadı: %s %s" % (type(e).__name__, e)
-        print(INFO[0])
+        INFO[0] = "Ses açılamadı (%s): %s %s. Kart: %s. %s" % (step, type(e).__name__, e, pygame.mixer.get_init(), " / ".join(note)[:300])
+    print(INFO[0])
 
 
 def data(k):
@@ -115,6 +155,8 @@ def load_line(l):
 
 def test():
     """Ayarlardaki Ses testi: durum yazısı döner, bir de konuşur."""
+    if not _ready:
+        start()
     if _ready:
         pygame.mixer.Channel(0).stop()
         PLAYER.q = []

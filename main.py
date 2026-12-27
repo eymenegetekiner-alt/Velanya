@@ -5959,7 +5959,7 @@ def settings_menu():
                             ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
                             ("Sesler", lambda: flip(SES.ON), "Açık" if SES.ON[0] else "Kapalı"),
                             ("Anonslar (konuşma)", lambda: flip(SES.ANONS), "Açık" if SES.ANONS[0] else "Kapalı"),
-                            ("Ses testi", lambda: toast(SES.test(), GREEN if SES._ready else RED), "Dinle"),
+                            ("Ses testi", lambda: set_ui(Menu("Ses testi", [("Tekrar dene", lambda: (SES.test(), settings_menu())), ("Tamam", settings_menu)], SES.test() + "\n\nKonuşma duymuyorsan bu yazının ekran görüntüsünü gönder.")), "Dinle"),
                             ("Kamera", view, "Göz hizası" if CAM.first else "Arkadan"), ("Geri", pause_menu)],
                 "Değiştirmek için üstüne bas. Oyunu kaydedince ayarlar da kaydedilir.", back=lambda: (pause_menu(), ui)[1]))
 
