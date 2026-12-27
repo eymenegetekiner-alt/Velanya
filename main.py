@@ -1040,7 +1040,7 @@ class Touch:
         n = S.near() if hasattr(S, "near") else None
         if isinstance(S, Cab):
             out += [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
-                    ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE), ("BİTİR", W - 126, 100, 34, pygame.K_b, False, (200, 120, 60)), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
+                    ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE), *([("BİTİR", W - 126, 100, 34, pygame.K_b, False, (200, 120, 60))] if S.to else [] if S.turn is not None else [("SAĞA DÖN", rx - 128, by - 116, 50, pygame.K_d, False, GOLD)]), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
             return out
         if isinstance(S, Jet):
             return [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
@@ -3068,7 +3068,7 @@ class Train:
 
 class Cab:
     """Makinist: treni kabinden sen sürersin. to=None ise yol sonsuz; gap metre, 0 ise durak yok."""
-    platform = cab = None
+    platform = cab = right = makas = None
 
     def __init__(self, top, to=None, gap=2000):
         self.top, self.to = float(top), to
@@ -3079,6 +3079,7 @@ class Cab:
         self.n = self.good = 0
         self.score = self.wait = self.quiet = 0.
         self.lever = 0
+        self.turn = None                                      # makasın başladığı yer
         CAM.yaw, CAM.pitch = 0., .08
         c = to or G.city
         key = (is_snow(c), is_coast(c))
@@ -3086,6 +3087,7 @@ class Cab:
             loading("Kabin hazırlanıyor...")
             if Cab.cab is None:
                 Cab.cab, Cab.platform = E3.cab_mesh(), E3.platform_mesh()
+                Cab.right, Cab.makas = E3.platform_mesh(True), E3.switch_mesh()
             if key not in Train.outer:
                 for m in Train.outer.values():
                     m.free()
@@ -3105,7 +3107,10 @@ class Cab:
         if self.end is not None and (self.stop is None or self.stop > self.end - 2800):
             self.stop = self.end
         if self.v < 3000:
-            self.ppl = [(random.uniform(-1500, -60), random.uniform(-52, -32), random.randrange(5), make_pal(new_look()), random.uniform(.8, 2.2)) for _ in range(16)]
+            self.plan_people()
+
+    def plan_people(self):
+        self.ppl = [(random.uniform(-1500, -60), random.uniform(-52, -32), random.randrange(5), make_pal(new_look()), random.uniform(.8, 2.2)) for _ in range(16)]
 
     def event(self, e):
         if e.type == pygame.MOUSEMOTION:
@@ -3113,16 +3118,36 @@ class Cab:
             CAM.yaw = clamp(CAM.yaw, -1.5, 1.5)
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_h:
             play("tren")
+        elif e.type == pygame.KEYDOWN and e.key in (pygame.K_d, pygame.K_RIGHT) and not self.to:
+            self.go_right()
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_b:
             set_ui(Menu("Treni bırakalım mı?", [("Sürmeye devam", None), ("Mesaiyi bitir", self.finish)],
                         "%s istasyonuna dönersin." % G.city if self.to else "Gittiğin yol: %s" % yol(self.d / 14)))
+
+    def go_right(self):
+        """Sonsuz yoldan çıkış: sağdaki raya geç, çıkış istasyonuna git."""
+        if self.turn is not None or self.wait > 0:
+            return
+        self.turn = self.d + 250 + self.v / KMH * .4
+        self.span = max(1200., self.v / KMH * 1.6)
+        self.stop = self.end = self.turn + self.span + max(700., self.brake_m() * 1.25 + 300) * 14
+        self.plan_people()
+        play("tren")
+        toast("Makas değişti! Çıkış istasyonu %s ileride." % yol((self.stop - self.d) / 14), GREEN)
+
+    def lane(self):
+        """0 = sol ray, 1 = sağ ray."""
+        if self.turn is None:
+            return 0.
+        t = clamp((self.d - self.turn) / self.span, 0, 1)
+        return t * t * (3 - 2 * t)
 
     def finish(self, arrived=False):
         global scene
         p = int(JOBS["Makinist"][2] * self.score / 3)
         earn(p)
         G.energy = max(0, G.energy - 18)
-        if arrived:
+        if arrived and self.to:
             G.city = self.to
             G.gps = G.task = G.ticket = None
         scene = Station(True)
@@ -3167,7 +3192,7 @@ class Cab:
             self.d, self.v, self.stop = self.end, 0., self.end
             self.wait = 4.
             play("bilet")
-            return toast("%s son durak, tren kendiliğinden durdu." % self.to, GOLD)
+            return toast("%s, tren kendiliğinden durdu." % (self.to + " son durak" if self.to else "Çıkış istasyonu"), GOLD)
         if self.stop is None:
             return
         left = (self.stop - self.d) / 14                     # metre
@@ -3198,31 +3223,35 @@ class Cab:
         R.begin(cam, (cam[0] + c * cp * 50, cam[1] - sp * 50, cam[2] + n * cp * 50), 64 + min(16, self.v / 200), out, (1800, 5600), self.clk)
         R.env(out, (1800, 5600), (12, 0, 0.))
         R.draw_sky()
+        side = -58. * self.lane()                            # sağ raya geçince manzara sola kayar
         o = -(self.d % E3.SC_LEN)
         for k in range(-1, 3):
             if o + k * E3.SC_LEN < 6500 and o + (k + 1) * E3.SC_LEN > -3000:
-                R.mesh(self.out, o + k * E3.SC_LEN)
+                R.mesh(self.out, o + k * E3.SC_LEN, 0, side)
+        if self.turn is not None and self.span < 1300 and -1300 < self.turn - self.d < 5000:
+            R.mesh(Cab.makas, self.turn - self.d, 0, side)
         if self.stop is not None and self.stop - self.d < 6500:
             x = self.stop - self.d
-            R.mesh(Cab.platform, x)
+            m = -1 if self.turn is not None else 1           # çıkış peronu sağda
+            R.mesh(Cab.right if m < 0 else Cab.platform, x, 0, side - 58 * (m - 1) / 2)
             for px, pz, k, pal, a in self.ppl:
                 if -200 < x + px < 1300:
                     go = min(1., (5 - self.wait) / 3) if self.wait > 0 else 0.
-                    R.person(k, pal, x + px, 0, pz + (-25 - pz) * go, a if not go else math.pi / 2, self.clk * 6, .5 if 0 < go < 1 else 0.)
+                    R.person(k, pal, x + px, 0, m * (pz + (-25 - pz) * go) + side - 58 * (m - 1) / 2, m * (a if not go else math.pi / 2), self.clk * 6, .5 if 0 < go < 1 else 0.)
         R.env(E3.Env(G.time, indoor=True), (4000, 9000))
         R.mesh(Cab.cab)
 
     def draw(self, s):
         panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
-        text(s, "%s > %s" % (G.city, self.to) if self.to else "Sonsuz yol", (24, 5), 20, GOLD, True)
+        text(s, "%s > %s" % (G.city, self.to) if self.to else "Sonsuz yol" if self.turn is None else "Çıkış yolu", (24, 5), 20, GOLD, True)
         text(s, ("Kalan %s" % yol(max(0, self.end - self.d) / 14) if self.to else "Gidilen %s" % yol(self.d / 14)) + ("   Durak %s" % nokta(self.n + 1) if self.gap else "") +
-             ("" if TOUCHY else "   W gaz, S fren, H korna, B bitir"), (24, 33), 14, GREY)
+             ("" if TOUCHY else "   W gaz, S fren, H korna, " + ("B bitir" if self.to else "D: sağa dön, çık")), (24, 33), 14, GREY)
         if self.stop is None:
             text(s, "Duraksız yol", (W // 2 + 60, 28), 22, WHITE, True, center=True)
         else:
             left = (self.stop - self.d) / 14
             msg = "Yolcular iniyor..." if self.wait > 0 and self.stop == self.end else "Yolcular biniyor..." if self.wait > 0 else \
-                ("%s %s" % ("Varışa" if self.stop == self.end else "Durağa", yol(left)) if left > 0 else "Çizgiyi %d m geçtin" % -left)
+                ("%s %s" % (("Varışa" if self.to else "Çıkışa") if self.stop == self.end else "Durağa", yol(left)) if left > 0 else "Çizgiyi %d m geçtin" % -left)
             hot = self.wait <= 0 and 0 < left < self.brake_m() * 1.15 + 14 and self.v > 3
             text(s, msg, (W // 2 + 60, 22), 24, RED if hot else WHITE, True, center=True)
             if hot:
@@ -3255,7 +3284,7 @@ class Cab:
 
 KEYS = keys
 TOUCHY = True
-CABTIP = 'Durakta kırmızı çizgide dur! Bırakmak için BİTİR.'
+CABTIP = 'Durakta kırmızı çizgide dur! Sonsuz yoldan çıkmak için SAĞA DÖN.'
 TICKX = lambda: W // 2 - 125
 
 
