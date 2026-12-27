@@ -286,6 +286,7 @@ def set_ui(u):
 
 NEEDS = [False]                      # False: açlık ve enerji yok (Ayarlar'dan açılır)
 POLIS, CAN = [True], [True]          # Ayarlar'dan kapatılabilir
+BENZIN, KAZA, TRAFIK, INSAN, ISIK, GECE, MINI = [True], [True], [True], [True], [True], [True], [True]
 MONEY = [False]                      # False: her şey ücretsiz (ESC menüsünden açılır)
 
 
@@ -346,7 +347,7 @@ def save_game(silent=False):
     if isinstance(scene, City):
         scene.store_car()
         G.px, G.py = scene.x, scene.y
-    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0], ses=SES.ON[0], anons=SES.ANONS[0], polis=POLIS[0], can=CAN[0])
+    G.ayar = dict({q[1]: q[2][0] for l in ayarlar() for q in l}, grafik=QUALITY[0])
     G.trip = scene.t if isinstance(scene, Train) else None
     d = {k: v for k, v in G.__dict__.items() if k not in ("stars", "cool", "dirty", "task")}
     try:
@@ -372,7 +373,7 @@ def load_game():
             for q in ("px", "py"):
                 G.__dict__.pop(q, None)
         dress()
-        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS), ("ses", SES.ON), ("anons", SES.ANONS), ("polis", POLIS), ("can", CAN)):
+        for k, q in [("grafik", QUALITY)] + [q[1:3] for l in ayarlar() for q in l]:
             q[0] = d.get("ayar", {}).get(k, q[0])
         return True
     except (OSError, ValueError):
@@ -1673,8 +1674,8 @@ class City:
         self.t = 0.
         self.onroad = []
         self.solid = [b["rect"] for b in self.b]
-        self.npcs = [Npc(self) for _ in range(60)] + [Npc(self, True) for _ in range(6)]
-        self.traffic = [Traffic(random.randint(0, NX), random.randint(0, NY)) for _ in range(20)]
+        self.npcs = self.people() if INSAN[0] else []
+        self.traffic = self.flow() if TRAFIK[0] else []
         self.traffic += [Traffic(random.randint(0, NX), random.randint(0, NY), True) for _ in range(2)]
         self.cops = []
         self.cab = self.ride = None
@@ -1724,8 +1725,16 @@ class City:
             yield (self.cab.x, self.cab.y)
         yield from self.onroad
 
+    def people(self):
+        return [Npc(self) for _ in range(60)] + [Npc(self, True) for _ in range(6)]
+
+    def flow(self):
+        return [Traffic(random.randint(0, NX), random.randint(0, NY)) for _ in range(20)]
+
     def light(self, axis):
         """Trafik ışığı: 0 kırmızı, 1 sarı, 2 yeşil."""
+        if not ISIK[0]:
+            return 2
         t = (self.t + axis * 9) % 18
         return 2 if t < 7 else 1 if t < 9 else 0
 
@@ -1796,8 +1805,8 @@ class City:
             if b["type"] == "konut":
                 return "Ev kapısı", lambda: self.house(b)
             return PLACES[b["type"]][0], lambda: self.enter(b)
-        n = min(self.npcs, key=lambda q: dist(me, (q.x, q.y)))
-        if dist(me, (n.x, n.y)) < 30:
+        n = min(self.npcs, key=lambda q: dist(me, (q.x, q.y)), default=None)
+        if n and dist(me, (n.x, n.y)) < 30:
             return ("Kediyi sev" if n.cat else "%s ile konuş" % n.name), lambda: self.talk(n)
         return None
 
@@ -2163,12 +2172,21 @@ class City:
         if scene is not self:
             return
         CAM.keys(dt if not (self.drive or self.ride) else 0)
+        if not INSAN[0]:
+            self.npcs = []
+        elif not self.npcs:
+            self.npcs = self.people()
+        civil = any(not t.police for t in self.traffic)
+        if not TRAFIK[0] and civil:
+            self.traffic = [t for t in self.traffic if t.police]
+        elif TRAFIK[0] and not civil:
+            self.traffic += self.flow()
         self.onroad = [(n.x, n.y) for n in self.npcs if not ground_h(n.x, n.y)]
         for n in self.npcs:
             n.update(dt, self)
         for t in self.traffic:
             t.update(dt, self)
-            if not (self.drive or self.ride) and t.v > 60 and dist((t.x + math.cos(t.ang) * 20, t.y + math.sin(t.ang) * 20), (self.x, self.y)) < 21:
+            if KAZA[0] and not (self.drive or self.ride) and t.v > 60 and dist((t.x + math.cos(t.ang) * 20, t.y + math.sin(t.ang) * 20), (self.x, self.y)) < 21:
                 G.hp -= 18
                 a = math.atan2(self.y - t.y, self.x - t.x)
                 nx, ny = self.x + math.cos(a) * 34, self.y + math.sin(a) * 34
@@ -2186,6 +2204,8 @@ class City:
 
     def update_drive(self, dt, dx, dy, brake):
         c = self.drive
+        if not BENZIN[0]:
+            c.fuel = max(c.fuel, 50.)
         if c.fuel <= 0 and dy < 0:
             dy = 0
             if abs(c.v) < 5 and not any("Benzin bitti" in t[0] for t in toasts):
@@ -2198,7 +2218,8 @@ class City:
         if abs(c.v) < 4 and not dy:
             c.v = 0
         c.v = clamp(c.v, -120, c.top)
-        c.fuel = max(0, c.fuel - abs(c.v) * dt * .0028)
+        if BENZIN[0]:
+            c.fuel = max(0, c.fuel - abs(c.v) * dt * .0028)
         a = c.ang + dx * clamp(c.v / 110, -1, 1) * 2.7 * dt
         x, y = c.x + math.cos(a) * c.v * dt, c.y + math.sin(a) * c.v * dt
         fits = lambda qx, qy, qa: all(self.free(px, py, 0) for px, py in c.points(qx, qy, qa))
@@ -2349,7 +2370,7 @@ class City:
 
     def scene3d(self, cam, look, fov, minutes=None):
         snow = is_snow(G.city)
-        env = E3.Env(G.time if minutes is None else minutes, snow)
+        env = E3.Env(sky_time() if minutes is None else minutes, snow)
         far = 3000 if QUALITY[0] else 1300
         self.fog = (far * .30, far * 1.9 if QUALITY[0] else far * 1.15)
         R.begin(cam, look, fov, env, self.fog, pygame.time.get_ticks() / 1000)
@@ -2409,6 +2430,8 @@ class City:
     def hud(self, s):
         draw_stats(s, abs((self.drive or self.ride or self).v) * KMH)
         mr = pygame.Rect(W - self.mini.get_width() - 14, 14, *self.mini.get_size())
+        if not MINI[0]:                                       # harita kapalı: ekranın dışında kalır
+            mr.bottom = 0
         pygame.draw.rect(s, INK, mr.inflate(8, 8), border_radius=6)
         s.blit(self.mini, mr)
         for b in self.b:
@@ -2444,9 +2467,10 @@ class City:
             c = self.drive
             panel(s, (262, 12, 210, 72))
             text(s, "%d km/sa" % (abs(c.v) * KMH), (276, 16), 24, WHITE, True)
-            text(s, "Benzin", (276, 52), 14, GREY)
-            pygame.draw.rect(s, (60, 65, 90), (330, 58, 128, 10), border_radius=5)
-            pygame.draw.rect(s, GREEN if c.fuel > 20 else RED, (330, 58, 128 * c.fuel / 100, 10), border_radius=5)
+            if BENZIN[0]:
+                text(s, "Benzin", (276, 52), 14, GREY)
+                pygame.draw.rect(s, (60, 65, 90), (330, 58, 128, 10), border_radius=5)
+                pygame.draw.rect(s, GREEN if c.fuel > 20 else RED, (330, 58, 128 * c.fuel / 100, 10), border_radius=5)
         if self.ride:
             l = "Taksi: %s, %d m kaldı" % (self.ride.to[0] if self.ride.to else "şehir çıkışı", self.ride.left() / 14)
             panel(s, (W // 2 - 170, 86, 340, 32))
@@ -2940,7 +2964,7 @@ class Station:
                 p["walk"] += dt * 6.3
 
     def draw3d(self):
-        env, out = E3.Env(G.time, indoor=True), E3.Env(G.time)
+        env, out = E3.Env(sky_time(), indoor=True), E3.Env(sky_time())
         env.hor, env.top = out.hor, out.top
 
         def ok(x, h, z):
@@ -3172,7 +3196,7 @@ class Train:
             self.arrive()
 
     def draw3d(self):
-        out, inn = E3.Env(G.time, is_snow(self.t["to"])), E3.Env(G.time, indoor=True)
+        out, inn = E3.Env(sky_time(), is_snow(self.t["to"])), E3.Env(sky_time(), indoor=True)
         out.lamp = (0., 0., 0.)
         jig = .12 * math.sin(self.clk * 23) * min(self.v, 400) / 320
         if self.sit:
@@ -3391,7 +3415,7 @@ class Cab:
                 toast("Çıkışı geçtin, yol devam ediyor." if self.sag else "Durağı kaçırdın!" if q == 1 else "%s durağı geçtin!" % nokta(q), RED)
 
     def draw3d(self):
-        out = E3.Env(G.time, self.key[0])
+        out = E3.Env(sky_time(), self.key[0])
         out.lamp = (0., 0., 0.)
         jig = .10 * math.sin(self.clk * 21) * min(self.v, 400) / 320
         cam = (0., 21.5 + jig, 4.)
@@ -3414,7 +3438,7 @@ class Cab:
                 if -200 < x + px < 1300:
                     go = min(1., (5 - self.wait) / 3) if self.wait > 0 else 0.
                     R.person(k, pal, x + px, 0, m * (pz + (-25 - pz) * go) + side - 58 * (m - 1) / 2, m * (a if not go else math.pi / 2), self.clk * 6, .5 if 0 < go < 1 else 0.)
-        R.env(E3.Env(G.time, indoor=True), (4000, 9000))
+        R.env(E3.Env(sky_time(), indoor=True), (4000, 9000))
         R.mesh(Cab.cab)
 
     def draw(self, s):
@@ -3854,7 +3878,7 @@ class Airport:
 
     def draw3d(self):
         a = self.a
-        env = E3.Env(G.time, is_snow(G.city))
+        env = E3.Env(sky_time(), is_snow(G.city))
         env.lamp = (0., 0., 0.)
         env.amb = tuple(v + .20 * env.night for v in env.amb)    # apron projektörleri
 
@@ -4031,7 +4055,7 @@ class Jet:
 
     def draw3d(self):
         a = Airport.a
-        env = E3.Env(G.time)
+        env = E3.Env(sky_time())
         env.lamp = (0., 0., 0.)
         first = CAM.first
         y, p = self.yaw + self.look[0], self.pitch * (1. if first else .45) - self.look[1]
@@ -4146,7 +4170,7 @@ class Flight(Train):
 
     def draw3d(self):
         a = Airport.a
-        out, inn = E3.Env(G.time, is_snow(self.t["to"])), E3.Env(G.time, indoor=True)
+        out, inn = E3.Env(sky_time(), is_snow(self.t["to"])), E3.Env(sky_time(), indoor=True)
         out.lamp = (0., 0., 0.)
         alt = self.alt()
         jig = .10 * math.sin(self.clk * 19) * min(self.v, 800) / 800
@@ -5002,7 +5026,7 @@ class House:
         self.walk += dt * self.v * (.30 if self.v < 60 else .20)
 
     def draw3d(self):
-        env = E3.Env(G.time, indoor=True)
+        env = E3.Env(sky_time(), indoor=True)
         fl = self.floor
         U = E3D.FH
 
@@ -5157,7 +5181,7 @@ class Ferry(Train):
 
     def draw3d(self):
         a = Ferry.m
-        out = E3.Env(G.time, self.key[0])
+        out = E3.Env(sky_time(), self.key[0])
         out.lamp = tuple(q * .5 for q in out.lamp)
         fast = min(1., self.v / 40)
         if self.sit:
@@ -5432,6 +5456,8 @@ class Road:
             self.v -= min(self.v, 1000.) * .25 * dt
         step = self.v / KMH * dt
         self.d += step
+        if not TRAFIK[0]:
+            self.cars = []
         for c in self.cars[:]:
             c[0] += c[2] * c[3] / KMH * dt - step
             if c[2] > 0:                                     # öndekine çarpmasınlar
@@ -5442,7 +5468,7 @@ class Road:
                     c[3] = max(self.v, 5.)
                 elif c[3] < 70:
                     c[3] += 14 * dt
-                if self.v < 1000 and abs(c[0]) < 62 and abs(c[1] - self.z) < 25:
+                if KAZA[0] and self.v < 1000 and abs(c[0]) < 62 and abs(c[1] - self.z) < 25:
                     if self.hit <= 0 and abs(self.v - c[3]) > 25:
                         self.hit = 2.
                         G.hp = max(5, G.hp - 6)
@@ -5460,7 +5486,7 @@ class Road:
             self.leave(True)
 
     def draw3d(self):
-        out = E3.Env(G.time, self.key[0])
+        out = E3.Env(sky_time(), self.key[0])
         cam, look = CAM.place(0., 24 if not CAM.first else 17.5, self.z, 118, lambda x, h, z: h > 4)
         R.sea = self.d % 1000
         R.begin(cam, look, 64 + min(18, self.v / 60), out, (2600, 7600), self.clk)
@@ -5643,7 +5669,7 @@ class Pilot(Jet):
 
     def draw3d(self):
         a = Airport.a
-        env = E3.Env(G.time)
+        env = E3.Env(sky_time())
         env.lamp = (0., 0., 0.)
         first = CAM.first
         lx, ly = self.look
@@ -5675,7 +5701,7 @@ class Pilot(Jet):
             if abs(px - self.x) < 14000 and abs(self.z) < 12000:
                 R.mesh(a["mesh"], px - self.x, 0, 700 - self.z)
         if first:
-            inn = E3.Env(G.time, indoor=True)
+            inn = E3.Env(sky_time(), indoor=True)
             R.env(inn, (4000, 9000))
             R.mesh6(Pilot.ck, 0, H, 0, self.yaw, self.pitch, self.roll)
         else:
@@ -5846,7 +5872,7 @@ class Kaptan(Jet):
 
     def draw3d(self):
         a = Ferry.m
-        out = E3.Env(G.time, self.key[0])
+        out = E3.Env(sky_time(), self.key[0])
         out.lamp = tuple(q * .5 for q in out.lamp)
         c, n = math.cos(self.yaw), math.sin(self.yaw)
         dip = math.sin(self.clk * .9) * 1.4
@@ -5888,7 +5914,7 @@ class Kaptan(Jet):
             R.mesh6(a["wing"], gx, gy, gz, w, 0, -f)
             R.mesh6(a["wing"], gx, gy, gz, w + math.pi, 0, -f)
         if CAM.first:
-            R.env(E3.Env(G.time, indoor=True), (4000, 9000))
+            R.env(E3.Env(sky_time(), indoor=True), (4000, 9000))
             R.mesh(Kaptan.br, ex, bh, ez, self.yaw)
             at = lambda x, z: (ex + x * c - z * n, ez + x * n + z * c)
             x, z = at(9, 0)
@@ -6435,28 +6461,54 @@ def quit_game():
     running = False
 
 
-def settings_menu():
-    """Grafik, para, açlık/enerji ve kamera ayarları."""
+def ayarlar():
+    """Aç/kapat ayarları: (ad, kayıt adı, değer, kapalıyken yazan). İlk grup 'Hepsini kapat' ile kapanır."""
+    return [("Benzin", "benzin", BENZIN, "Kapalı (hiç bitmez)"), ("Polis", "polis", POLIS, "Kapalı"), ("Can", "can", CAN, "Kapalı (yaralanmazsın)"),
+            ("Araba çarpması", "kaza", KAZA, "Kapalı"), ("Açlık ve enerji", "aclik", NEEDS, "Kapalı"), ("Para", "para", MONEY, "Kapalı (ücretsiz)"),
+            ("Trafik (arabalar)", "trafik", TRAFIK, "Kapalı (yollar boş)"), ("İnsanlar", "insan", INSAN, "Kapalı (sokak boş)"),
+            ("Trafik ışıkları", "isik", ISIK, "Kapalı (hep yeşil)")], [
+            ("Gece", "gece", GECE, "Kapalı (hep gündüz)"), ("Köşedeki harita", "mini", MINI, "Kapalı"),
+            ("Sesler", "ses", SES.ON, "Kapalı"), ("Anonslar (konuşma)", "anons", SES.ANONS, "Kapalı")]
+
+
+def sky_time():
+    """Gökyüzünün saati; gece kapalıysa hep öğlen."""
+    return G.time if GECE[0] else 780
+
+
+def settings_menu(at=None):
+    """Bütün ayarlar; basınca liste olduğu yerde kalır."""
+    game, rest = ayarlar()
+    at = at or [0, 0]
+
+    def again():
+        at[:] = [m.sel, m.off]
+        play("ok")
+        settings_menu(at)
+
     def flip(q):
         q[0] = not q[0]
         _slow[0] = 0.
-        play("ok")
-        settings_menu()
+        again()
 
     def view():
         CAM.first = not CAM.first
-        settings_menu()
+        again()
 
-    set_ui(Menu("Ayarlar", [("Açlık ve enerji", lambda: flip(NEEDS), "Açık" if NEEDS[0] else "Kapalı"),
-                            ("Polis", lambda: flip(POLIS), "Açık" if POLIS[0] else "Kapalı"),
-                            ("Can", lambda: flip(CAN), "Açık" if CAN[0] else "Kapalı (yaralanmazsın)"),
-                            ("Para", lambda: flip(MONEY), "Açık" if MONEY[0] else "Kapalı (ücretsiz)"),
-                            ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
-                            ("Sesler", lambda: flip(SES.ON), "Açık" if SES.ON[0] else "Kapalı"),
-                            ("Anonslar (konuşma)", lambda: flip(SES.ANONS), "Açık" if SES.ANONS[0] else "Kapalı"),
-                            ("Ses testi", lambda: set_ui(Menu("Ses testi", [("Tekrar dene", lambda: (SES.test(), settings_menu())), ("Tamam", settings_menu)], SES.test() + "\n\nKonuşma duymuyorsan bu yazının ekran görüntüsünü gönder.")), "Dinle"),
-                            ("Kamera", view, "Göz hizası" if CAM.first else "Arkadan"), ("Geri", pause_menu)],
-                "Değiştirmek için üstüne bas. Oyunu kaydedince ayarlar da kaydedilir.", back=lambda: (pause_menu(), ui)[1]))
+    def every(v):
+        for q in game:
+            if not v or q[1] not in ("aclik", "para"):         # bunlar ancak tek tek açılır
+                q[2][0] = v
+        again()
+    some = any(q[2][0] for q in game if q[1] not in ("aclik", "para"))
+    row = lambda q: (q[0], lambda: flip(q[2]), "Açık" if q[2][0] else q[3])
+    m = Menu("Ayarlar", [("Hepsini kapat" if some else "Hepsini aç", lambda: every(not some), "benzin, polis, can...")] + [row(q) for q in game + rest] +
+             [("Ses testi", lambda: set_ui(Menu("Ses testi", [("Tekrar dene", lambda: (SES.test(), settings_menu())), ("Tamam", settings_menu)], SES.test() + "\n\nKonuşma duymuyorsan bu yazının ekran görüntüsünü gönder.")), "Dinle"),
+              ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
+              ("Kamera", view, "Göz hizası" if CAM.first else "Arkadan"), ("Geri", pause_menu)],
+             "Değiştirmek için üstüne bas, liste aşağı kayar. Oyunu kaydedince ayarlar da kaydedilir.", back=lambda: (pause_menu(), ui)[1])
+    m.sel, m.off = at
+    set_ui(m)
 
 
 def pause_menu():
