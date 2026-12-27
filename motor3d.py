@@ -54,7 +54,7 @@ void main(){
     gl_Position = u_mvp * w;
 }"""
 FS = """varying vec3 wp, nn; varying vec4 col; varying vec2 uv;
-uniform vec3 u_paint, u_skyc; uniform vec3 u_tl0, u_tl1; uniform float u_blink, u_time;
+uniform vec3 u_paint, u_skyc; uniform vec3 u_tl0, u_tl1; uniform float u_blink, u_time, u_off;
 """ + _LIGHT + """
 void main(){
     vec3 n = normalize(nn), c = col.rgb;
@@ -99,7 +99,7 @@ void main(){
         float on = m > 233.5 ? u_blink : 1. - u_blink;
         gl_FragColor = vec4(c*(.3 + on*1.2), 1.); return;
     } else if (m > 231.5){                                   // su
-        float w = texture2D(u_noise, wp.xz*.004 + u_time*vec2(.012, .007)).r + texture2D(u_noise, wp.xz*.011 - u_time*vec2(.01, .015)).r - 1.;
+        float w = texture2D(u_noise, (wp.xz + vec2(u_off, 0.))*.004 + u_time*vec2(.012, .007)).r + texture2D(u_noise, (wp.xz + vec2(u_off, 0.))*.011 - u_time*vec2(.01, .015)).r - 1.;
         vec3 wn = normalize(vec3(w*.35, 1., w*.25));
         vec3 r = reflect(-V, wn);
         float f = .12 + .7*pow(1. - max(dot(V, wn), 0.), 4.);
@@ -742,7 +742,7 @@ def sign(t, x0, x1, h0, h1, z, uv):
 
 FLOORS = dict(kahve=2, hastane=4, pastane=2, market=1, banka=2, polis=2, galeri=1, otel=6, benzin=1, istasyon=2, ev=2)
 FLOORS["is"] = 3
-FLOORS["havaalani"] = 2
+FLOORS["havaalani"] = FLOORS["liman"] = 2
 TR = [False]
 
 
@@ -904,6 +904,23 @@ def shop(m, t, atlas, kd, r, name, color, rnd, inner):
         m.box(c - 7, 2, z1 + 10, c + 7, 2.5, z1 + 46, (170, 40, 50))
         for q in range(5):
             m.box(c - 40 + q * 18, H, z1 - 6, c - 32 + q * 18, H + 16, z1 - 3, (255, 120, 200), LAMP)
+    elif kd == "liman":                                            # fener kulesi ve çıpa
+        tx, tz = x1 - 24, z0 + 28
+        for q in range(4):
+            m.loft([(H - 6 + q * 22, tx, tz, 15 - q * 1.6, 15 - q * 1.6), (H + 16 + q * 22, tx, tz, 13.4 - q * 1.6, 13.4 - q * 1.6)], 14, (214, 58, 50) if q % 2 else (244, 244, 246))
+        m.loft([(H + 82, tx, tz, 13, 13), (H + 85, tx, tz, 13, 13)], 12, (60, 64, 72))
+        m.loft([(H + 85, tx, tz, 7, 7), (H + 98, tx, tz, 7, 7)], 10, (255, 236, 160), LAMP)
+        m.loft([(H + 98, tx, tz, 10, 10), (H + 108, tx, tz, .6, .6)], 10, (214, 58, 50))
+        zz = z1 - 12
+        m.box(c - 2, H + 2, zz - 2, c + 2, H + 44, zz + 2, (52, 60, 76), METAL)
+        m.box(c - 12, H + 34, zz - 1.6, c + 12, H + 37, zz + 1.6, (52, 60, 76), METAL)
+        for q in range(10):
+            a, b = math.pi * (1 + q / 10), math.pi * (1 + (q + 1) / 10)
+            m.quad((c + math.cos(a) * 19, H + 23 + math.sin(a) * 19, zz + 2), (c + math.cos(b) * 19, H + 23 + math.sin(b) * 19, zz + 2),
+                   (c + math.cos(b) * 14, H + 23 + math.sin(b) * 14, zz + 2), (c + math.cos(a) * 14, H + 23 + math.sin(a) * 14, zz + 2), (0, 0, 1), (52, 60, 76), METAL)
+        for q in range(12):
+            a = q * TAU / 12
+            m.ball(c + math.cos(a) * 5, H + 48 + math.sin(a) * 5, zz, 1.7, 1.7, 1.7, (52, 60, 76), METAL, 6, 4)
     elif kd == "havaalani":                                        # kule ve çatıda uçak
         tx, tz = x1 - 24, z0 + 26
         m.loft([(H - 8, tx, tz, 12, 12), (H + 50, tx, tz, 9, 9), (H + 54, tx, tz, 17, 17)], 10, (236, 238, 242))
@@ -1625,7 +1642,7 @@ class Renderer:
         self.cur = self.bound = None
         self.vp = (0, 0, w, h)
         self.mvp = None
-        self.time = 0.
+        self.time = self.sea = 0.                                   # sea: gidilen yol, su dokusu kayar
 
     def car(self, kind, extra=""):
         k = kind + extra
@@ -1707,6 +1724,7 @@ class Renderer:
             glUseProgram(p.p)
             glUniformMatrix4fv(p["u_mvp"], 1, 0, mv)
         self.env(env, fog)
+        self.sea = 0.
 
     def env(self, e, fog, hl=None, tl=((1, 0, 0), (0, 0, 1))):
         for p in self.progs:
@@ -1735,6 +1753,7 @@ class Renderer:
         glUniform3f(p["u_tl0"], *tl[0])
         glUniform3f(p["u_tl1"], *tl[1])
         glUniform1f(p["u_blink"], float(int(self.time * 5) % 2))
+        glUniform1f(p["u_off"], self.sea)
         self.cur = p
 
     def use(self, p):
@@ -1789,12 +1808,12 @@ class Renderer:
         glUniformMatrix4fv(self.world["u_model"], 1, 0, _f(out))
         glDrawArrays(GL_TRIANGLES, 0, m.n)
 
-    def textured(self, m, tid, ground=False):
+    def textured(self, m, tid, ground=False, x=0.):
         self.use(self.tex)
         glUniform1f(self.tex["u_mode"], 1. if ground else 0.)
         glBindTexture(GL_TEXTURE_2D, tid)
         self.bind(m)
-        self.place()
+        self.place(x)
         glDrawArrays(GL_TRIANGLES, 0, m.n)
 
     def person(self, kind, pal, x, h, z, ang, ph=0., amp=0., sit=0., hold=0., s=1.):
