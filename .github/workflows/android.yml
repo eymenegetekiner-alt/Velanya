@@ -3,6 +3,7 @@
 name: Android APK
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -45,6 +46,7 @@ jobs:
       - name: Build APK
         run: |
           sed -i "s/^version = .*/version = 1.0.${{ github.run_number }}/" buildozer.spec
+          sed -i "s/^SURUM = .*/SURUM = ${{ github.run_number }}/" surum.py
           sed -i "s/^android.archs = .*/android.archs = ${{ matrix.arch }}/" buildozer.spec
           sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
           grep -n "sdk_path\|skip_update" buildozer.spec
@@ -75,6 +77,19 @@ jobs:
           "$BT/apksigner" verify --print-certs Velanya.apk
           unzip -l Velanya.apk | grep libmain.so
           test "$(unzip -l Velanya.apk | grep -c libmain.so)" = 2
+      # oyunun icindeki guncelleme ekrani bunu okur
+      - name: Version info for the in-game updater
+        env:
+          YENI: ${{ github.event.head_commit.message }}
+          SURUM: ${{ github.run_number }}
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, os
+          b = open("Velanya.apk", "rb").read()
+          json.dump(dict(surum=int(os.environ["SURUM"]), yeni=os.environ["YENI"].split("\n")[0], boy=len(b), sha256=hashlib.sha256(b).hexdigest()),
+                    open("surum.json", "w", encoding="utf-8"), ensure_ascii=False)
+          EOF
+          cat surum.json
       - uses: actions/upload-artifact@v4
         with:
           name: Velanya-apk
@@ -86,5 +101,7 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: VelanyaCraft v1.0.${{ github.run_number }}
           body: ${{ github.event.head_commit.message }}
-          files: Velanya.apk
+          files: |
+            Velanya.apk
+            surum.json
           make_latest: "true"
