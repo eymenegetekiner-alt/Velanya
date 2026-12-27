@@ -216,7 +216,7 @@ class Player:
                     pygame.mixer.Channel(0).fadeout(250)
             self.obj, self.mem, self.t = S, set(), 0.
             self.next, self.wait = 1.2, getattr(S, "wait", 0) or 0
-            if type(old).__name__ == "Road" and name == "City" and G.city == getattr(old, "to", ""):
+            if type(old).__name__ == "Road" and name == "City" and G.city == getattr(old, "to", "") and not getattr(old, "taxi", False):
                 self.say("vardi", head=None)
             self.step = 0
         want = {}
@@ -233,7 +233,7 @@ class Player:
 
     def feet(self, S):
         w = getattr(S, "walk", None)
-        if w is None or getattr(S, "drive", None) or getattr(S, "sit", None):
+        if w is None or getattr(S, "drive", None) or getattr(S, "ride", None) or getattr(S, "sit", None):
             return
         n = int(w / math.pi)
         if n != self.step:
@@ -245,9 +245,10 @@ class Player:
 
     # ---- sahneler
     def city(self, S, G, want, dt):
-        want["l_sehir"] = .7 if not S.drive else .3
-        if S.drive:
-            self.motor(want, abs(S.drive.v), 330.)
+        c = S.drive or S.ride
+        want["l_sehir"] = .7 if not c else .3
+        if c:
+            self.motor(want, abs(c.v), 330.)
 
     def station(self, S, G, want, dt):
         want["l_kalabalik"] = .5
@@ -365,6 +366,9 @@ class Player:
                     self.say(*place(t["to"]), "binis", head="gong")
             elif b is not None and 60 < b < 1800 and self.once("bekle", id(t)):
                 self.say(*place(t["to"]), "ucagi", num(max(1, min(30, round(b / 60)))), "kalkar", head="gong")
+
+    def house(self, S, G, want, dt):
+        want["l_sehir"] = .1
 
     def jet(self, S, G, want, dt):
         want["l_jet"] = .3 + min(.6, S.v / 1500 * .5)

@@ -9,7 +9,7 @@ import pygame
 W, H = 1100, 640
 BL, RD = 300, 110            # ada (blok) ve yol genişliği
 P = BL + RD
-NX, NY = 6, 5
+NX, NY = 9, 8
 WW, WH = NX * P + RD, NY * P + RD
 
 pygame.mixer.pre_init(22050, -16, 1, 512)
@@ -32,6 +32,7 @@ import motor3d as E3                                  # OpenGL penceresi açıld
 from motor3d import palette
 import ucus3d as U3
 import gemi3d as G3
+import ev3d as E3D
 import ses as SES
 import ag, threading
 from sehirler import TURKIYE, SEHIR, KARLI, KIYI, ISIMLER, SOZLER, ILCE, deniz, km, saat, seferler
@@ -240,6 +241,8 @@ CARS = {  # ad: (fiyat, azami hız, ivme, renk)
 class State:
     def __init__(s):
         s.city = s.home = "Lumadoma"
+        s.tel, s.teller = "Vela 1", ["Vela 1"]
+        s.harita, s.kiyafet, s.hediye, s.cikis = 2, 0, False, None
         s.money = 1500
         s.hp = s.food = s.energy = 100.0
         s.time = 9 * 60.0
@@ -279,6 +282,7 @@ def set_ui(u):
 
 
 NEEDS = [False]                      # False: açlık ve enerji yok (Ayarlar'dan açılır)
+POLIS, CAN = [True], [True]          # Ayarlar'dan kapatılabilir
 MONEY = [False]                      # False: her şey ücretsiz (ESC menüsünden açılır)
 
 
@@ -313,6 +317,8 @@ def consume(name):
 
 
 def wanted(n, why=""):
+    if not POLIS[0]:
+        return
     G.stars = clamp(max(G.stars, n), 0, 5)
     G.cool = 0
     toast("Polis seni arıyor! " + why, RED)
@@ -337,7 +343,7 @@ def save_game(silent=False):
     if isinstance(scene, City):
         scene.store_car()
         G.px, G.py = scene.x, scene.y
-    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0], ses=SES.ON[0], anons=SES.ANONS[0])
+    G.ayar = dict(grafik=QUALITY[0], para=MONEY[0], aclik=NEEDS[0], ses=SES.ON[0], anons=SES.ANONS[0], polis=POLIS[0], can=CAN[0])
     G.trip = scene.t if isinstance(scene, Train) else None
     d = {k: v for k, v in G.__dict__.items() if k not in ("stars", "cool", "dirty", "task")}
     try:
@@ -356,7 +362,14 @@ def load_game():
             d = json.load(f)
         G = State()
         G.__dict__.update(d)
-        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS), ("ses", SES.ON), ("anons", SES.ANONS)):
+        if d.get("harita") != 2:                             # şehirler büyüdü: eski yerler geçersiz
+            G.harita = 2
+            G.car.update(x=None, y=None)
+            G.gps = G.task = None
+            for q in ("px", "py"):
+                G.__dict__.pop(q, None)
+        dress()
+        for k, q in (("grafik", QUALITY), ("para", MONEY), ("aclik", NEEDS), ("ses", SES.ON), ("anons", SES.ANONS), ("polis", POLIS), ("can", CAN)):
             q[0] = d.get("ayar", {}).get(k, q[0])
         return True
     except (OSError, ValueError):
@@ -378,6 +391,10 @@ def tick(dt):
     G.energy = max(0, G.energy - dt * .07)
     if isinstance(scene, (Train, Cab, Jet, Road)):                 # uzun yolculukta açlıktan bayılma
         G.food, G.energy = max(G.food, 20), max(G.energy, 20)
+    if not POLIS[0]:
+        G.stars = G.dirty = 0
+    if not CAN[0]:
+        G.hp = 100.
     if G.food <= 0:
         G.hp -= dt * .8
     elif G.food > 50 and G.hp < 100:
@@ -387,8 +404,11 @@ def tick(dt):
         c["t"] -= dt
         if c["t"] <= 0:
             G.cargo.remove(c)
-            G.items.append(c["item"])
-            toast("Kargo geldi: %s" % c["item"]["ad"], GREEN)
+            if c["item"]["tur"] != "telefon":
+                G.items.append(c["item"])
+                toast("Kargo geldi: %s" % c["item"]["ad"], GREEN)
+            if c["item"]["ad"] in TEL:
+                tel_got(c["item"]["ad"])
             play("ok")
     for s in G.selling:
         if s["offer"] is None:
@@ -408,12 +428,12 @@ class Menu:
         info = hello(info)
         self.title, self.opts, self.info, self.phone, self.back, self.who = title, opts, info, phone, back, who
         self.sel, self.off = 0, 0
-        w = 330 if phone else 560
+        w = tel()["w"] if phone else 560
         self.lines = wrap(info, 16, w - 50) if info else []
         head = 62 + len(self.lines) * 22 + (0 if not self.lines else 10)
         self.rowh = 40
         if phone:
-            self.rect = pygame.Rect(W // 2 - 165, 45, 330, 550)
+            self.rect = tel_rect(45, True)
             self.vis = (self.rect.h - head - 52) // self.rowh
         else:
             self.vis = min(len(opts), 9, (560 - head) // self.rowh)
@@ -476,29 +496,59 @@ class Menu:
             panel(s, r, border=GOLD, alpha=242)
             if self.who:
                 draw_face(s, r.right - 44, r.y + 36, self.who)
-        text(s, self.title, (r.x + 22, r.y + (30 if self.phone else 16)), 20 if self.phone else 24, GOLD, True)
+        th = tel() if self.phone else dict(title=GOLD, sub=(205, 210, 225), sel=(74, 88, 135), row=(44, 51, 78), fg=WHITE)
+        text(s, self.title, (r.x + 22, r.y + (30 if self.phone else 16)), 20 if self.phone else 24, th["title"], True)
         for n, l in enumerate(self.lines):
-            text(s, l, (r.x + 24, r.y + 58 + n * 22), 16, (205, 210, 225))
+            text(s, l, (r.x + 24, r.y + 58 + n * 22), 16, th["sub"])
         for i, b in self.rows():
             on = i == self.sel
-            pygame.draw.rect(s, (74, 88, 135) if on else (44, 51, 78), b, border_radius=8)
+            pygame.draw.rect(s, th["sel"] if on else th["row"], b, border_radius=8 if not self.phone else 2 if th["icon"] == "tus" else 10)
             o = self.opts[i]
-            text(s, o[0], (b.x + 12, b.y + 7), 15 if self.phone else 17)
+            text(s, o[0], (b.x + 12, b.y + 7), 15 if self.phone else 17, th["fg"])
             if len(o) > 2 and (MONEY[0] or not o[2].lstrip("+").isdigit()):      # para kapalıysa fiyat gösterme
-                text(s, o[2], (b.right - 12, b.y + 7), 15 if self.phone else 17, GOLD, right=True)
+                text(s, o[2], (b.right - 12, b.y + 7), 15 if self.phone else 17, th["title"], right=True)
         if len(self.opts) > self.vis:
             hh = self.vis * self.rowh
             y = r.y + self.head + hh * self.off / len(self.opts)
             pygame.draw.rect(s, GREY, (r.right - 11, y, 4, hh * self.vis / len(self.opts)), border_radius=2)
 
 
+def tel_rect(y, mid):
+    w = tel()["w"]
+    return pygame.Rect(W // 2 - w // 2 if mid else W - 42 - w, y, w, 550)
+
+
+_telbg = {}
+
+
 def phone_frame(s, r):
-    pygame.draw.rect(s, (12, 13, 20), r.inflate(20, 24), border_radius=30)
-    pygame.draw.rect(s, (90, 95, 115), r.inflate(20, 24), 2, border_radius=30)
-    pygame.draw.rect(s, (28, 33, 54), r, border_radius=20)
-    text(s, "%02d:%02d" % (G.time // 60, G.time % 60), (r.x + 18, r.y + 6), 13)
-    text(s, money_text(), (r.right - 18, r.y + 6), 13, GOLD, right=True)
-    pygame.draw.rect(s, (120, 125, 150), (r.centerx - 45, r.bottom - 16, 90, 5), border_radius=3)
+    th = tel()
+    pygame.draw.rect(s, th["body"], r.inflate(20, 24), border_radius=th["r"])
+    pygame.draw.rect(s, th["edge"], r.inflate(20, 24), 2, border_radius=th["r"])
+    k = (th["bg"], r.size, th["r"])
+    if k not in _telbg:                                       # duvar kâğıdı bir kez çizilir
+        im = pygame.Surface(r.size, pygame.SRCALPHA)
+        g = pygame.Surface((1, r.h // 2), pygame.SRCALPHA)
+        for y in range(r.h // 2):
+            q = y / (r.h // 2)
+            g.set_at((0, y), tuple(int(a + (b - a) * q) for a, b in zip(*th["bg"])) + (255,))
+        pygame.draw.rect(im, (255, 255, 255, 255), im.get_rect(), border_radius=max(4, th["r"] - 10))
+        im.blit(pygame.transform.scale(g, r.size), (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+        _telbg.clear()
+        _telbg[k] = im
+    s.blit(_telbg[k], r)
+    text(s, "%02d:%02d" % (G.time // 60, G.time % 60), (r.x + 18, r.y + 6), 13, th["fg"])
+    text(s, money_text(), (r.right - 18, r.y + 6), 13, th["title"], right=True)
+    if th["icon"] == "cam":                                   # üstte kamera adası
+        pygame.draw.rect(s, (8, 8, 12), (r.centerx - 38, r.y + 6, 76, 18), border_radius=9)
+        pygame.draw.circle(s, (40, 60, 110), (r.centerx + 26, r.y + 15), 4)
+    if th["w"] > 400:                                         # katlanma çizgisi
+        pygame.draw.line(s, tuple(max(0, v - 8) for v in th["bg"][0]), (r.centerx, r.y + 2), (r.centerx, r.bottom - 3), 2)
+    if th["icon"] == "tus":
+        for q in (-1, 0, 1):
+            pygame.draw.rect(s, (54, 60, 70), (r.centerx - 22 + q * 62, r.bottom - 20, 44, 12), border_radius=6)
+    else:
+        pygame.draw.rect(s, th["sub"], (r.centerx - 45, r.bottom - 16, 90, 5), border_radius=3)
 
 
 def draw_face(s, x, y, seed):
@@ -515,25 +565,27 @@ def phone_peek(s):
     """Altta duran telefon ucu; tıklayınca (veya T) yukarı çıkar."""
     if isinstance(ui, Phone) or getattr(ui, "phone", False):
         return
-    r = pygame.Rect(W // 2 - 165, H - 40, 330, 550)
+    r = tel_rect(H - 40, True)
     phone_frame(s, r)
     if any(x["offer"] for x in G.selling):
         pygame.draw.circle(s, RED, (r.right + 2, r.y - 6), 9)
-    text(s, "TELEFON", (r.centerx - 28, r.y + 8), 12, GREY)
+    text(s, "TELEFON", (r.centerx - 28, r.y + 8), 12, tel()["sub"])
 
 
 class Phone:
     APPS = [("Harita", BLUE), ("2. El", (240, 140, 60)), ("Çanta", (150, 110, 80)), ("İşim", (90, 150, 150)),
             ("Taksi", (235, 195, 50)), ("Sözlük", (140, 110, 200)), ("oBilet", (40, 150, 170)),
-            ("Durum", GREEN), ("Kaydet", (120, 130, 150)), ("Arabayla", (200, 80, 70)), ("Gemi", (30, 100, 170))]
+            ("Durum", GREEN), ("Kaydet", (120, 130, 150)), ("Şehirden çık", (200, 80, 70)), ("Gemi", (30, 100, 170)), ("Telefon", (120, 90, 190))]
 
     def __init__(self):
-        self.r = pygame.Rect(W // 2 - 165, 45, 330, 550)
+        self.r = tel_rect(45, True)
         self.t = 0
 
     def cells(self):
         for i, a in enumerate(self.APPS):
-            yield a, pygame.Rect(self.r.x + 32 + (i % 3) * 98, self.r.y + 126 + (i // 3) * 99, 68, 68)
+            n = tel()["n"]
+            g = (self.r.w - 32) / n
+            yield a, pygame.Rect(int(self.r.x + 16 + (i % n) * g + g / 2 - 34), self.r.y + 126 + (i // n) * 99, 68, 68)
 
     def event(self, e):
         if e.type == pygame.KEYDOWN:
@@ -551,7 +603,7 @@ class Phone:
     def open(self, n):
         play("ok")
         {"Harita": open_map, "2. El": app_market, "Çanta": app_bag, "İşim": app_job, "Taksi": app_taxi,
-         "Sözlük": app_dict, "oBilet": app_obilet, "Durum": app_status, "Kaydet": save_game, "Arabayla": app_road, "Gemi": app_ship}[n]()
+         "Sözlük": app_dict, "oBilet": app_obilet, "Durum": app_status, "Kaydet": save_game, "Şehirden çık": app_road, "Gemi": app_ship, "Telefon": app_tel}[n]()
 
     def update(self, dt):
         self.t = min(1, self.t + dt * 5)
@@ -559,15 +611,20 @@ class Phone:
     def draw(self, s):
         off = int((1 - self.t) ** 2 * (H - 85))
         self.r.y = 45 + off
+        th = tel()
         phone_frame(s, self.r)
-        text(s, "%02d:%02d" % (G.time // 60, G.time % 60), (self.r.centerx, self.r.y + 62), 42, center=True)
-        text(s, "%d. gün, %s" % (G.day, G.city), (self.r.centerx, self.r.y + 100), 15, GREY, center=True)
-        for i, ((n, c), r) in enumerate(self.cells()):
-            pygame.draw.rect(s, c, r, border_radius=18)
-            text(s, {"2. El": "2.", "İşim": "İş", "oBilet": "oB", "Arabayla": "Yol"}.get(n, n[0]), r.center, 32, WHITE, True, center=True)
-            text(s, n, (r.centerx, r.bottom + 13), 14, center=True)
+        text(s, "%02d:%02d" % (G.time // 60, G.time % 60), (self.r.centerx, self.r.y + 62), 42, th["fg"], th["icon"] == "tus", center=True)
+        text(s, "%d. gün, %s" % (G.day, G.city), (self.r.centerx, self.r.y + 100), 15, th["sub"], center=True)
+        for (n, c), r in self.cells():
+            tel_icon(s, r, n, c, th)
+            text(s, n, (r.centerx, r.bottom + 13), 14 if len(n) < 11 else 13, th["fg"], center=True)
             if n == "2. El" and any(x["offer"] for x in G.selling):
                 pygame.draw.circle(s, RED, (r.right - 4, r.y + 4), 9)
+        if th["w"] > 400:                                     # geniş ekranda alttaki bilgi kartı
+            q = pygame.Rect(self.r.x + 24, self.r.y + 430, self.r.w - 48, 74)
+            pygame.draw.rect(s, th["row"], q, border_radius=16)
+            text(s, "Araban: %s, %s, benzin %d" % (G.car["ad"], G.car["city"], G.car["fuel"]), (q.x + 18, q.y + 12), 16, th["fg"])
+            text(s, G.task["text"] if G.task else "Görevin yok, keyfine bak.", (q.x + 18, q.y + 40), 15, th["sub"])
 
 
 def phone_menu(title, opts, info="", back=Phone):
@@ -713,23 +770,6 @@ def start_task():
     toast("Görev başladı! Sarı işareti takip et.", GOLD)
 
 
-def app_taxi():
-    if not isinstance(scene, City):
-        return toast("Taksi sadece sokakta çağrılır.", RED)
-
-    def go(b):
-        if scene.drive:
-            return toast("Önce arabadan in.", RED)
-        if G.stars:
-            return toast("Taksici polisten korktu, gelmedi!", RED)
-        if pay(45):
-            scene.x, scene.y = b["door"][0], b["door"][1] + 14
-            G.time += 10
-            toast("Taksi seni bıraktı: " + PLACES[b["type"]][0], GREEN)
-
-    phone_menu("Taksi", [(PLACES[b["type"]][0], (lambda b=b: go(b)), "45") for b in scene.b if b["type"] in PLACES], "Nereye gidelim?")
-
-
 def app_dict():
     words = """salo merhaba|tavi teşekkürler|ya / ne evet / hayır|mi / ti / lo ben / sen / o|min / tin / lon biz / siz / onlar
 vela dil|mira sevgi|miru sevmek|nama yemek|namu yemek yemek|nami lezzetli|suna su|sunu içmek|kava kahve|teka bilgi|teku bilmek
@@ -781,11 +821,10 @@ class MapUI:
                 return
             for i, b in enumerate(self.places()):
                 if dist(e.pos, self.pt(b["rect"].center)) < 18 or pygame.Rect(720, 100 + i * 32, 350, 30).collidepoint(e.pos):
-                    set_ui(None)
-                    return scene.teleport(b["door"], b)
+                    return place_menu(PLACES[b["type"]][0], b["door"], b)
             set_ui(None)
             if self.r.collidepoint(e.pos):
-                scene.teleport(((e.pos[0] - self.r.x) / self.sc, (e.pos[1] - self.r.y) / self.sc))
+                place_menu("Haritadaki yer", ((e.pos[0] - self.r.x) / self.sc, (e.pos[1] - self.r.y) / self.sc))
 
     def places(self):
         return [b for b in scene.b if b["type"] in PLACES]
@@ -801,15 +840,19 @@ class MapUI:
                 pygame.draw.circle(s, c, q, 12)
                 text(s, n[3], q, 14, INK if sum(c) > 420 else WHITE, True, center=True)
             text(s, n[0], (760, 103 + i * 32), 16)
-        text(s, "Bir yere dokun: oraya ışınlan", (720, 64), 16, GREY)
+        text(s, "Bir yere dokun: taksi, yol tarifi", (720, 64), 16, GREY)
         text(s, "Kapatmak için X", (720, 580), 14, GREY)
         if scene.mycar:
             q = self.pt((scene.mycar.x, scene.mycar.y))
             pygame.draw.rect(s, (255, 255, 255), (q[0] - 7, q[1] - 5, 14, 10))
             pygame.draw.rect(s, RED, (q[0] - 5, q[1] - 3, 10, 6))
+        draw_route(s, lambda p: self.pt((min(p[0], WW + 60), p[1])))
+        q = self.pt((WW, EY))
+        pygame.draw.polygon(s, (30, 150, 90), [(q[0] - 4, q[1] - 9), (q[0] + 14, q[1]), (q[0] - 4, q[1] + 9)])
+        text(s, "ÇIKIŞ", (q[0] + 2, q[1] + 10), 12, GREEN, True)
         for p, c in ((G.gps, GOLD), (G.task and G.task["pos"], (255, 120, 255))):
             if p:
-                pygame.draw.circle(s, c, self.pt(p), 8, 3)
+                pygame.draw.circle(s, c, self.pt((min(p[0], WW), p[1])), 8, 3)
         pygame.draw.circle(s, WHITE, self.pt((scene.x, scene.y)), 7)
         pygame.draw.circle(s, BLUE, self.pt((scene.x, scene.y)), 5)
 
@@ -1050,6 +1093,8 @@ class Touch:
             out += [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
                     ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE), ("BİTİR", W - 126, 100, 34, pygame.K_b, False, (200, 120, 60)), *([] if S.to or S.moving() else [("SOLA DÖN" if S.sag else "SAĞA DÖN", rx - 150, by - 122, 48, pygame.K_a if S.sag else pygame.K_d, False, GOLD)]), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
             return out
+        if isinstance(S, Road) and S.taxi:
+            return [("GERİ DÖN", W - 204, 100, 34, pygame.K_b, False, (200, 120, 60)), ("GÖZ", W - 124, 100, 34, pygame.K_v, False, GREY), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
         if isinstance(S, Road):
             return [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED), ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE),
                     ("OTO", rx - 128, by - 112, 44, pygame.K_c, False, GREEN if S.auto else GREY), ("BIRAK", W - 204, 100, 34, pygame.K_b, False, (200, 120, 60)),
@@ -1062,6 +1107,9 @@ class Touch:
             mx = W - 240
             out += [("MENÜ", mx, 46, 34, pygame.K_ESCAPE, False, GREY), ("HARİTA", mx - 80, 46, 38, pygame.K_m, False, BLUE),
                     ("GÖZ", mx - 158, 46, 34, pygame.K_v, False, GREY)]
+            if S.ride:
+                return out + [("TAKSİDEN İN", rx, by, 50, pygame.K_f, False, (200, 120, 60)), ("ÇIKIŞ", mx - 232, 46, 34, pygame.K_o, False, (30, 150, 90))]
+            out.append(("ŞEHİRDEN ÇIK", mx - 236, 46, 38, pygame.K_o, False, (30, 150, 90)))
             if S.drive:
                 out += [("GAZ", rx, by - 130, 58, pygame.K_w, True, GREEN), ("FREN", rx, by, 58, pygame.K_s, True, RED),
                         ("DUR", rx - 126, by, 44, pygame.K_SPACE, True, GOLD), ("İN", rx - 126, by - 104, 40, pygame.K_f, False, (200, 120, 60)),
@@ -1083,7 +1131,7 @@ class Touch:
         return out
 
     def has_stick(self):
-        return not isinstance(scene, (Cab, Title)) and not (isinstance(scene, Train) and scene.sit)
+        return not isinstance(scene, (Cab, Title)) and not (isinstance(scene, Train) and scene.sit) and not (isinstance(scene, City) and scene.ride) and not (isinstance(scene, Road) and scene.taxi)
 
     def base(self):
         return 128, H - 128
@@ -1438,7 +1486,7 @@ def build_city(name):
                     pygame.draw.rect(img, (215, 215, 215), (bx + o, by - RD + k, 22, 9))
                     pygame.draw.rect(img, (215, 215, 215), (bx - RD + k, by + o, 9, 22))
     kinds = ["istasyon", "benzin", "kahve", "hastane", "pastane", "market", "banka", "is", "polis", "galeri",
-             "ev" if name == G.home else "otel", "market", "kahve"] + ["park"] * 4
+             "ev" if name == G.home else "otel", "market", "kahve"] + ["park"] * 8 + ["apt"] * 17
     kinds += ["evler"] * (NX * NY - len(kinds))
     rnd.shuffle(kinds)
     kinds[kinds.index("evler")] = "havaalani"
@@ -1490,6 +1538,17 @@ def build_city(name):
                 for _ in range(11):
                     a = rnd.uniform(0, 6.28)
                     tree(int(inner.centerx + math.cos(a) * 97), int(inner.centery + math.sin(a) * 96))
+            elif kd == "apt":                                  # apartmanlar ve bahçesi
+                pygame.draw.rect(img, th["cim"], inner, border_radius=8)
+                for q in range(2):
+                    r = pygame.Rect(inner.x + 10 + q * 122, inner.y + 12, 104, 92)
+                    kat = rnd.choice([4, 5, 5, 6, 7, 8])
+                    house(r, (150, 152, 160), True)
+                    pygame.draw.rect(img, (190, 186, 178), (r.centerx - 10, r.bottom, 20, inner.bottom - r.bottom + 4))
+                    blds.append(dict(type="konut", rect=r, roof=(150, 152, 160), wall=rnd.choice(th["ev"] + [(228, 222, 210), (206, 214, 222), (232, 206, 180)]), door=(r.centerx, r.bottom + 12), id="%d-%d-%d" % (i, j, q), kat=kat, yuk=4 + kat * 40))
+                pygame.draw.rect(img, (224, 204, 150), (inner.centerx - 34, inner.y + 150, 68, 60), border_radius=12)
+                for q in ((20, 196), (100, 222), (148, 222), (226, 196), (122, 128)):
+                    tree(inner.x + q[0], inner.y + q[1])
             elif kd == "evler":
                 pygame.draw.rect(img, th["cim"], inner, border_radius=8)
                 for q in range(4):
@@ -1531,7 +1590,7 @@ def build_city(name):
     sh.fill((255, 255, 255, 255))
     ox, oy = -E3.SUN[0] / E3.SUN[1], -E3.SUN[2] / E3.SUN[1]
     for b in blds:
-        r, hh = b["rect"], 64 if b["type"] == "konut" else 96 if b["type"] == "ev" else E3.bld_height(b["type"])
+        r, hh = b["rect"], b["yuk"] if "yuk" in b else 64 if b["type"] == "konut" else 96 if b["type"] == "ev" else E3.bld_height(b["type"])
         dx, dy = ox * hh, oy * hh
         pygame.draw.polygon(sh, (255, 255, 255, 40), [r.bottomleft, r.topleft, (r.x + dx, r.y + dy), (r.right + dx, r.y + dy), (r.right + dx, r.bottom + dy), r.bottomright])
         pygame.draw.rect(sh, (255, 255, 255, 40), r)
@@ -1561,7 +1620,7 @@ def build_city(name):
         pygame.draw.rect(img, canopy[1], canopy[0], 9)
     for q in trees:
         draw_tree(*q)
-    lay = dict(name=name, snow=snow, coast=is_coast(name), grass=th["cim"], tr=is_tr(name), blocks=blocks, nx=NX, ny=NY, w=WW, h=WH)
+    lay = dict(name=name, snow=snow, coast=is_coast(name), grass=th["cim"], tr=is_tr(name), blocks=blocks, nx=NX, ny=NY, w=WW, h=WH, exit=EY)
     return img, blds, lay, rgba
 
 
@@ -1587,6 +1646,14 @@ def city_assets(name):
     return _built[key]
 
 
+def go_home():
+    global scene
+    scene = House()
+
+
+MS = 20                                                       # köşedeki haritanın küçültmesi
+
+
 class City:
     def __init__(self, at=None):
         set_names()
@@ -1599,6 +1666,7 @@ class City:
         self.traffic = [Traffic(random.randint(0, NX), random.randint(0, NY)) for _ in range(20)]
         self.traffic += [Traffic(random.randint(0, NX), random.randint(0, NY), True) for _ in range(2)]
         self.cops = []
+        self.cab = self.ride = None
         self.parked = []
         for b in self.b:
             if b["type"] in ("market", "kahve", "banka", "hastane", "otel", "is"):
@@ -1622,7 +1690,7 @@ class City:
         self.caught = self.siren = 0.
         self.v = self.amp = 0.
         CAM.yaw = math.pi / 2
-        self.mini = pygame.transform.smoothscale(self.img, (WW // 14, WH // 14))
+        self.mini = pygame.transform.smoothscale(self.img, (WW // MS, WH // MS))
         self.robbed = set()
 
     def find(self, t):
@@ -1641,6 +1709,8 @@ class City:
         for t in self.traffic:
             if t is not me:
                 yield (t.x, t.y)
+        if self.cab and self.cab is not me:
+            yield (self.cab.x, self.cab.y)
         yield from self.onroad
 
     def light(self, axis):
@@ -1684,6 +1754,8 @@ class City:
         toast("Işınlandın: " + (PLACES[b["type"]][0] if b else G.city), GREEN)
 
     def free(self, x, y, r=7):
+        if x >= WW - r and abs(y - EY) < 56 - r and x < WW + 740:      # çıkış yolu
+            return True
         if not (r < x < WW - r and r < y < WH - r):
             return False
         return not any(q.x - r < x < q.right + r and q.y - r < y < q.bottom + r for q in self.solid)
@@ -1695,13 +1767,13 @@ class City:
         t = G.task
         if t and t["kind"] == "elden" and dist(me, t["pos"]) < 60:
             return "Satıcıyla konuş", self.meet_seller
+        n = self.taxi_near()
+        if n:
+            return n
         for b in self.b:
             if b["type"] == "benzin" and dist(me, (b["block"].centerx, b["block"].centery + 70)) < 170:
                 return "Benzinlik", lambda: self.gas(b)
         if self.drive:
-            c = self.drive
-            if min(c.x, c.y, WW - c.x, WH - c.y) < RD:        # çevre yolu
-                return "Şehirden çık", app_road
             return None
         best = None
         for b in self.b:
@@ -1723,6 +1795,8 @@ class City:
         return min(c, key=lambda q: dist((q.x, q.y), (self.x, self.y))) if c else None
 
     def toggle_car(self):
+        if self.ride:
+            return self.get_off()
         if self.drive:
             if abs(self.drive.v) > 70:
                 return toast("Önce yavaşla!", RED)
@@ -1757,6 +1831,8 @@ class City:
                 G.items.append(dict(ad=l["ad"], tur="esya", cond=l["cond"], calinti=False))
                 G.task = None
                 toast("%s artık senin! Çantanda." % l["ad"], GREEN)
+                if l["ad"] in TEL:
+                    tel_got(l["ad"])
 
         def no():
             G.task = None
@@ -1957,6 +2033,9 @@ class City:
             trade = CARS[G.car["ad"]][0] // 2 if G.car["city"] == G.city else 0
             set_ui(Menu("Oto Galeri", [(n, (lambda n=n: buy(n)), str(max(0, CARS[n][0] - trade))) for n in CARS] + [("Çık", None)],
                         "Şu anki araban: %s. Takas indirimi: %d luma." % (G.car["ad"], trade), who=t))
+        elif t == "ev":
+            self.store_car()
+            go_home()
         elif t in ("ev", "otel"):
             def sleep():
                 if G.stars:
@@ -1985,7 +2064,7 @@ class City:
         G.items = [i for i in G.items if not i.get("calinti")]
         G.stars, G.task = 0, None
         G.time += 360
-        self.drive = None
+        self.drive = self.ride = self.cab = None
         self.cops = []
         self.caught = 0
         d = self.find("polis")["door"]
@@ -1999,6 +2078,7 @@ class City:
         G.hp, G.food, G.energy = 60., max(G.food, 40), max(G.energy, 40)
         G.stars, G.dirty, G.task = 0, 0, None
         self.drive, self.cops = None, []
+        self.ride = self.cab = None
         d = self.find("hastane")["door"]
         self.x, self.y = d[0], d[1] + 14
         set_ui(Menu("Hastanedesin", [("Tamam", None)], "Bayıldın, ambulans getirdi. Masraf: %d luma." % cost, who="hastane"))
@@ -2014,6 +2094,8 @@ class City:
                     n[1]()
             elif e.key == pygame.K_f:
                 self.toggle_car()
+            elif e.key == pygame.K_o:
+                app_road()
             elif e.key == pygame.K_h and self.drive:
                 play("korna")
                 for n in self.npcs:
@@ -2028,7 +2110,9 @@ class City:
             dx = TOUCH.stick[0]                              # çubuk = direksiyon
         if self.drive:
             self.update_drive(dt, dx, dy, k[pygame.K_SPACE])
-        else:
+            if scene is not self:
+                return
+        elif not self.ride:
             a = CAM.move()
             run = (k[pygame.K_LSHIFT] or k[pygame.K_RSHIFT]) and G.energy > 3
             top = (WALK if not run else RUN) * (1 if G.energy > 3 else .7) if a is not None else 0
@@ -2061,13 +2145,16 @@ class City:
                             if self.free(nx, ny):
                                 self.x, self.y = nx, ny
         self.t += dt
-        CAM.keys(dt if not self.drive else 0)
+        self.taxi_tick(dt)
+        if scene is not self:
+            return
+        CAM.keys(dt if not (self.drive or self.ride) else 0)
         self.onroad = [(n.x, n.y) for n in self.npcs if not ground_h(n.x, n.y)]
         for n in self.npcs:
             n.update(dt, self)
         for t in self.traffic:
             t.update(dt, self)
-            if not self.drive and t.v > 60 and dist((t.x + math.cos(t.ang) * 20, t.y + math.sin(t.ang) * 20), (self.x, self.y)) < 21:
+            if not (self.drive or self.ride) and t.v > 60 and dist((t.x + math.cos(t.ang) * 20, t.y + math.sin(t.ang) * 20), (self.x, self.y)) < 21:
                 G.hp -= 18
                 a = math.atan2(self.y - t.y, self.x - t.x)
                 nx, ny = self.x + math.cos(a) * 34, self.y + math.sin(a) * 34
@@ -2103,7 +2190,7 @@ class City:
         fits = lambda qx, qy, qa: all(self.free(px, py, 0) for px, py in c.points(qx, qy, qa))
         sx, sy = c.x + math.cos(c.ang) * c.v * dt, c.y + math.sin(c.ang) * c.v * dt
         if fits(x, y, a) or not fits(c.x, c.y, c.ang):       # sıkıştıysa çıkmasına izin ver
-            c.x, c.y, c.ang = clamp(x, 34, WW - 34), clamp(y, 34, WH - 34), a
+            c.x, c.y, c.ang = clamp(x, 34, WW - 34 if abs(y - EY) > 56 else WW + 720), clamp(y, 34, WH - 34), a
         elif fits(sx, sy, c.ang):                            # dönmeden düz gidebiliyor
             c.x, c.y = sx, sy
         else:
@@ -2128,12 +2215,17 @@ class City:
                     c.v *= .5
                 t.v = 0
         self.x, self.y = c.x, c.y
+        if c.x > WW + 600 and c.v > 0:
+            return at_exit(self)
         CAM.idle += dt
         if CAM.idle > 1.2 and abs(c.v) > 25:                 # fare durunca kamera arabanın arkasına döner
             CAM.yaw = turn(CAM.yaw, c.ang, dt * 2.6)
             CAM.pitch += (.24 - CAM.pitch) * min(1, dt * 1.5)
 
     def police(self, dt):
+        if not POLIS[0]:
+            self.traffic, self.cops = [t for t in self.traffic if not t.police], []
+            return
         cars = [t for t in self.traffic if t.police]
         if not G.stars:
             self.cops = []
@@ -2217,7 +2309,7 @@ class City:
 
     def view(self):
         """Kamerayı kurar, gökyüzü ve sabit şehri çizer."""
-        c = self.drive
+        c = self.drive or self.ride
 
         def ok(x, h, z):
             if h < 4:
@@ -2225,7 +2317,7 @@ class City:
             for b in self.b:
                 q = b["rect"]
                 if q.x - 3 < x < q.right + 3 and q.y - 3 < z < q.bottom + 3:
-                    return h > (92 if b["type"] in ("konut", "ev") else E3.bld_height(b["type"]) + 6)
+                    return h > (b["yuk"] + 24 if "yuk" in b else 92 if b["type"] in ("konut", "ev") else E3.bld_height(b["type"]) + 6)
             return True
         g = ground_h(self.x, self.y)
         if c:
@@ -2247,7 +2339,7 @@ class City:
         far = 3000 if QUALITY[0] else 1300
         self.fog = (far * .30, far * 1.9 if QUALITY[0] else far * 1.15)
         R.begin(cam, look, fov, env, self.fog, pygame.time.get_ticks() / 1000)
-        c = self.drive
+        c = self.drive or self.ride
         tl = [tuple(1. if self.light(a) == i else 0. for i in range(3)) for a in (0, 1)]
         R.env(env, self.fog, (c.x + math.cos(c.ang) * 26, c.y + math.sin(c.ang) * 26, c.ang) if c else None, tl)
         R.draw_sky()
@@ -2266,7 +2358,7 @@ class City:
             dx, dz = o.x - cam[0], o.y - cam[2]
             return dx * dx + dz * dz < lim * lim and dx * fx + dz * fz > -40
         lim = 1300 if QUALITY[0] else 650
-        cars = [q for q in self.traffic + self.parked + ([self.mycar] if self.mycar else []) if seen(q, lim * 1.5) and not (q is c and CAM.first)]
+        cars = [q for q in self.traffic + self.parked + [k for k in (self.mycar, self.cab) if k] if seen(q, lim * 1.5) and not (q is c and CAM.first)]
         ppl = [q for q in self.npcs + self.cops if seen(q, lim * .75)]
         sh = [(q.x, ground_h(q.x, q.y), q.y, 38, 19, q.ang) for q in cars]
         sh += [(q.x, ground_h(q.x, q.y), q.y, 6 if q.cat else 8, 4 if q.cat else 8, q.ang) for q in ppl if seen(q, 600)]
@@ -2301,25 +2393,26 @@ class City:
         self.hud(s)
 
     def hud(self, s):
-        draw_stats(s, abs(self.drive.v if self.drive else self.v) * KMH)
+        draw_stats(s, abs((self.drive or self.ride or self).v) * KMH)
         mr = pygame.Rect(W - self.mini.get_width() - 14, 14, *self.mini.get_size())
         pygame.draw.rect(s, INK, mr.inflate(8, 8), border_radius=6)
         s.blit(self.mini, mr)
         for b in self.b:
             if b["type"] in PLACES:
-                pygame.draw.circle(s, PLACES[b["type"]][2], (mr.x + b["rect"].centerx / 14, mr.y + b["rect"].centery / 14), 4)
+                pygame.draw.circle(s, PLACES[b["type"]][2], (mr.x + b["rect"].centerx / MS, mr.y + b["rect"].centery / MS), 4)
         if G.stars:
             for c in [t for t in self.traffic if t.police] + self.cops:
-                pygame.draw.circle(s, RED if pygame.time.get_ticks() // 200 % 2 else BLUE, (mr.x + c.x / 14, mr.y + c.y / 14), 3)
+                pygame.draw.circle(s, RED if pygame.time.get_ticks() // 200 % 2 else BLUE, (mr.x + c.x / MS, mr.y + c.y / MS), 3)
+        draw_route(s, lambda p: (mr.x + min(p[0], WW) / MS, mr.y + p[1] / MS))
         for q in (G.gps, G.task and G.task["pos"]):
             if q:
-                pygame.draw.circle(s, GOLD, (mr.x + q[0] / 14, mr.y + q[1] / 14), 5, 2)
+                pygame.draw.circle(s, GOLD, (mr.x + q[0] / MS, mr.y + q[1] / MS), 5, 2)
                 d = dist(q, (self.x, self.y))                  # hedefe yön oku ve metre
                 a = math.atan2(q[1] - self.y, q[0] - self.x) - CAM.yaw - math.pi / 2
                 x, y = W // 2, 44
                 pygame.draw.polygon(s, GOLD, [(x + math.cos(a + o) * l, y + math.sin(a + o) * l) for o, l in ((0, 22), (2.5, 16), (math.pi, 6), (-2.5, 16))])
                 text(s, "%d m" % (d / 14), (x, y + 32), 16, GOLD, True, center=True)
-        px, py = mr.x + self.x / 14, mr.y + self.y / 14
+        px, py = mr.x + self.x / MS, mr.y + self.y / MS
         pygame.draw.polygon(s, WHITE, [(px + math.cos(CAM.yaw + o) * l, py + math.sin(CAM.yaw + o) * l) for o, l in ((0, 9), (2.5, 7), (-2.5, 7))])
         y = mr.bottom + 12
         if G.stars:
@@ -2340,6 +2433,14 @@ class City:
             text(s, "Benzin", (276, 52), 14, GREY)
             pygame.draw.rect(s, (60, 65, 90), (330, 58, 128, 10), border_radius=5)
             pygame.draw.rect(s, GREEN if c.fuel > 20 else RED, (330, 58, 128 * c.fuel / 100, 10), border_radius=5)
+        if self.ride:
+            l = "Taksi: %s, %d m kaldı" % (self.ride.to[0] if self.ride.to else "şehir çıkışı", self.ride.left() / 14)
+            panel(s, (W // 2 - 170, 86, 340, 32))
+            text(s, l, (W // 2, 102), 16, GOLD, True, center=True)
+        elif self.cab and self.cab.state in ("gel", "bekle"):
+            c = self.cab
+            pygame.draw.circle(s, Taxi.COL, (mr.x + c.x / MS, mr.y + c.y / MS), 5)
+            text(s, "Taksi bekliyor" if c.state == "bekle" else "Taksi geliyor: %d m" % (c.left() / 14), (mr.right, mr.bottom + 10), 16, GOLD, True, right=True)
         n = self.near()
         hints = []
         if n:
@@ -2361,7 +2462,7 @@ def prompt(s, msg):
 
 
 def draw_stats(s, speed=0):
-    rows = [("Can", G.hp, RED)] + ([("Tokluk", G.food, (235, 160, 70)), ("Enerji", G.energy, BLUE)] if NEEDS[0] else [])
+    rows = ([("Can", G.hp, RED)] if CAN[0] else []) + ([("Tokluk", G.food, (235, 160, 70)), ("Enerji", G.energy, BLUE)] if NEEDS[0] else [])
     end = 52 + len(rows) * 20
     panel(s, (12, 12, 236, end + 14))
     text(s, money_text(), (26, 16), 22, GOLD, True)
@@ -2415,7 +2516,7 @@ def draw_ticket(s, x, y, t, stamp=False):
     text(s, "UÇAK BİLETİ" if t.get("tur") == "ucak" else "GEMİ BİLETİ" if t.get("tur") == "gemi" else "HIZLI TREN BİLETİ" if t["hizli"] else "TREN BİLETİ", (r.x + 10, r.y + 3), 14, WHITE, True)
     text(s, "%s > %s" % (t["from"], t["to"]), (r.x + 10, r.y + 32), 15, INK, True)
     text(s, "Süre: %s" % dur(t["sure"], t["sure"] >= 3600), (r.x + 10, r.y + 54), 14, INK)
-    text(s, "Koltuk %s, %s km/sa" % (t["koltuk"], nokta(t.get("hiz", 140)) if t.get("hiz", 140) < 1e9 else kisa(t["hiz"])), (r.x + 10, r.y + 72), 13, (110, 100, 80))
+    text(s, "Koltuk %s, %s km/sa" % (t["koltuk"][-1] + t["koltuk"][:-1], nokta(t.get("hiz", 140)) if t.get("hiz", 140) < 1e9 else kisa(t["hiz"])), (r.x + 10, r.y + 72), 13, (110, 100, 80))
     if t.get("kalkis"):
         text(s, saat(t["kalkis"]), (r.right - 8, r.y + 3), 15, WHITE, True, right=True)
     if stamp:
@@ -2946,6 +3047,27 @@ class Train:
     def arrive(self):
         go_station(True)
 
+    WID = 21                                                  # koltukların arasından da geçilir
+
+    def seat_names(self):
+        """Koltuk adları (A1, B1...) ve biletteki yer; kendi yerin hep boştur."""
+        if hasattr(self, "names"):
+            return
+        main = [q for q in self.seats if (q[0] in G3.ROWS and abs(q[1]) < 60 if isinstance(self, Ferry) else q[1] != 17.2)]
+        xs, zs = sorted({q[0] for q in main}), sorted({q[1] for q in main})
+        self.names = {q: "ABCDEF"[zs.index(q[1])] + str(xs.index(q[0]) + 1) for q in main}
+        for i, q in enumerate(sorted(q for q in self.seats if q not in self.names)):
+            self.names[q] = ("Güverte %d" if isinstance(self, Ferry) else "Kafe %d") % (i + 1)
+        k = self.t["koltuk"]
+        want = "ABCDEF"[zs.index(zs["ABCDEF".index(k[-1]) % len(zs)])] + str((int(k[:-1]) - 1) % len(xs) + 1)
+        self.mine = next(q for q, n in self.names.items() if n == want)
+        self.pas.pop(self.mine, None)
+
+    def seat_text(self):
+        self.seat_names()
+        a = "Biletin: " + self.names[self.mine]
+        return a + (", şu an: %s%s" % (self.names[self.sit], " (kendi yerin)" if self.sit == self.mine else "") if self.sit else "")
+
     @staticmethod
     def someone():
         return dict(kind=random.randrange(5), pal=make_pal(new_look()), name=random.choice(NAMES), say=None)
@@ -2961,19 +3083,13 @@ class Train:
             return "Kalk", self.stand
         if self.at_cafe():
             return "Kafe: bir şey al", self.cafe
-        q = min(self.seats, key=lambda q: dist((self.x + math.cos(CAM.yaw) * 6, self.z + math.sin(CAM.yaw) * 10), q))
+        self.seat_names()
+        q = min([q for q in self.seats if q not in self.pas] or [(9e9, 0)], key=lambda q: dist((self.x + math.cos(CAM.yaw) * 6, self.z + math.sin(CAM.yaw) * 10), q))
         if dist((self.x, self.z), q) < 26:
-            if q in self.pas:
-                p = self.pas[q]
-
-                def talk():
-                    p["say"] = [" / ".join(say()), 4]
-                return p["name"] + " ile konuş", talk
-
             def sit():
                 self.sit = q
                 CAM.yaw = self.facing(q) + (.9 if q[1] > 0 else -.9)
-            return "Otur", sit
+            return "Otur: %s%s" % (self.names[q], " (senin yerin)" if q == self.mine else ""), sit
         return None
 
     def stand(self):
@@ -3024,7 +3140,8 @@ class Train:
             elif self.v2 < 1:
                 self.v2 = 0
             self.x = clamp(self.x + math.cos(self.ang) * self.v2 * dt, 14, self.LEN - 14)
-            self.z = clamp(self.z + math.sin(self.ang) * self.v2 * dt, -4.5, 4.5)
+            w = 9 if 424 < self.x < 836 and self.LEN > 900 else self.WID
+            self.z = clamp(self.z + math.sin(self.ang) * self.v2 * dt, -w, w)
             self.amp = min(.65, self.v2 / 50)
             self.walk += dt * self.v2 * .3
         for p in self.pas.values():
@@ -3079,7 +3196,7 @@ class Train:
                 bubble(s, (q[0], 24, q[1]), p["say"][0])
         panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
         text(s, "%s  >  %s" % (self.t["from"], self.t["to"]), (24, 5), 20, GOLD, True)
-        text(s, self.label() + ", koltuk " + self.t["koltuk"], (24, 33), 15, GREY)
+        text(s, self.label() + ".  " + self.seat_text(), (24, 33), 15, GREY)
         text(s, nokta(self.v) + " km/sa", (W - 24, 5), 22, WHITE, True, right=True)
         text(s, ("Kalkışa " + countdown(self.t["kalkis"] - time.time()) if self.waiting() else "Kalan " + countdown(self.left + .99)), (W - 24, 34), 15, GREY, right=True)
         k = 1 - max(0, self.left) / self.total
@@ -3958,7 +4075,7 @@ class Jet:
 
 # ------------------------------------------------------------------ yolcu uçağının içi
 class Flight(Train):
-    LEN = 600
+    LEN, WID = 600, 14
     cabin = None
 
     def __init__(self, t):
@@ -4101,6 +4218,789 @@ class IlceGrid(CityGrid):
             text(s, n, (r.centerx, r.centery - (9 if two else 0)), size, WHITE, True, center=True)
             if two:
                 text(s, "buradasın" if here else yol(km(G.city, c) * 1000), (r.centerx, r.centery + 15), 13, (225, 228, 238), center=True)
+
+
+# ------------------------------------------------------------------ yeni telefonlar
+TEL = {  # ad: fiyat, açıklama, görünüş
+    "Vela 1": dict(fiyat=900, info="İlk telefonun, sade ve sağlam.", w=330, body=(12, 13, 20), edge=(90, 95, 115), bg=((28, 33, 54), (28, 33, 54)), fg=WHITE, sub=GREY,
+                   row=(44, 51, 78), sel=(74, 88, 135), title=GOLD, icon="kare", n=3, r=30),
+    "Eski telefon": dict(fiyat=350, info="Tuşlu dönemden yeşil ekran, siyah beyaz simge.", w=330, body=(74, 80, 92), edge=(130, 138, 150), bg=((164, 186, 122), (150, 172, 108)), fg=(28, 40, 22), sub=(62, 78, 48),
+                         row=(150, 172, 110), sel=(104, 126, 72), title=(20, 32, 16), icon="tus", n=3, r=16),
+    "Akıllı telefon": dict(fiyat=3200, info="Beyaz, ferah ekran ve yuvarlak simgeler.", w=330, body=(232, 234, 240), edge=(170, 176, 188), bg=((248, 249, 252), (226, 234, 246)), fg=(32, 36, 48), sub=(96, 104, 122),
+                           row=(255, 255, 255), sel=(206, 222, 248), title=(30, 90, 190), icon="daire", n=3, r=34),
+    "Luma X": dict(fiyat=9500, info="Çerçevesiz ekran, gün batımı duvar kâğıdı.", w=330, body=(6, 6, 10), edge=(214, 178, 110), bg=((96, 44, 150), (240, 128, 84)), fg=WHITE, sub=(244, 224, 232),
+                   row=(110, 60, 128), sel=(236, 120, 110), title=(255, 232, 190), icon="cam", n=3, r=40),
+    "Katla Z": dict(fiyat=16000, info="Katlanır, açınca tablet gibi geniş ekran.", w=520, body=(20, 28, 38), edge=(110, 160, 170), bg=((10, 44, 60), (16, 92, 104)), fg=WHITE, sub=(176, 214, 218),
+                    row=(20, 70, 86), sel=(32, 128, 138), title=(150, 240, 224), icon="kare", n=5, r=24),
+}
+
+
+def tel():
+    return TEL.get(getattr(G, "tel", ""), TEL["Vela 1"])
+
+
+def tel_got(n):
+    """Yeni telefon geldi: ekran hemen değişir."""
+    if n not in G.teller:
+        G.teller.append(n)
+    G.tel = n
+    toast("Yeni telefonun %s geldi! T ile aç." % n if not TOUCHY else "Yeni telefonun %s geldi! Aşağıdan aç." % n, GOLD)
+
+
+def app_tel():
+    """Telefon mağazası ve eldeki telefonlar."""
+    def use(n):
+        G.tel = n
+        play("bilet")
+        set_ui(Phone())
+
+    def buy(n):
+        def ok():
+            if pay(TEL[n]["fiyat"]):
+                G.cargo.append(dict(item=dict(ad=n, tur="telefon", cond=100, calinti=False), t=20))
+                toast("%s sipariş edildi, 20 saniyeye gelir." % n, GREEN)
+        phone_menu(n, [("Sipariş ver", ok, str(TEL[n]["fiyat"]))], TEL[n]["info"] + "\nGelince telefonunun ekranı değişir.", back=lambda: (app_tel(), ui)[1])
+    way = {c["item"]["ad"] for c in G.cargo}
+    phone_menu("Telefon", [(n, (lambda n=n: use(n)) if n in G.teller else app_tel if n in way else (lambda n=n: buy(n)),
+                            "kullanılıyor" if n == G.tel else "geç" if n in G.teller else "yolda" if n in way else "sipariş") for n in TEL],
+               "Elindeki telefona geç ya da yenisini sipariş et.")
+
+
+def tel_icon(s, r, n, c, th):
+    """Uygulama simgesi, telefona göre değişir."""
+    l = {"2. El": "2.", "İşim": "İş", "oBilet": "oB", "Arabayla": "Yol", "Şehirden çık": "Çık", "Telefon": "Tel"}.get(n, n[0])
+    k = th["icon"]
+    size = 24 if len(l) > 2 else 28
+    if k == "tus":
+        pygame.draw.rect(s, th["fg"], r, 2)
+        pygame.draw.rect(s, th["fg"], r.inflate(-10, -10), 1)
+        return text(s, l, r.center, size - 4, th["fg"], True, center=True)
+    if k == "daire":
+        pygame.draw.circle(s, c, r.center, r.w // 2)
+    elif k == "cam":
+        pygame.draw.rect(s, tuple(int(v * .55 + 100) for v in c), r, border_radius=22)
+        pygame.draw.rect(s, tuple(int(v * .75 + 60) for v in c), (r.x, r.centery, r.w, r.h // 2), border_bottom_left_radius=22, border_bottom_right_radius=22)
+        pygame.draw.rect(s, (255, 240, 240), r, 1, border_radius=22)
+    else:
+        pygame.draw.rect(s, c, r, border_radius=16)
+    text(s, l, r.center, size, WHITE, True, center=True)
+
+
+# ------------------------------------------------------------------ şehir yolları ve taksi
+EY = RD / 2 + (NY // 2) * P                                   # çıkış yolunun y'si (doğu kenarı)
+EXIT = (WW + 620, EY + 24)
+
+
+def stop_at(x, y):
+    """En yakın sokaktaki nokta: (yatay mı, sokak no, konum)."""
+    if x > WW - RD:
+        return 0, NX, clamp(y, 20, WH - 20)
+    i, j = clamp(round((x - RD / 2) / P), 0, NX), clamp(round((y - RD / 2) / P), 0, NY)
+    if abs(x - RD / 2 - i * P) < abs(y - RD / 2 - j * P):
+        return 0, i, clamp(y, 20, WH - 20)
+    return 1, j, clamp(x, 20, WW - 20)
+
+
+def node(i, j):
+    return RD / 2 + i * P, RD / 2 + j * P
+
+
+def route(a, b, out=False):
+    """a'dan b'ye sokaklardan giden köşe noktaları (yol ortası). out: şehir çıkışına."""
+    sa, sb = stop_at(*a), stop_at(*b)
+
+    def xy(s):
+        return (s[2], RD / 2 + s[1] * P) if s[0] else (RD / 2 + s[1] * P, s[2])
+
+    def ends(s):
+        k = clamp(int((s[2] - RD / 2) // P), 0, (NX if s[0] else NY) - 1)
+        return [(k, s[1]), (k + 1, s[1])] if s[0] else [(s[1], k), (s[1], k + 1)]
+    pa, pb = xy(sa), node(NX, NY // 2) if out else xy(sb)
+    if not out and sa[:2] == sb[:2]:
+        return [pa, pb]
+    best = None
+    for n in ends(sa):
+        for q in [(NX, NY // 2)] if out else ends(sb):
+            for mid in ((q[0], n[1]), (n[0], q[1])):
+                l = [pa, node(*n), node(*mid), node(*q), pb]
+                d = sum(abs(u[0] - v[0]) + abs(u[1] - v[1]) for u, v in zip(l, l[1:]))
+                if best is None or d < best[0]:
+                    best = d, l
+    l = []
+    for q in best[1] + ([(WW + 640, EY)] if out else []):
+        if not l or dist(l[-1], q) > 3:
+            if len(l) > 1 and ((l[-1][0] == l[-2][0] == q[0]) or (l[-1][1] == l[-2][1] == q[1])):
+                l[-1] = q                                    # aynı doğrultu: ara noktayı at
+            else:
+                l.append(q)
+    return l
+
+
+def lanes(l):
+    """Yol ortası köşeleri sağ şeritten giden noktalara çevirir."""
+    out = []
+    for k, (p, q) in enumerate(zip(l, l[1:])):
+        d = dist(p, q) or 1
+        a, b = (q[0] - p[0]) / d, (q[1] - p[1]) / d
+        s, e = (45 if k and d > 95 else 0), (45 if k < len(l) - 2 and d > 95 else 0)
+        out += [(p[0] + a * s - b * 24, p[1] + b * s + a * 24), (q[0] - a * e - b * 24, q[1] - b * e + a * 24)]
+    return out
+
+
+class Taxi(Car):
+    """Çağırınca gelir, bekler, seni sokaklardan götürür."""
+    COL = (246, 196, 40)
+
+    def __init__(self, city, to=None, out=None):
+        super().__init__(0, 0, 0., self.COL, model="sedan")
+        self.kind = "taksi"
+        self.to, self.out = to, out                          # (ad, konum) ya da (şehir, hız)
+        self.state, self.wait, self.busy = "gel", 0., 0.
+        me = (city.x, city.y)
+        far = [node(i, j) for i in range(NX + 1) for j in range(NY + 1)]
+        p = min(far, key=lambda q: abs(dist(q, me) - 1000) + random.uniform(0, 160))
+        self.go(lanes(route(p, me)))
+        self.x, self.y = self.pts.pop(0)
+
+    def go(self, pts):
+        self.pts = list(pts)
+        if len(self.pts) > 1:
+            self.ang = math.atan2(self.pts[1][1] - self.pts[0][1], self.pts[1][0] - self.pts[0][0])
+
+    def left(self):
+        l = [(self.x, self.y)] + self.pts
+        return sum(dist(a, b) for a, b in zip(l, l[1:]))
+
+    def ride(self, city):
+        """Yolcu bindi."""
+        self.state = "git"
+        self.go(lanes(route((self.x, self.y), self.to[1] if self.to else EXIT, bool(self.out))))
+        self.pts = self.pts[1:]
+        if self.pts and dist((self.x, self.y), self.pts[0]) > 5:
+            self.ang = math.atan2(self.pts[0][1] - self.y, self.pts[0][0] - self.x)
+
+    def update(self, dt, city):
+        if self.state == "bekle" or not self.pts:
+            self.v = 0.
+            return
+        c, n = math.cos(self.ang), math.sin(self.ang)
+        block = False
+        for o in city.obstacles(self):
+            dx, dy = o[0] - self.x, o[1] - self.y
+            f = dx * c + dy * n
+            if 0 < f < 78 and abs(-dx * n + dy * c) < 21 and (city.ride is not self or dist(o, (self.x, self.y)) > 12):
+                block = True
+                break
+        self.busy = self.busy + dt if block else max(0., self.busy - dt * 2)
+        if self.busy > 2.5:                                  # uzun süre önü kapalıysa yanından geçer
+            block = False
+        left = self.left()
+        top = 330. if self.state == "git" else 380.
+        want = 0. if block else min(top, 40 + left * 1.6)
+        self.v += clamp(want - self.v, -520 * dt, 210 * dt)
+        t = self.pts[0]
+        d = dist((self.x, self.y), t)
+        if d < 7:
+            self.pts.pop(0)
+            if not self.pts:
+                self.v = 0.
+                city.taxi_there()
+            return
+        a = math.atan2(t[1] - self.y, t[0] - self.x)
+        self.ang += clamp((a - self.ang + math.pi) % (2 * math.pi) - math.pi, -4.2 * dt, 4.2 * dt)
+        turn_k = 1 - min(.7, abs((a - self.ang + math.pi) % (2 * math.pi) - math.pi))
+        m = min(d, self.v * turn_k * dt)
+        self.x += math.cos(a) * m
+        self.y += math.sin(a) * m
+
+
+def city_call(self, to=None, out=None):
+    """Taksi çağır: to=(ad, konum) şehir içi, out=(şehir, hız) şehir dışı."""
+    if self.drive:
+        return toast("Önce arabadan in.", RED)
+    if G.stars:
+        return toast("Taksici polisten korktu, gelmedi!", RED)
+    if self.ride:
+        self.ride.to, self.ride.out = to, out
+        self.ride.ride(self)
+        return toast("Taksi yeni adrese gidiyor: " + (to[0] if to else out[0]), GREEN)
+    self.cab = Taxi(self, to, out)
+    G.gps = None
+    play("ok")
+    toast("Taksi yola çıktı, seni burada alacak.", GOLD)
+
+
+def city_taxi_there(self):
+    """Taksi gideceği yere vardı."""
+    global scene
+    c = self.cab
+    if c.state == "gel":
+        c.state = "bekle"
+        play("korna")
+        return toast("Taksi geldi, yanına git ve bin.", GOLD)
+    if c.out:
+        out = c.out
+        self.store_car()
+        self.cab = self.ride = None
+        scene = Road(out[0], out[1], True)
+        return
+    if self.ride:
+        self.get_off(True)
+        p = c.to[1]
+        if c.to[2] and dist(p, (self.x, self.y)) < 330:       # kapının önüne iner
+            self.x, self.y = p[0], p[1] + 14
+        toast("Geldik: %s. İyi günler!" % c.to[0], GREEN)
+
+
+def city_get_off(self, done=False):
+    c = self.ride
+    self.ride = None
+    for a in (math.pi / 2, -math.pi / 2, math.pi, 0):
+        x, y = c.x + math.cos(c.ang + a) * 60, c.y + math.sin(c.ang + a) * 60
+        if self.free(x, y):
+            self.x, self.y = x, y
+            break
+    self.v = 0.
+    c.state, c.pts, c.v = "bitti", [], 0.
+    if not done:
+        toast("Taksiden indin.")
+
+
+def city_taxi_near(self):
+    c = self.cab
+    if self.ride:
+        return "Taksiden in", self.get_off
+    if c and c.state == "bekle" and dist((c.x, c.y), (self.x, self.y)) < 120:
+        def on():
+            if pay(45):
+                self.ride = c
+                self.v = self.amp = 0.
+                CAM.yaw, CAM.pitch = c.ang, .24
+                c.ride(self)
+                toast("Taksici: Salo! %s, gidiyoruz." % (c.to[0] if c.to else c.out[0]), GOLD)
+        return "Taksiye bin", on
+    return None
+
+
+def city_taxi_tick(self, dt):
+    c = self.cab
+    if not c:
+        return
+    c.update(dt, self)
+    if c is not self.cab:
+        return
+    if self.ride:
+        self.x, self.y = c.x, c.y
+        CAM.idle += dt
+        if CAM.idle > 1.2:
+            CAM.yaw = turn(CAM.yaw, c.ang, dt * 2.6)
+    elif c.state == "bekle":
+        c.wait += dt
+        if c.wait > 120:
+            self.cab = None
+            toast("Taksi çok bekledi, gitti.", RED)
+    elif c.state == "bitti":
+        c.wait += dt
+        if c.wait > 12 and dist((c.x, c.y), (self.x, self.y)) > 500 or c.wait > 60:
+            self.cab = None
+
+
+City.call, City.taxi_there, City.get_off, City.taxi_near, City.taxi_tick = city_call, city_taxi_there, city_get_off, city_taxi_near, city_taxi_tick
+
+
+def app_taxi():
+    """Taksi uygulaması: araç gerçekten gelir."""
+    if not isinstance(scene, City):
+        return toast("Önce dışarı çık, taksi sokağa gelir.", RED)
+
+    def drop():
+        scene.cab = None
+        toast("Taksi iptal edildi.")
+    o = [("Taksiyi iptal et", drop)] if scene.cab and not scene.ride else []
+    o += [("Şehirden çık", app_road, ">")]
+    o += [(PLACES[b["type"]][0], (lambda b=b: scene.call((PLACES[b["type"]][0], b["door"], True))), "45") for b in scene.b if b["type"] in PLACES]
+    phone_menu("Taksi", o, "Taksi yanına gelir, seni sokaklardan götürür.")
+
+
+def place_menu(name, p, b=None):
+    """Haritada bir yere dokununca."""
+    c = scene
+
+    def gps():
+        G.gps = list(p)
+        toast("Yol haritada çizildi: " + name, GOLD)
+    o = [("Yolu göster", gps)]
+    if not c.drive:
+        o.insert(0, ("Taksi çağır", lambda: c.call((name, p, bool(b))), "45"))
+    if not c.ride:
+        o.append(("Işınlan", lambda: c.teleport(p, b)))
+    set_ui(Menu(name, o + [("Vazgeç", None)], "Uzaklık: %d metre" % (dist(p, (c.x, c.y)) / 14)))
+
+
+def draw_route(s, pt):
+    """Hedefe giden sokakları sarı çizer."""
+    c = scene
+    q = c.ride
+    if q:
+        l = [(q.x, q.y)] + q.pts
+    elif G.gps:
+        l = route((c.x, c.y), G.gps, G.gps[0] > WW)
+    else:
+        return
+    if len(l) > 1:
+        pygame.draw.lines(s, GOLD, False, [pt(k) for k in l], 3)
+
+
+def app_road():
+    """Şehirden çık: arabanla ya da taksiyle, önce şehrin yollarından çıkışa gidilir."""
+    if isinstance(scene, (Train, Cab, Jet, Road)):
+        return toast("Önce yolculuğun bitsin.", RED)
+    if not isinstance(scene, City):
+        return toast("Önce dışarı çık.", RED)
+    S = scene
+    mine = S.drive is not None and S.drive is S.mycar
+
+    def speed(c):
+        def go(v):
+            v = int(v or 0)
+            if v < 20:
+                toast("Hız en az 20 km/sa olmalı.", RED)
+                return speed(c)
+
+            def car():
+                G.cikis = [c, v]
+                G.gps = list(EXIT)
+                toast("Sarı yolu izle, yeşil tabelalı çıkışa sür." if S.drive else "Arabana bin, sarı yolu izleyip çıkışa sür.", GOLD)
+            if S.ride or not S.mycar:
+                return S.call(None, (c, v))
+            if mine:
+                return car()
+            set_ui(Menu("Neyle gidelim?", [("Kendi arabamla", car), ("Taksiyle", lambda: S.call(None, (c, v)), "45")], "Önce şehrin yollarından çıkışa gidilir, sonra %s yolu başlar." % c))
+        far = km(G.city, c)
+        set_ui(TextInput("Yolda en çok kaç km/sa gidilsin?", "", go, app_road, 60, num=True, hint="Yol %s. 120 ile yaklaşık %s. Sınır yok." % (yol(far * 1000), dur(int(far * 30), True))))
+    set_ui(CityGrid("Şehirden çık: nereye?", speed, None, None, skip=G.city))
+
+
+def at_exit(self):
+    """Arabayla çıkış yolunun sonuna gelindi."""
+    global scene
+    c = self.drive
+    if c is not self.mycar:
+        c.v, c.x, c.ang = 0., WW + 380, math.pi
+        c.y = EY - 24
+        return toast("Çalıntı arabayla şehirden çıkılmaz!", RED)
+    out = getattr(G, "cikis", None)
+    c.v = 0.
+    if not out or out[0] == G.city:
+        c.x, c.y, c.ang = WW + 380, EY - 24, math.pi          # dönüp bekler
+        self.x, self.y = c.x, c.y
+        return app_road()
+    c.x, c.y, c.ang = WW + 380, EY - 24, math.pi
+    G.cikis = G.gps = None
+    self.store_car()
+    scene = Road(*out)
+
+
+# ------------------------------------------------------------------ evin içi
+def tv_paint(s, app, t):
+    """Televizyonun ekranı: s her boyda olabilir."""
+    w, h = s.get_size()
+    k = w / 480
+    q = lambda *a: tuple(int(v * k) for v in a)
+    tx = lambda m, p, z, c=WHITE, b=True, center=True: text(s, m, q(*p), max(6, int(z * k)), c, b, center=center)
+    if app == "ev":
+        for i in range(9):
+            pygame.draw.rect(s, (16 + i * 3, 22 + i * 4, 48 + i * 6), (0, h * i // 9, w, h // 9 + 1))
+        tx("VELA TV", (60, 22), 20, GOLD)
+        tx("%02d:%02d" % (G.time // 60, G.time % 60), (440, 22), 18)
+        tx("Bugün ne izleyelim?", (240, 62), 20)
+        for i, (n, c) in enumerate(TVAPPS):
+            r = pygame.Rect(*q(18 + i % 4 * 113, 92 + i // 4 * 84, 104, 74))
+            pygame.draw.rect(s, c, r, border_radius=int(10 * k))
+            tx(n, (70 + i % 4 * 113, 129 + i // 4 * 84), 17)
+    elif app == "Haberler":
+        s.fill((30, 60, 120))
+        for i in range(12):
+            pygame.draw.circle(s, (44, 84, 156), q(240 + math.cos(t * .2 + i) * 200, 100 + math.sin(i * 2 + t * .2) * 80), int(30 * k))
+        pygame.draw.rect(s, (222, 176, 140), (*q(212, 78), *q(56, 66)), border_radius=int(22 * k))
+        pygame.draw.rect(s, (60, 40, 32), (*q(208, 66), *q(64, 28)), border_radius=int(14 * k))
+        pygame.draw.rect(s, (150, 40, 50), (*q(176, 142), *q(128, 60)), border_radius=int(20 * k))
+        for x in (228, 252):
+            pygame.draw.circle(s, INK, q(x, 108), max(1, int(3 * k)))
+        pygame.draw.ellipse(s, (150, 50, 50), (*q(230, 124), *q(20, 2 + 8 * abs(math.sin(t * 9)))))
+        pygame.draw.rect(s, (90, 60, 44), (*q(100, 192), *q(280, 40)))
+        news = tv_news()
+        pygame.draw.rect(s, (200, 36, 44), (0, h - int(52 * k), w, int(26 * k)))
+        tx("SON DAKİKA  " + news[int(t / 7) % len(news)], (240, 231), 14)
+        pygame.draw.rect(s, (16, 18, 30), (0, h - int(26 * k), w, int(27 * k)))
+        l = "   •   ".join(news)
+        z = max(6, int(13 * k))
+        tw = render(l, z).get_width() + w
+        text(s, l, (w - int(t * 60 * k) % tw, h - int(22 * k)), z, GOLD)
+    elif app == "Hava":
+        snow = is_snow(G.city)
+        s.fill((150, 170, 196) if snow else (86, 160, 226))
+        r = random.Random(G.day * 7 + len(G.city))
+        for d in range(4):
+            x, deg = 66 + d * 116, r.randint(-8, 3) if snow else r.randint(14, 31)
+            wet = r.random() < .4
+            pygame.draw.rect(s, (60, 110, 170), (*q(x - 50, 74), *q(100, 156)), border_radius=int(12 * k))
+            tx(["Bugün", "Yarın", "2 gün", "3 gün"][d], (x, 96), 16)
+            if not wet:
+                pygame.draw.circle(s, GOLD, q(x, 146), int((22 + 2 * math.sin(t * 2 + d)) * k))
+            else:
+                for a, b, c in ((-14, 0, 15), (4, -7, 19), (18, 2, 13)):
+                    pygame.draw.circle(s, WHITE, q(x + a, 142 + b), int(c * k))
+                for i in range(5):
+                    y = 160 + (t * 40 + i * 9) % 26
+                    pygame.draw.circle(s, WHITE if snow else (170, 210, 255), q(x - 18 + i * 9, y), max(1, int(2.4 * k)))
+            tx("%d°" % deg, (x, 208), 24)
+        tx(G.city + " hava durumu", (240, 36), 22)
+    elif app == "Çizgi film":                                # Pamuk ile Işık: kedi fener böceğini kovalar
+        s.fill((255, 214, 150))
+        pygame.draw.circle(s, (255, 244, 200), q(400, 60), int(34 * k))
+        for i in range(7):
+            x = (i * 90 - t * 26) % 630 - 70
+            pygame.draw.ellipse(s, (120, 186, 120), (*q(x, 170), *q(170, 120)))
+        pygame.draw.rect(s, (88, 150, 92), (0, int(222 * k), w, h))
+        for i in range(9):
+            x = (i * 70 - t * 130) % 630 - 60
+            pygame.draw.rect(s, (246, 246, 240), (*q(x, 206), *q(10, 30)))
+        jump = max(0, math.sin(t * 2.4)) * 60
+        cx, cy = 170 + math.sin(t * .8) * 30, 200 - jump
+        for a in (-24, -12, 14, 26):
+            pygame.draw.rect(s, (240, 240, 244), (*q(cx + a + math.sin(t * 14 + a) * 6, cy + 14), *q(7, 20)), border_radius=int(3 * k))
+        pygame.draw.ellipse(s, (250, 250, 252), (*q(cx - 36, cy - 16), *q(74, 38)))
+        pygame.draw.circle(s, (250, 250, 252), q(cx + 42, cy - 22), int(22 * k))
+        for a in (28, 48):
+            pygame.draw.polygon(s, (240, 170, 180), [q(cx + a, cy - 36), q(cx + a + 5, cy - 56), q(cx + a + 11, cy - 36)])
+        for a in (40, 54):
+            pygame.draw.circle(s, INK, q(cx + a, cy - 24), max(1, int(3 * k)))
+        pygame.draw.lines(s, (250, 250, 252), False, [q(cx - 34 - i * 7, cy - 4 - math.sin(t * 6 + i * .7) * i * 3) for i in range(8)], max(2, int(8 * k)))
+        fx, fy = 330 + math.sin(t * 1.3) * 60, 120 + math.sin(t * 3.1) * 40
+        pygame.draw.circle(s, (255, 236, 120), q(fx, fy), int((16 + 4 * math.sin(t * 9)) * k))
+        pygame.draw.circle(s, (120, 80, 40), q(fx, fy), int(6 * k))
+        tx("Pamuk ile Işık", (90, 20), 16, INK)
+    elif app == "Tren kanalı":
+        n = 1 if G.time < 360 or G.time > 1200 else 0
+        s.fill((20, 26, 60) if n else (150, 206, 240))
+        pygame.draw.circle(s, (240, 240, 220) if n else (255, 236, 140), q(390, 50), int(22 * k))
+        for sp, y, c, r in ((14, 150, (110, 140, 150), 90), (40, 180, (90, 150, 100), 70)):
+            for i in range(6):
+                pygame.draw.circle(s, tuple(v // 3 for v in c) if n else c, q((i * 130 - t * sp) % 780 - 130, y + 60), int(r * k))
+        pygame.draw.rect(s, (90, 84, 76), (0, int(224 * k), w, h))
+        for i in range(24):
+            pygame.draw.rect(s, (60, 48, 40), (*q((i * 24 - t * 260) % 576 - 40, 236), *q(12, 8)))
+        for i in range(4):
+            x = 20 + i * 112 + math.sin(t * 11 + i) * .8
+            pygame.draw.rect(s, (236, 240, 246), (*q(x, 166), *q(108, 58)), border_radius=int((16 if i == 3 else 5) * k))
+            pygame.draw.rect(s, (200, 50, 50), (*q(x, 206), *q(108, 8)))
+            for j in range(4):
+                pygame.draw.rect(s, (255, 226, 140) if n else (70, 100, 130), (*q(x + 8 + j * 25, 178), *q(19, 18)))
+        tx("Kabin kamerası: %s hattı" % G.city, (240, 24), 16)
+    elif app == "Akvaryum":
+        for i in range(10):
+            pygame.draw.rect(s, (8, 70 - i * 4, 130 - i * 7), (0, h * i // 10, w, h // 10 + 1))
+        for i in range(9):
+            pygame.draw.lines(s, (40, 150, 90), False, [q(30 + i * 54 + math.sin(t + i + j * .6) * j * 2, 270 - j * 14) for j in range(7)], max(2, int(6 * k)))
+        for i in range(8):
+            d = 1 if i % 2 else -1
+            x, y = (i * 83 + d * t * (22 + i * 5)) % 560 - 40, 50 + i * 24 + math.sin(t * 1.6 + i) * 9
+            c = [(255, 140, 50), (250, 220, 80), (240, 90, 120), (120, 210, 240)][i % 4]
+            pygame.draw.ellipse(s, c, (*q(x - 18, y - 9), *q(36, 18)))
+            pygame.draw.polygon(s, c, [q(x - d * 15, y), q(x - d * 30, y - 10), q(x - d * 30, y + 10)])
+            pygame.draw.circle(s, INK, q(x + d * 10, y - 2), max(1, int(2 * k)))
+        for i in range(14):
+            pygame.draw.circle(s, (170, 220, 250), q(i * 37 % 470, 270 - (t * 30 + i * 41) % 280), max(1, int((2 + i % 3) * k)), 1)
+    elif app == "Müzik":
+        s.fill((24, 14, 40))
+        for i in range(24):
+            v = abs(math.sin(t * (2 + i % 5 * .7) + i)) * (.5 + .5 * abs(math.sin(t * 4)))
+            pygame.draw.rect(s, (255, 90 + i * 6, 120 + i * 4), (*q(12 + i * 19, 220 - v * 150), *q(14, v * 150 + 4)))
+        tx("Lumadoma Geceleri", (240, 34), 20)
+
+
+TVAPPS = [("Haberler", (180, 50, 60)), ("Hava", (50, 130, 200)), ("Çizgi film", (240, 150, 60)), ("Tren kanalı", (60, 120, 90)),
+          ("Akvaryum", (20, 100, 150)), ("Müzik", (140, 70, 160)), ("Konsol", (70, 80, 110)), ("Kapat", (90, 90, 100))]
+_news = [None, []]
+
+
+def tv_news():
+    """Haberler oyunun içinden gelir."""
+    key = (G.day, G.city, int(time.time() // 60))
+    if _news[0] != key:
+        r = random.Random(G.day)
+        c = r.choice([q for q in TURKIYE if q != G.city])
+        a, b, _ = seferler("tren", G.city, c)[0]
+        _news[:] = [key, ["%s treni saat %s'de kalkıyor" % (c, saat(b)), "%s sokaklarında trafik akıcı" % G.city, "2. El'de bugün %d yeni ilan var" % len(G.listings),
+                          "Bir kedi %s istasyonunda uyuyakaldı" % r.choice(TURKIYE), "Bugün %d. gün, hava %s" % (G.day, "karlı" if is_snow(G.city) else "güzel")]]
+    return _news[1]
+
+
+def tv_song():
+    if "sarki" not in SND:
+        n = [523, 659, 784, 659, 587, 698, 880, 698, 494, 587, 784, 587, 523, 659, 523, 392]
+        SND["sarki"] = tone([(f, .22) for f in n], .10)
+    if SES.ON[0] and SND["sarki"]:
+        SND["sarki"].play(loops=7)
+
+
+class SmartTV:
+    """Koltuktan izlenen akıllı televizyon."""
+
+    def __init__(self, house):
+        self.h, self.t = house, 0.
+        self.s = pygame.Surface((480, 270))
+
+    def box(self):
+        w = min(W - 60, int((H - 90) * 16 / 9))
+        return pygame.Rect(W // 2 - w // 2, 34, w, w * 9 // 16)
+
+    def tiles(self):
+        r = self.box()
+        k = r.w / 480
+        for i, (n, _) in enumerate(TVAPPS):
+            yield n, pygame.Rect(r.x + (18 + i % 4 * 113) * k, r.y + (92 + i // 4 * 84) * k, 104 * k, 74 * k)
+
+    def show(self, app):
+        play("ok")
+        if SND.get("sarki"):
+            SND["sarki"].stop()
+        if app == "Konsol":
+            return play_console(lambda: set_ui(self))
+        if app == "Kapat":
+            self.h.tv = None
+            return set_ui(None)
+        self.h.tv = app
+        if app == "Müzik":
+            tv_song()
+
+    def event(self, e):
+        home = self.h.tv == "ev"
+        if e.type == pygame.KEYDOWN and e.key in (pygame.K_ESCAPE, pygame.K_e):
+            if home:
+                set_ui(None)
+            else:
+                self.show("ev")
+        elif e.type == pygame.KEYDOWN and home and pygame.K_1 <= e.key <= pygame.K_8:
+            self.show(TVAPPS[e.key - pygame.K_1][0])
+        elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
+            if not self.box().collidepoint(e.pos):
+                return set_ui(None)
+            if not home:
+                return self.show("ev")
+            for n, r in self.tiles():
+                if r.collidepoint(e.pos):
+                    return self.show(n)
+
+    def update(self, dt):
+        self.t += dt
+        self.h.clk += dt
+
+    def draw(self, s):
+        r = self.box()
+        pygame.draw.rect(s, (10, 10, 12), r.inflate(20, 20), border_radius=10)
+        tv_paint(self.s, self.h.tv or "ev", self.h.clk)
+        s.blit(pygame.transform.smoothscale(self.s, r.size), r)
+        text(s, ("Bir kanala dokun, kapatmak için dışına dokun" if self.h.tv == "ev" else "Ana ekran için ekrana dokun") if TOUCHY else
+             ("Kanalı tıkla ya da 1-8, ESC: koltuktan kalk" if self.h.tv == "ev" else "ESC: ana ekran"), (W // 2, 11), 15, WHITE, center=True)
+
+
+def play_console(back=None):
+    own = [c for c in CONSOLES if any(i["ad"] == c for i in G.items)]
+    if not own:
+        return toast("Konsolun yok. Telefondan 2. El'e bak!", GOLD)
+    set_ui(Menu("Hangi konsol?", [(n, (lambda n=n: set_ui(ConsoleGame(n)))) for n in own] + [("Vazgeç", back)]))
+
+
+KIYAFET = [(255, 140, 40), (200, 60, 60), (70, 130, 210), (80, 170, 100), (236, 236, 240), (50, 54, 66), (150, 90, 190), (240, 200, 70)]
+
+
+def dress():
+    global MYPAL
+    MYPAL = make_pal((KIYAFET[getattr(G, "kiyafet", 0) % len(KIYAFET)], MYLOOK[1], MYLOOK[2]), (46, 60, 104), (240, 240, 242))
+
+
+class House:
+    """Kendi evin: altta salon ve mutfak, üstte yatak odası."""
+    a = {}
+
+    def __init__(self):
+        G.home = G.city
+        self.x, self.y, self.f = 120., E3D.Z - 30., 0        # f: 0 alt kat, 1 merdiven, 2 üst kat
+        self.ang, self.walk, self.v, self.amp = -math.pi / 2, 0., 0., 0.
+        self.t = self.clk = self.last = 0.
+        self.sit, self.tv = False, "ev"
+        self.floor = 0.
+        if not getattr(G, "hediye", False):
+            G.hediye = True
+            if not any(i["ad"] == "PS1" for i in G.items):
+                G.items.append(dict(ad="PS1", tur="esya", cond=90, calinti=False))
+                toast("Ev hediyen: televizyonun altında bir PS1 var!", GOLD)
+        self.load()
+        CAM.yaw, CAM.pitch = -math.pi / 2, .18
+
+    def load(self):
+        own = tuple(sorted({i["ad"] for i in G.items if i["tur"] == "esya"}, key=lambda n: list(GOODS).index(n)))
+        self.key = own
+        if House.a.get("key") != own:
+            loading("Evin hazırlanıyor...")
+            for q in ("mesh", "tv"):
+                if q in House.a:
+                    House.a[q].free()
+            House.a.update(key=own, mesh=E3D.house_mesh(own, is_snow(G.city)), tv=E3D.tv_quad("LED televizyon" in own))
+            R.bound = None
+
+    def height(self, x):
+        return {0: 0., 2: float(E3D.FH)}.get(self.f, E3D.FH * clamp((E3D.ST[1] - x) / (E3D.ST[1] - E3D.ST[0]), 0, 1))
+
+    def step(self, x, z):
+        """(x, z)'ye gidebiliyorsa yeni kat, gidemiyorsa None."""
+        a, b, c, d = E3D.ST
+        if not (7 < x < E3D.X - 7 and 7 < z < E3D.Z - 7):
+            return None
+        if self.f == 1:
+            if not c + 5 < z < d - 4:
+                return None
+            return 0 if x > b else 2 if x < a else 1
+        ins = a <= x <= b and c - 8 <= z <= d + 5
+        if ins:
+            if c + 5 < z < d - 4 and (self.x > b if self.f == 0 else self.x < a):
+                return 1
+            return None
+        for q in E3D.DOWN if self.f == 0 else E3D.UP:
+            if q[0] - 4 < x < q[2] + 4 and q[1] - 4 < z < q[3] + 4:
+                return None
+        return self.f
+
+    def near(self):
+        x, z = self.x, self.y
+        at = lambda px, pz, r: dist((x, z), (px, pz)) < r
+        if self.f == 0:
+            if at(120, E3D.Z - 8, 26):
+                return "Dışarı çık", self.leave
+            if at(54, 92, 34) or at(22, 92, 26):
+                return "Televizyon izle", lambda: self.watch()
+            if at(232, 114, 24):
+                return "Buzdolabı", self.fridge
+            if at(44, 20, 24):
+                return "Kitap oku", lambda: toast("%s  =  %s" % random.choice(TALK), GOLD)
+        elif self.f == 2:
+            if at(40, 100, 44):
+                return "Yat, uyu ve kaydet", self.sleep
+            if at(56, 160, 28):
+                return "Kıyafet değiştir", self.wear
+            if at(222, 98, 34):
+                return "Bilgisayar", self.pc
+        return None
+
+    def watch(self):
+        self.tv = self.tv or "ev"
+        self.sit = True
+        self.x, self.y, self.ang = 53., 92., math.pi
+        self.v = self.amp = 0.
+        CAM.yaw = math.pi
+        CAM.pitch = .02
+        set_ui(SmartTV(self))
+
+    def fridge(self):
+        def eat(n):
+            consume(n)
+            self.fridge()
+        set_ui(Menu("Buzdolabı", [(n, (lambda n=n: eat(n))) for n in ("Su", "Elma", "Sandviç", "Pasta dilimi", "Çay")] + [("Kapat", None)], "Evdeki yemek ücretsiz."))
+
+    def sleep(self):
+        if G.stars:
+            return toast("Polis peşindeyken uyuyamazsın!", RED)
+        G.energy, G.hp = 100., min(100, G.hp + 40)
+        G.time += 480
+        play("tren")
+        save_game(True)
+        toast("8 saat uyudun, oyun kaydedildi.", GREEN)
+
+    def wear(self):
+        G.kiyafet = (getattr(G, "kiyafet", 0) + 1) % len(KIYAFET)
+        dress()
+        play("ok")
+        CAM.first = False
+
+    def pc(self):
+        set_ui(Menu("Bilgisayar", [("Oyun oyna", lambda: set_ui(ConsoleGame("PS4"))), ("2. El alışveriş", app_market), ("Telefon sipariş et", app_tel), ("Kapat", None)], "Ne yapalım?"))
+
+    def leave(self):
+        global scene
+        if SND.get("sarki"):
+            SND["sarki"].stop()
+        scene = City()
+
+    def event(self, e):
+        if e.type == pygame.MOUSEMOTION:
+            CAM.mouse(e.rel)
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_e:
+            n = self.near()
+            if n:
+                n[1]()
+
+    def update(self, dt):
+        self.t += dt
+        self.clk += dt
+        self.sit = False
+        CAM.keys(dt)
+        k = KEYS()
+        a = CAM.move()
+        top = (RUN if k[pygame.K_LSHIFT] or k[pygame.K_RSHIFT] else WALK * 1.25) if a is not None else 0
+        self.v += (top - self.v) * min(1, dt * 9)
+        if a is not None:
+            self.ang = turn(self.ang, a, dt * 11)
+        elif self.v < 1:
+            self.v = 0
+        dx, dz = math.cos(self.ang) * self.v * dt, math.sin(self.ang) * self.v * dt
+        for ax, az in ((dx, 0.), (0., dz)):                   # önce x, sonra z: duvar boyunca kayar
+            x, z = self.x + ax, self.y + az
+            f = self.step(x, z)
+            if f is not None:
+                self.f, self.x, self.y = f, x, z
+        self.floor += (self.height(self.x) - self.floor) * min(1, dt * 14)
+        self.amp = clamp(self.v / RUN, 0, 1) ** .7
+        self.walk += dt * self.v * (.30 if self.v < 60 else .20)
+
+    def draw3d(self):
+        env = E3.Env(G.time, indoor=True)
+        fl = self.floor
+        U = E3D.FH
+
+        def ok(x, h, z):
+            if not (5 < x < E3D.X - 5 and 5 < z < E3D.Z - 5):
+                return False
+            hole = E3D.ST[0] + 3 < x < E3D.ST[1] - 3 and 3 < z < E3D.ST[3] - 3
+            if self.f == 1:
+                return h > 3 and h < 2 * U - 5 and (hole or abs(h - U + 1.5) > 6) and (h > U) == (fl + 22 > U)
+            return fl + 3 < h < fl + U - 6
+        first, CAM.first = CAM.first, CAM.first or self.sit
+        cam, look = CAM.place(self.x, fl + (17 if self.sit else 22.5), self.y, 40, ok)
+        CAM.first = first
+        R.begin(cam, look, 66, env, (2500, 6000), self.t)
+        R.draw_sky()
+        R.mesh(House.a["mesh"])
+        app = self.tv or "kapali"
+        if "tex" not in House.a or self.clk - self.last > .12 or self.last > self.clk:
+            self.last = self.clk
+            s = pygame.Surface((256, 144))
+            tv_paint(s, app, self.clk)
+            if "tex" in House.a:
+                E3.glDeleteTextures([House.a["tex"]])
+            House.a["tex"] = E3.texture(s, False, alpha=False)
+        R.textured(House.a["tv"], House.a["tex"])
+        if not (self.sit or CAM.first):
+            R.shadows([(self.x, fl + .8, self.y, 7, 7, 0)])
+            R.person(0, MYPAL, self.x, fl, self.y, self.ang, self.walk, self.amp)
+
+    def draw(self, s):
+        draw_stats(s, self.v * KMH)
+        n = self.near()
+        if n and not ui:
+            prompt(s, "[E] " + n[0])
+        phone_peek(s)
 
 
 # ------------------------------------------------------------------ gemi yolculuğu
@@ -4374,8 +5274,8 @@ class Road:
     LANES = (30., 78.)
     m = {}
 
-    def __init__(self, to, top):
-        self.to, self.top = to, float(top)
+    def __init__(self, to, top, taxi=False):
+        self.to, self.top, self.taxi = to, float(top), taxi
         self.f = .8 * max(1., math.log10(max(10., self.top)) / 9)
         self.v = self.d = self.clk = self.hit = self.side = 0.
         self.z = 78.
@@ -4383,7 +5283,9 @@ class Road:
         self.auto = False
         self.lever = 0
         q = CARS[G.car["ad"]]
-        self.model, self.col = q[4], q[3]
+        self.model, self.col, self.extra = q[4], q[3], ""
+        if taxi:                                             # yolcusun: taksici sürer
+            self.model, self.col, self.extra, self.auto = "sedan", Taxi.COL, "taksi", True
         self.cars = []
         for _ in range(9 if self.top <= 1000 else 0):          # çok hızlıysa önün boş
             self.spawn(random.uniform(300, 5200), 1)
@@ -4403,7 +5305,7 @@ class Road:
             gan, sg = G3.gantry_mesh(at, a, p or "Şehir merkezi")
             Road.m = dict(key=self.key, to=to, road=G3.road_mesh(*self.key), gan=gan, sign=sg, tex=E3.texture(at.s))
             R.bound = None
-        toast(ROADTIP, GOLD)
+        toast("Taksici: Arkana yaslan, %s yolundayız." % to if taxi else ROADTIP, GOLD)
 
     def spawn(self, x, way):
         """way 1: bizim yön, -1: karşı yön."""
@@ -4414,12 +5316,12 @@ class Road:
             CAM.mouse(e.rel)
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_h:
             play("korna")
-        elif e.type == pygame.KEYDOWN and e.key == pygame.K_c:
+        elif e.type == pygame.KEYDOWN and e.key == pygame.K_c and not self.taxi:
             self.auto = not self.auto
             play("ok")
             toast("Otomatik sürüş açık: araba kendisi gidiyor." if self.auto else "Otomatik sürüş kapandı.", GREEN)
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_b:
-            set_ui(Menu("Yolculuğu bırakalım mı?", [("Sürmeye devam", None), ("Geri dön: " + G.city, lambda: self.leave(False))], "Kalan yol: %s" % yol(max(0, self.end - self.d) / 14)))
+            set_ui(Menu("Yolculuğu bırakalım mı?", [("Yola devam", None), ("Geri dön: " + G.city, lambda: self.leave(False))], "Kalan yol: %s" % yol(max(0, self.end - self.d) / 14)))
 
     def leave(self, arrived):
         global scene
@@ -4428,11 +5330,20 @@ class Road:
             G.gps = G.task = None
             G.time += 60
         G.stars = G.dirty = 0
-        G.car.update(city=G.city, x=None, y=None, yer="market")
-        scene = City()
-        b = scene.find("market")
-        scene.drive = scene.mycar
-        scene.teleport(b["door"], b)
+        if self.taxi:                                        # taksi şehre girip istasyona bırakır
+            scene = City()
+            b = scene.find("istasyon")
+            c = scene.cab = scene.ride = Taxi(scene, (PLACES["istasyon"][0], b["door"], True))
+            c.state, c.x, c.y = "git", WW + 420, EY - 24
+            c.go(lanes([(WW + 420, EY)] + route(node(NX, NY // 2), b["door"])))
+            c.pts, c.ang = c.pts[1:], math.pi
+            scene.x, scene.y = c.x, c.y
+        else:                                                # kendi arabanla çıkış yolundan girersin
+            G.car.update(city=G.city, x=WW + 420, y=EY - 24, ang=math.pi)
+            scene = City()
+            scene.drive = scene.mycar
+            scene.x, scene.y = scene.mycar.x, scene.mycar.y
+        CAM.yaw, CAM.pitch = math.pi, .24
         play("bilet")
         if arrived:
             geldin()
@@ -4463,6 +5374,8 @@ class Road:
         if TOUCHY and TOUCH.stick:
             dx = TOUCH.stick[0]
         self.lever = (k[pygame.K_w] or k[pygame.K_UP]) - (k[pygame.K_s] or k[pygame.K_DOWN] or k[pygame.K_SPACE])
+        if self.taxi:
+            dx = self.lever = 0
         if self.auto:
             if self.lever < 0:
                 self.auto = False
@@ -4539,13 +5452,13 @@ class Road:
                 if abs(x) < 1500:
                     sh.append((x, .3, z, 38, 17, 0))
         if not CAM.first:
-            R.mesh(R.car(self.model, ""), 0, 0, self.z, math.atan2(self.side, max(150., self.v / KMH)), [q / 255 for q in self.col])
+            R.mesh(R.car(self.model, self.extra), 0, 0, self.z, math.atan2(self.side, max(150., self.v / KMH)), [q / 255 for q in self.col])
         R.shadows(sh)
 
     def draw(self, s):
         panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
         text(s, "%s > %s" % (G.city, self.to), (24, 5), 20, GOLD, True)
-        text(s, "Arabayla" + (", otomatik sürüş" if self.auto else "") + ("" if TOUCHY else "   W gaz, S fren, A/D şerit, C otomatik, H korna, B bırak"), (24, 33), 14, GREY)
+        text(s, "Taksiyle" if self.taxi else "Arabayla" + (", otomatik sürüş" if self.auto else "") + ("" if TOUCHY else "   W gaz, S fren, A/D şerit, C otomatik, H korna, B bırak"), (24, 33), 14, GREY)
         left = max(0, self.end - self.d) / 14
         text(s, "Kalan " + yol(left), (W // 2 + 90, 30), 24, WHITE, True, center=True)
         text(s, nokta(self.v) + " km/sa", (W - 24, 5), 22, WHITE, True, right=True)
@@ -4555,29 +5468,6 @@ class Road:
         pygame.draw.rect(s, (70, 74, 95), (0, 58, W, 5))
         pygame.draw.rect(s, GOLD, (0, 58, W * clamp(self.d / self.end, 0, 1), 5))
         phone_peek(s)
-
-
-def app_road():
-    """Arabayla başka şehre ya da ilçeye."""
-    if isinstance(scene, (Train, Cab, Jet, Road)):
-        return toast("Önce yolculuğun bitsin.", RED)
-    if not isinstance(scene, City):
-        return toast("Önce dışarı çık, araban sokakta.", RED)
-    if G.car["city"] != G.city:
-        return phone_menu("Arabayla yol", [], "Araban burada değil, %s şehrinde.\n\nGaleriden yeni araba alabilir ya da trenle gidebilirsin." % G.car["city"])
-
-    def speed(c):
-        def go(v):
-            global scene
-            v = int(v or 0)
-            if v < 20:
-                toast("Hız en az 20 km/sa olmalı.", RED)
-                return speed(c)
-            scene.store_car()
-            scene = Road(c, v)
-        far = km(G.city, c)
-        set_ui(TextInput("Araban en çok kaç km/sa gitsin?", "", go, app_road, 60, num=True, hint="Yol %s. 120 ile yaklaşık %s. Sınır yok." % (yol(far * 1000), dur(int(far * 30), True))))
-    set_ui(CityGrid("Arabayla nereye?", speed, None, None, skip=G.city))
 
 
 # ------------------------------------------------------------------ çok oyunculu
@@ -4845,8 +5735,8 @@ def mp_key():
 def mp_mine():
     """Kendi durumum."""
     s, d = scene, dict(yer=mp_key(), k=0)
-    if isinstance(s, City) and s.drive:
-        c = s.drive
+    if isinstance(s, City) and (s.drive or s.ride):
+        c = s.drive or s.ride
         d.update(x=round(c.x, 1), y=round(c.y, 1), a=round(c.ang, 3), car=c.model, col=list(c.color))
     elif isinstance(s, Train):
         p = s.sit or (s.x, s.z)
@@ -5063,6 +5953,8 @@ def settings_menu():
         settings_menu()
 
     set_ui(Menu("Ayarlar", [("Açlık ve enerji", lambda: flip(NEEDS), "Açık" if NEEDS[0] else "Kapalı"),
+                            ("Polis", lambda: flip(POLIS), "Açık" if POLIS[0] else "Kapalı"),
+                            ("Can", lambda: flip(CAN), "Açık" if CAN[0] else "Kapalı (yaralanmazsın)"),
                             ("Para", lambda: flip(MONEY), "Açık" if MONEY[0] else "Kapalı (ücretsiz)"),
                             ("Grafik", lambda: flip(QUALITY), "Yüksek" if QUALITY[0] else "Düşük (hızlı)"),
                             ("Sesler", lambda: flip(SES.ON), "Açık" if SES.ON[0] else "Kapalı"),

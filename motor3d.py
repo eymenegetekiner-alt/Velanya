@@ -567,6 +567,12 @@ def car_mesh(kind, extra=""):
         m.box(-.34, roof + .08, .06, -.11, roof + .20, tw * .9, (50, 100, 245), SIREN_B)
         for z in (-1, 1):
             m.box(-1.3, base + .34, z * w - .012, 1.0, base + .52, z * w + .012, (35, 70, 160))
+    if extra == "taksi":
+        m.box(-.42, roof + .03, -.34, -.16, roof + .24, .34, (255, 250, 230), LAMP)
+        m.box(-.44, roof + .03, -.36, -.14, roof + .08, .36, (30, 30, 34))
+        for z in (-1, 1):
+            for q in range(10):
+                m.box(-1.3 + q * .24, base + .36 + q % 2 * .1, z * w - .014, -1.18 + q * .24, base + .46 + q % 2 * .1, z * w + .014, (24, 24, 28))
     return m.upload()
 
 
@@ -985,8 +991,10 @@ def shop(m, t, atlas, kd, r, name, color, rnd, inner):
 
 def city_meshes(lay, atlas):
     """Döner: (blok parçaları listesi, sabit renkli ağ, tabela ağı)."""
+    import ev3d
     m, t = Mesh(), Mesh()
     TR[0] = lay["tr"]
+    ez = lay["exit"]
     parts = []
     rnd = random.Random(lay["name"] + "3d")
     snow = lay["snow"]
@@ -1001,7 +1009,9 @@ def city_meshes(lay, atlas):
         for b in bk["b"]:
             r = b["rect"]
             q = (r.x, r.y, r.right, r.bottom)
-            if b["type"] == "konut":
+            if "kat" in b:
+                ev3d.apartment(m, q, b["wall"], b["kat"], rnd)
+            elif b["type"] == "konut":
                 house(m, q, b["wall"], b["roof"], rnd)
             elif b["type"] == "ev":
                 house(m, (r.x + 30, r.y, r.right - 30, r.bottom), (246, 232, 210), (214, 96, 52), rnd, big=True)
@@ -1056,29 +1066,32 @@ def city_meshes(lay, atlas):
         m.loft([(2, x0 + 34, z0 + BL - 4.5, 1.8, 1.8), (9, x0 + 34, z0 + BL - 4.5, 1.6, 1.6), (11, x0 + 34, z0 + BL - 4.5, .5, .5)], 8, (215, 50, 45), METAL)
         bench(m, x0 + 24, z0 + 100, -math.pi / 2 + math.pi)
         parts.append((x0 + 150, z0 + 150, st, m.n - st))
-    st = m.n
     for i in range(1, lay["nx"]):                                  # trafik ışıkları
         for j in range(1, lay["ny"]):
             cx, cz = 55 + i * 410, 55 + j * 410
+            st = m.n
             for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 traffic_light(m, cx - a * 60 - b * 60, cz - b * 60 + a * 60, math.atan2(-b, -a), 0 if a else 1)
-    parts.append((None, None, st, m.n - st))
+            parts.append((cx, cz, st, m.n - st))
     # rıhtım duvarı, deniz, ufuktaki adalar
     st = m.n
     ww, wh = lay["w"], lay["h"]
-    for q in ((-14, -14, ww + 14, 0), (-14, wh, ww + 14, wh + 14), (-14, 0, 0, wh), (ww, 0, ww + 14, wh)):
+    for q in ((-14, -14, ww + 14, 0), (-14, wh, ww + 14, wh + 14), (-14, 0, 0, wh), (ww, 0, ww + 14, ez - 56), (ww, ez + 56, ww + 14, wh)):
         m.box(q[0], -40, q[1], q[2], 3, q[3], (176, 172, 164))
     for q in range(0, int(ww), 60):
         for z in (-7, wh + 7):
             m.cyl(q, z, .8, 3, 16, (235, 235, 238), METAL, 5)
     for q in range(0, int(wh), 60):
         for x in (-7, ww + 7):
+            if x > 0 and abs(q - ez) < 62:
+                continue
             m.cyl(x, q, .8, 3, 16, (235, 235, 238), METAL, 5)
     for h in (9, 15):
         for z in (-7, wh + 7):
             m.box(-7, h, z - .4, ww + 7, h + .9, z + .4, (235, 235, 238), METAL)
-        for x in (-7, ww + 7):
-            m.box(x - .4, h, -7, x + .4, h + .9, wh + 7, (235, 235, 238), METAL)
+        for x, z0, z1 in ((-7, -7, wh + 7), (ww + 7, -7, ez - 58), (ww + 7, ez + 58, wh + 7)):
+            m.box(x - .4, h, z0, x + .4, h + .9, z1, (235, 235, 238), METAL)
+    ev3d.exit_road(m, t, atlas.add("ŞEHİR ÇIKIŞI", "Otoyol", (20, 110, 70)), ww, ez, lay["coast"], snow)
     S = 9000
     if lay["coast"]:
         m.quad((-S, -14, -S), (ww + S, -14, -S), (ww + S, -14, wh + S), (-S, -14, wh + S), (0, 1, 0), (44, 112, 150), WATER)
@@ -1086,12 +1099,12 @@ def city_meshes(lay, atlas):
         m.quad((-S, -2, -S), (ww + S, -2, -S), (ww + S, -2, wh + S), (-S, -2, wh + S), (0, 1, 0), lay["grass"])
         for q in range(120):
             a, k = rnd.uniform(0, TAU), rnd.uniform(1.04, 1.75)
-            x, z = ww / 2 + math.cos(a) * ww * .72 * k, wh / 2 + math.sin(a) * wh * .74 * k
-            if not (-60 < x < ww + 60 and -60 < z < wh + 60):
+            x, z = ww / 2 + math.cos(a) * ww * .74 * k, wh / 2 + math.sin(a) * wh * .74 * k
+            if not (-60 < x < ww + 60 and -60 < z < wh + 60) and not (x > ww and abs(z - ez) < 130):
                 tree(m, x, z, rnd, snow, rnd.random() < .3, rnd.uniform(1., 1.7))
     for q in range(26):
         a = q * TAU / 26
-        R = rnd.uniform(4200, 5200)
+        R = rnd.uniform(5000, 6000)
         x, z = ww / 2 + math.cos(a) * R, wh / 2 + math.sin(a) * R
         hh, rr = rnd.uniform(200, 620), rnd.uniform(500, 900)
         cc = (225, 232, 240) if snow else rnd.choice([(96, 138, 96), (110, 144, 100), (120, 134, 120)])
