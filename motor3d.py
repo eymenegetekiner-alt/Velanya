@@ -1407,11 +1407,11 @@ def scenery_mesh(snow, lake, evs):
     return m.upload()
 
 
-def switch_mesh():
+def switch_mesh(back=False):
     """Makas: soldaki raydan (z=0) sağdaki raya (z=58) geçen kavisli ray, 1200 birim."""
     m = Mesh()
     n = 40
-    f = lambda t: 58 * t * t * (3 - 2 * t)
+    f = lambda t: 58 * ((1 - t * t * (3 - 2 * t)) if back else t * t * (3 - 2 * t))
     for i in range(n):
         a, b = i / n, (i + 1) / n
         x0, x1, z0, z1 = a * 1200, b * 1200, f(a), f(b)
@@ -1419,8 +1419,9 @@ def switch_mesh():
             m.quad((x0, -14.6, z0 + q - .9), (x1, -14.6, z1 + q - .9), (x1, -14.6, z1 + q + .9), (x0, -14.6, z0 + q + .9), (0, 1, 0), (214, 218, 226), METAL)
             m.quad((x0, -18, z0 + q - .9), (x1, -18, z1 + q - .9), (x1, -14.6, z1 + q - .9), (x0, -14.6, z0 + q - .9), (0, 0, -1), (150, 154, 162), METAL)
         m.box(x0 + 4, -18, z0 - 18, x0 + 12, -16.2, z0 + 18, (116, 90, 68), WOOD)
-    m.box(-8, -18, -34, -4, 26, -30, (60, 64, 72), METAL)          # makas işareti
-    m.box(-9, 16, -38, -3, 30, -26, (40, 190, 90), LAMP, True)
+    q = 124 if back else 0                                         # makas işareti
+    m.box(-8, -18, -34 + q, -4, 26, -30 + q, (60, 64, 72), METAL)
+    m.box(-9, 16, -38 + q, -3, 30, -26 + q, (40, 190, 90), LAMP, True)
     return m.upload()
 
 

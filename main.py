@@ -1040,7 +1040,7 @@ class Touch:
         n = S.near() if hasattr(S, "near") else None
         if isinstance(S, Cab):
             out += [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
-                    ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE), *([("BİTİR", W - 126, 100, 34, pygame.K_b, False, (200, 120, 60))] if S.to else [] if S.turn is not None else [("SAĞA DÖN", rx - 128, by - 116, 50, pygame.K_d, False, GOLD)]), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
+                    ("KORNA", rx - 128, by, 44, pygame.K_h, False, BLUE), ("BİTİR", W - 126, 100, 34, pygame.K_b, False, (200, 120, 60)), *([] if S.to or S.moving() else [("SOLA DÖN" if S.sag else "SAĞA DÖN", rx - 150, by - 122, 48, pygame.K_a if S.sag else pygame.K_d, False, GOLD)]), ("MENÜ", W - 46, 100, 34, pygame.K_ESCAPE, False, GREY)]
             return out
         if isinstance(S, Jet):
             return [("GAZ", rx, by - 130, 56, pygame.K_w, True, GREEN), ("FREN", rx, by, 56, pygame.K_s, True, RED),
@@ -2394,7 +2394,7 @@ def draw_ticket(s, x, y, t, stamp=False):
     text(s, "UÇAK BİLETİ" if t.get("tur") == "ucak" else "HIZLI TREN BİLETİ" if t["hizli"] else "TREN BİLETİ", (r.x + 10, r.y + 3), 14, WHITE, True)
     text(s, "%s > %s" % (t["from"], t["to"]), (r.x + 10, r.y + 32), 15, INK, True)
     text(s, "Süre: %s" % dur(t["sure"], t["sure"] >= 3600), (r.x + 10, r.y + 54), 14, INK)
-    text(s, "Koltuk %s, %d km/sa" % (t["koltuk"], t.get("hiz", 140)), (r.x + 10, r.y + 72), 13, (110, 100, 80))
+    text(s, "Koltuk %s, %s km/sa" % (t["koltuk"], nokta(t.get("hiz", 140)) if t.get("hiz", 140) < 1e9 else kisa(t["hiz"])), (r.x + 10, r.y + 72), 13, (110, 100, 80))
     if t.get("kalkis"):
         text(s, saat(t["kalkis"]), (r.right - 8, r.y + 3), 15, WHITE, True, right=True)
     if stamp:
@@ -2419,7 +2419,7 @@ def countdown(sec):
 class TimePicker:
     """Yolculuğun gerçek süresi (gün, saat, dakika, saniye) ve trenin hızı. only_speed: sadece hız."""
 
-    def __init__(self, title, done, back, speed, only_speed=False, top=10 ** 12 - 1):
+    def __init__(self, title, done, back, speed, only_speed=False, top=10 ** 60 - 1):
         self.title, self.done, self.back, self.only = title, done, back, only_speed
         self.NAMES, self.MAXI, self.v = ["gün", "saat", "dakika", "saniye", "km/sa"], [30, 23, 59, 59, top], [0, 0, 0, 0, speed]
         if only_speed:
@@ -2525,7 +2525,7 @@ class TimePicker:
         for i in range(self.n):
             c = self.col(i)
             pygame.draw.rect(s, (74, 88, 135) if i == self.i else (44, 51, 78), c, border_radius=10)
-            l, size = ("%d" if self.MAXI[i] >= 999 else "%02d") % self.v[i], 38
+            l, size = "%02d" % self.v[i] if self.MAXI[i] < 999 else str(self.v[i]) if self.v[i] < 10 ** 13 else kisa(self.v[i]), 38
             while size > 9 and font(size, True).size(l)[0] > c.w - 10:
                 size -= 1
             text(s, l, (c.centerx, c.y + 28), size, WHITE, True, center=True)
@@ -2551,11 +2551,16 @@ def go_station(arrived=False):
 
 def nokta(n):
     """474758658 -> 474.758.658"""
+    if n >= 1e15:
+        return kisa(n)
     return "{:,}".format(int(n)).replace(",", ".")
 
 
 def kisa(n):
     """Göstergeye sığan kısa sayı."""
+    if n >= 1e15:                                            # çok büyükse 4,7×10^20 gibi
+        a, b = ("%.1e" % n).split("e+")
+        return "%s×10^%d" % (a.replace(".", ","), int(b))
     for k, a in ((1e12, " tr"), (1e9, " mr"), (1e6, " mn"), (1e4, " bin")):
         if n >= k:
             return "%.3g%s" % (n / (1e3 if a == " bin" else k), a)
@@ -2584,7 +2589,7 @@ def drive_train():
         scene = Cab(v, to, gap)
 
     def speed(to, gap):
-        set_ui(TextInput("Tren en çok kaç km/sa gitsin?", "", lambda v: go(to, gap, v), lambda: stops(to), 15, num=True, hint="Sınır yok, istediğin kadar yaz."))
+        set_ui(TextInput("Tren en çok kaç km/sa gitsin?", "", lambda v: go(to, gap, v), lambda: stops(to), 60, num=True, hint="Sınır yok, istediğin kadar yaz."))
 
     def stops(to):
         def done(v):
@@ -3068,10 +3073,11 @@ class Train:
 
 class Cab:
     """Makinist: treni kabinden sen sürersin. to=None ise yol sonsuz; gap metre, 0 ise durak yok."""
-    platform = cab = right = makas = None
+    platform = cab = right = makas = back = None
 
     def __init__(self, top, to=None, gap=2000):
         self.top, self.to = float(top), to
+        self.f = .8 * max(1., math.log10(self.top) / 9)       # hız çok büyükse gaz ve fren de güçlenir
         self.v = self.d = self.clk = 0.
         self.gap = gap * 14.
         self.end = km(G.city, to) * 14000. if to else None
@@ -3079,7 +3085,7 @@ class Cab:
         self.n = self.good = 0
         self.score = self.wait = self.quiet = 0.
         self.lever = 0
-        self.turn = None                                      # makasın başladığı yer
+        self.turn, self.span, self.sag = None, 1200., False   # makasın başı, uzunluğu, sağ rayda mı
         CAM.yaw, CAM.pitch = 0., .08
         c = to or G.city
         key = (is_snow(c), is_coast(c))
@@ -3087,7 +3093,7 @@ class Cab:
             loading("Kabin hazırlanıyor...")
             if Cab.cab is None:
                 Cab.cab, Cab.platform = E3.cab_mesh(), E3.platform_mesh()
-                Cab.right, Cab.makas = E3.platform_mesh(True), E3.switch_mesh()
+                Cab.right, Cab.makas, Cab.back = E3.platform_mesh(True), E3.switch_mesh(), E3.switch_mesh(True)
             if key not in Train.outer:
                 for m in Train.outer.values():
                     m.free()
@@ -3099,7 +3105,10 @@ class Cab:
 
     def plan(self, d):
         """d'den sonraki ilk durak; şehre gidiyorsa sonuncusu varış istasyonu."""
-        if self.gap:
+        if self.sag:                                         # sağ ray: sadece çıkış istasyonları, 3 km'de bir
+            first = self.turn + self.span if self.turn is not None else d
+            self.stop = max(d, first) + max(3000., self.brake_m() * 1.4 + 400) * 14
+        elif self.gap:
             k = math.floor(d / self.gap + 1e-6) + 1
             self.stop = k * self.gap
         else:
@@ -3119,28 +3128,39 @@ class Cab:
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_h:
             play("tren")
         elif e.type == pygame.KEYDOWN and e.key in (pygame.K_d, pygame.K_RIGHT) and not self.to:
-            self.go_right()
+            self.change(True)
+        elif e.type == pygame.KEYDOWN and e.key in (pygame.K_a, pygame.K_LEFT) and not self.to:
+            self.change(False)
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_b:
             set_ui(Menu("Treni bırakalım mı?", [("Sürmeye devam", None), ("Mesaiyi bitir", self.finish)],
                         "%s istasyonuna dönersin." % G.city if self.to else "Gittiğin yol: %s" % yol(self.d / 14)))
 
-    def go_right(self):
-        """Sonsuz yoldan çıkış: sağdaki raya geç, çıkış istasyonuna git."""
-        if self.turn is not None or self.wait > 0:
+    def change(self, sag):
+        """Sonsuz yolda ray değiştir; iki ray da hiç bitmez."""
+        if sag == self.sag or self.moving() or self.wait > 0:
             return
+        self.sag = sag
         self.turn = self.d + 250 + self.v / KMH * .4
         self.span = max(1200., self.v / KMH * 1.6)
-        self.stop = self.end = self.turn + self.span + max(700., self.brake_m() * 1.25 + 300) * 14
-        self.plan_people()
+        self.plan(self.d)
         play("tren")
-        toast("Makas değişti! Çıkış istasyonu %s ileride." % yol((self.stop - self.d) / 14), GREEN)
+        toast("Sağ raya geçiyorsun. İnmek istersen çıkış istasyonunda dur." if sag else "Sol raya geri dönüyorsun.", GREEN)
+
+    def moving(self):
+        """Makastan geçiş sürüyor mu."""
+        return self.turn is not None and self.d < self.turn + self.span
 
     def lane(self):
         """0 = sol ray, 1 = sağ ray."""
         if self.turn is None:
             return 0.
         t = clamp((self.d - self.turn) / self.span, 0, 1)
-        return t * t * (3 - 2 * t)
+        t = t * t * (3 - 2 * t)
+        return t if self.sag else 1 - t
+
+    def go_on(self):
+        self.n += 1
+        self.plan(self.d + 14 * 70)
 
     def finish(self, arrived=False):
         global scene
@@ -3155,7 +3175,7 @@ class Cab:
 
     def rate(self):
         """Fren gücü (km/sa her saniye); çok yüksek hızda hızla orantılı büyür."""
-        return max(12., min(self.top, 1000.) / 5) + max(0., self.v - 1000) * .8
+        return max(12., min(self.top, 1000.) / 5) + max(0., self.v - 1000) * self.f
 
     def brake_m(self):
         """Durmak için gereken metre."""
@@ -3163,7 +3183,8 @@ class Cab:
         m = v * v / 2 / b / 3.6
         if self.v > 1000:
             x = self.v - 1000
-            m += (x / .8 + (1000 - b / .8) / .8 * math.log(1 + .8 * x / b)) / 3.6
+            f = self.f
+            m += (x / f + (1000 - b / f) / f * math.log(1 + f * x / b)) / 3.6
         return max(0., m)
 
     def update(self, dt):
@@ -3173,15 +3194,18 @@ class Cab:
         if self.wait > 0:                                    # yolcular iniyor, biniyor
             self.wait -= dt
             if self.wait <= 0:
+                if self.sag:                                 # çıkış istasyonu: in ya da devam et
+                    return set_ui(Menu("Çıkış istasyonu", [("Yola devam et", self.go_on), ("Trenden in", lambda: self.finish(True))],
+                                       "Gittiğin yol: %s. Yol sonsuz, istediğin kadar sürebilirsin." % yol(self.d / 14), back=lambda: self.go_on()))
                 self.n += 1
-                if self.stop == self.end:
+                if self.end is not None and self.stop == self.end:
                     return self.finish(True)
                 self.plan(max(self.d, self.stop))
             return
         k = KEYS()
         self.lever = (k[pygame.K_w] or k[pygame.K_UP]) - (k[pygame.K_s] or k[pygame.K_DOWN] or k[pygame.K_SPACE])
         if self.lever > 0:
-            self.v += (min(self.top, 1000.) / 7 * max(.15, 1.15 - self.v / min(self.top, 1000.)) + max(0., self.v - 700) * .8 * (self.top > 1000)) * dt
+            self.v += (min(self.top, 1000.) / 7 * max(.15, 1.15 - self.v / min(self.top, 1000.)) + max(0., self.v - 700) * self.f * (self.top > 1000)) * dt
         elif self.lever < 0:
             self.v -= self.rate() * dt
         else:
@@ -3192,7 +3216,7 @@ class Cab:
             self.d, self.v, self.stop = self.end, 0., self.end
             self.wait = 4.
             play("bilet")
-            return toast("%s, tren kendiliğinden durdu." % (self.to + " son durak" if self.to else "Çıkış istasyonu"), GOLD)
+            return toast("%s son durak, tren kendiliğinden durdu." % self.to, GOLD)
         if self.stop is None:
             return
         left = (self.stop - self.d) / 14                     # metre
@@ -3207,12 +3231,12 @@ class Cab:
         elif left < -60:
             old = self.stop
             self.plan(self.d)
-            q = max(1, round((self.stop - old) / self.gap)) if self.gap else 1
+            q = max(1, round((self.stop - old) / self.gap)) if self.gap and not self.sag else 1
             self.n += q
             if self.quiet <= 0:
                 self.quiet = 4.
                 play("hata")
-                toast("Durağı kaçırdın!" if q == 1 else "%s durağı geçtin!" % nokta(q), RED)
+                toast("Çıkışı geçtin, yol devam ediyor." if self.sag else "Durağı kaçırdın!" if q == 1 else "%s durağı geçtin!" % nokta(q), RED)
 
     def draw3d(self):
         out = E3.Env(G.time, self.key[0])
@@ -3229,10 +3253,10 @@ class Cab:
             if o + k * E3.SC_LEN < 6500 and o + (k + 1) * E3.SC_LEN > -3000:
                 R.mesh(self.out, o + k * E3.SC_LEN, 0, side)
         if self.turn is not None and self.span < 1300 and -1300 < self.turn - self.d < 5000:
-            R.mesh(Cab.makas, self.turn - self.d, 0, side)
+            R.mesh(Cab.makas if self.sag else Cab.back, self.turn - self.d, 0, side)
         if self.stop is not None and self.stop - self.d < 6500:
             x = self.stop - self.d
-            m = -1 if self.turn is not None else 1           # çıkış peronu sağda
+            m = -1 if self.sag else 1                        # çıkış peronu sağda
             R.mesh(Cab.right if m < 0 else Cab.platform, x, 0, side - 58 * (m - 1) / 2)
             for px, pz, k, pal, a in self.ppl:
                 if -200 < x + px < 1300:
@@ -3243,15 +3267,15 @@ class Cab:
 
     def draw(self, s):
         panel(s, (0, 0, W, 60), (18, 20, 30), 225, 0)
-        text(s, "%s > %s" % (G.city, self.to) if self.to else "Sonsuz yol" if self.turn is None else "Çıkış yolu", (24, 5), 20, GOLD, True)
+        text(s, "%s > %s" % (G.city, self.to) if self.to else "Sonsuz yol" + (", sağ ray" if self.sag else ""), (24, 5), 20, GOLD, True)
         text(s, ("Kalan %s" % yol(max(0, self.end - self.d) / 14) if self.to else "Gidilen %s" % yol(self.d / 14)) + ("   Durak %s" % nokta(self.n + 1) if self.gap else "") +
-             ("" if TOUCHY else "   W gaz, S fren, H korna, " + ("B bitir" if self.to else "D: sağa dön, çık")), (24, 33), 14, GREY)
+             ("" if TOUCHY else "   W gaz, S fren, H korna, " + ("" if self.to else "A/D ray değiştir, ") + "B bitir"), (24, 33), 14, GREY)
         if self.stop is None:
             text(s, "Duraksız yol", (W // 2 + 60, 28), 22, WHITE, True, center=True)
         else:
             left = (self.stop - self.d) / 14
             msg = "Yolcular iniyor..." if self.wait > 0 and self.stop == self.end else "Yolcular biniyor..." if self.wait > 0 else \
-                ("%s %s" % (("Varışa" if self.to else "Çıkışa") if self.stop == self.end else "Durağa", yol(left)) if left > 0 else "Çizgiyi %d m geçtin" % -left)
+                ("%s %s" % ("Çıkışa" if self.sag else "Varışa" if self.stop == self.end else "Durağa", yol(left)) if left > 0 else "Çizgiyi %d m geçtin" % -left)
             hot = self.wait <= 0 and 0 < left < self.brake_m() * 1.15 + 14 and self.v > 3
             text(s, msg, (W // 2 + 60, 22), 24, RED if hot else WHITE, True, center=True)
             if hot:
@@ -3284,7 +3308,7 @@ class Cab:
 
 KEYS = keys
 TOUCHY = True
-CABTIP = 'Durakta kırmızı çizgide dur! Sonsuz yoldan çıkmak için SAĞA DÖN.'
+CABTIP = 'Durakta kırmızı çizgide dur! Bırakmak için BİTİR.'
 TICKX = lambda: W // 2 - 125
 
 
@@ -3408,8 +3432,8 @@ def app_obilet():
             G.ticket = None
             toast("Bilet iptal edildi.")
             app_obilet()
-        info = "%s bileti\n%s > %s\nSüre: %s\nHız: %d km/sa\nKoltuk: %s" % ("Uçak" if ticket_kind(t) == "ucak" else "Hızlı tren" if t["hizli"] else "Tren",
-                                                                      t["from"], t["to"], dur(t["sure"], True), t.get("hiz", 140), t["koltuk"])
+        info = "%s bileti\n%s > %s\nSüre: %s\nHız: %s km/sa\nKoltuk: %s" % ("Uçak" if ticket_kind(t) == "ucak" else "Hızlı tren" if t["hizli"] else "Tren",
+                                                                      t["from"], t["to"], dur(t["sure"], True), nokta(t.get("hiz", 140)), t["koltuk"])
         if t.get("kalkis"):
             info += "\n\nGeliş: %s\nKalkış: %s\nKalkışa: %s\n\nKaçırırsan bilet silinir." % (saat(t["gelis"]), saat(t["kalkis"]), countdown(t["kalkis"] - time.time()))
         return phone_menu("oBilet: Biletim", [("Bileti iptal et", cancel)], info)
@@ -4094,7 +4118,10 @@ class TextInput:
         b = pygame.Rect(W // 2 - 260, 104, 520, 66)
         pygame.draw.rect(s, (44, 51, 78), b, border_radius=12)
         pygame.draw.rect(s, GOLD, b, 2, border_radius=12)
-        text(s, (nokta(self.v) if self.num and self.v else self.v) + ("|" if pygame.time.get_ticks() // 500 % 2 else " "), b.center, 32, WHITE, True, center=True)
+        l, size = "{:,}".format(int(self.v)).replace(",", ".") if self.num and self.v else self.v, 32
+        while size > 9 and font(size, True).size(l)[0] > b.w - 24:
+            size -= 1
+        text(s, l + ("|" if pygame.time.get_ticks() // 500 % 2 else " "), b.center, size, WHITE, True, center=True)
         for k, r in self.keys():
             pygame.draw.rect(s, (60, 140, 90) if k == "TAMAM" else (130, 65, 70) if k == "SİL" else (74, 88, 135), r, border_radius=10)
             text(s, k if len(k) > 1 else self.cap(k), r.center, 20 if len(k) > 1 else 28, WHITE, True, center=True)
