@@ -48,7 +48,8 @@ jobs:
           sed -i "s/^version = .*/version = 1.0.${{ github.run_number }}/" buildozer.spec
           sed -i "s/^SURUM = .*/SURUM = ${{ github.run_number }}/" surum.py
           sed -i "s/^android.archs = .*/android.archs = ${{ matrix.arch }}/" buildozer.spec
-          sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
+          ANT=${ANT_HOME:-/usr/share/ant}; ls $ANT/bin/ant
+          sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.ant_path = $ANT\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
           grep -n "sdk_path\|skip_update" buildozer.spec
           yes | buildozer android debug
       - name: Rename APK
