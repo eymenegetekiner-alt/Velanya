@@ -45,8 +45,8 @@ jobs:
           cp android/debug.keystore ~/.android/debug.keystore
       - name: Build APK
         run: |
-          sed -i "s/^version = .*/version = 1.0.${{ github.run_number }}/" buildozer.spec
-          sed -i "s/^SURUM = .*/SURUM = ${{ github.run_number }}/" surum.py
+          V=$(sed -n 's/^SURUM = //p' surum.py); test -n "$V"        # numara surum.py'den: PC ile aynı
+          sed -i "s/^version = .*/version = 1.0.$V/" buildozer.spec
           sed -i "s/^android.archs = .*/android.archs = ${{ matrix.arch }}/" buildozer.spec
           ANT=${ANT_HOME:-/usr/share/ant}; ls $ANT/bin/ant
           sed -i "s|^\[buildozer\]|android.sdk_path = $SDK\nandroid.ant_path = $ANT\nandroid.skip_update = True\n\n[buildozer]|" buildozer.spec
@@ -78,11 +78,12 @@ jobs:
           "$BT/apksigner" verify --print-certs Velanya.apk
           unzip -l Velanya.apk | grep libmain.so
           test "$(unzip -l Velanya.apk | grep -c libmain.so)" = 2
+      - name: Version number
+        run: echo "SURUM=$(sed -n 's/^SURUM = //p' surum.py)" >> "$GITHUB_ENV"
       # oyunun icindeki guncelleme ekrani bunu okur
       - name: Version info for the in-game updater
         env:
           YENI: ${{ github.event.head_commit.message }}
-          SURUM: ${{ github.run_number }}
         run: |
           python3 - <<'EOF'
           import hashlib, json, os
@@ -99,8 +100,8 @@ jobs:
       # Always-newest link: https://github.com/<owner>/<repo>/releases/latest/download/Velanya.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: VelanyaCraft v1.0.${{ github.run_number }}
+          tag_name: v1.0.${{ env.SURUM }}
+          name: VelanyaCraft v1.0.${{ env.SURUM }}
           body: ${{ github.event.head_commit.message }}
           files: |
             Velanya.apk
